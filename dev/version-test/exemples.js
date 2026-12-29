@@ -20,5 +20,7 @@
   GROUP_EVENTS.ex1 = { text: 'Exemple : veillée au temple, à 21 h', type: 'rp', date: jour(3), at: Date.now() - 20 * H, by: 'jynette', going: { unegen: true } };
   PROJECTS.ex1 = { v: 2, mode: 'suite', contrib: {}, title: 'Exemple : les disparus du vieux puits', desc: 'Quatre personnes ont été vues près du puits, aucune n\'en est revenue.', acts: [], steps: [{ name: 'Interroger les voisins', goal: 3, acts: ['Interroger un voisin'], who: [] }, { name: 'Descendre dans le puits', goal: 1, acts: ['Descendre dans le puits'], who: [] }], goal: 4, done: null, by: 'nono', at: Date.now() - 30 * H };
   for (const n of [3, 5, 6, 9, 12, 15, 20]) { const l = n % 3 ? 'Baignade' : 'Commerce à Kugane', d = new Date(rpDay); d.setDate(d.getDate() - n); (EX_JOURS.unegen ||= []).push([d, { checked: [l], withActs: { [l]: ['hokkyoku'] } }]); }
-  Object.assign(FICHES, EX_FICHES); Object.assign(FP_IMG, EX_IMG);
+  Object.assign(FICHES, EX_FICHES);
+  Object.assign(FICHES.unegen ||= {}, { pv: '7', stats: { con: { p: '2 pts' }, for: { p: '1 pt' }, agi: { p: '4 pts' }, int: { p: '3 pts' } }, comp: [{ n: 'Exemple : pistage', d: 'Spécialiste · 3 pts' }, { n: 'Exemple : natation', d: 'Amateur · 2 pts' }],
+    armes: [{ n: 'Exemple : arc', d: 'Spécialiste · 3 pts' }], resist: [{ n: 'Survie', d: '(+)' }], malus: [{ n: 'Exemple : vertige', d: 'En hauteur' }] }); Object.assign(FP_IMG, EX_IMG);
 }
