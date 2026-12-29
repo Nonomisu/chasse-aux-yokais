@@ -151,10 +151,6 @@ main {
 }
 @media (min-width: 52rem) { main { padding-block: 2.5rem 4rem; } }
 .wrap { max-width: 40rem; margin: 0 auto; display: grid; gap: 1.6rem; }
-/* Animation météo de l'accueil : canvas hors du flux (aucun décalage), derrière le contenu, jamais cliquable. */
-#view.fx-on { position: relative; overflow: hidden; }
-#view.fx-on > :not(.wx-fx) { position: relative; }
-.wx-fx { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 0; border-radius: inherit; }
 .fx-toggle { justify-self: center; font-size: .85rem; color: var(--dim); }
 .fx-toggle small { font-size: .78rem; }
 .preview-note {
@@ -973,19 +969,19 @@ button.fp-shot { cursor: pointer; }
 .gaz input[type=text], .gaz textarea, .gaz select { width: 100%; box-sizing: border-box; padding: .55rem .65rem; border: 1px solid rgba(35,29,23,.5); border-radius: 2px; background-color: #f1e9d3; color: var(--ink); font: inherit; font-size: 16px; } .gaz textarea::placeholder { color: #76695a; opacity: 1; }
 .gaz-tools button.main { padding: .4rem 1.1rem; color: #f1e9d3; background: var(--ink); text-decoration: none; font-size: 1rem; } .gaz-tools button.main.red, .gaz-form.mj button.main { background: #a5362c; } .gaz-form .gaz-tools { margin: 0; border: 0; padding: 0; }
 .gaz-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin-top: .9rem; } .gaz-tools.soft { margin-top: .7rem; padding-top: .2rem; border-top: 1px solid rgba(35,29,23,.3); gap: 0 1.2rem; }
-/* Bandeau de l'accueil : une bande de papier journal, titres seuls. */
-.actu-band { display: flex; min-width: 0; align-items: stretch; margin: .3rem 0 0; color: #231d17; background: linear-gradient(90deg, #d3c6a6, #e2d8be 30%, #d9cdb0); clip-path: polygon(0 2px, 22% 0, 48% 2px, 71% 0, 100% 2px, calc(100% - 2px) 55%, 100% 100%, 78% calc(100% - 2px), 45% 100%, 20% calc(100% - 2px), 0 100%, 2px 45%); }
-.actu-label { flex: none; padding: .6rem .8rem; border: 0; background: #a5362c; color: #f6ecd8; font: 700 .86rem/1.2 "Cinzel", Georgia, serif; cursor: pointer; }
+/* Bandeau de l'accueil : titres seuls, aux couleurs du site (l'aspect journal est réservé à la page « Actualités »). */
+.actu-band { display: flex; min-width: 0; align-items: stretch; margin: .3rem 0 0; overflow: hidden; color: var(--ink); background: rgba(14,34,38,.68); border: 1px solid var(--rule); border-radius: 3px; }
+.actu-label { flex: none; padding: .6rem .8rem; border: 0; border-right: 1px solid var(--rule); background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); font: 700 .86rem/1.2 "Cinzel", Georgia, serif; cursor: pointer; }
 .actu-track { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center; } .actu-run { display: flex; width: max-content; animation: actu-run var(--d, 30s) linear infinite; } .actu-track:hover .actu-run, .actu-track:focus-within .actu-run { animation-play-state: paused; }
-.actu-line { display: flex; align-items: center; white-space: nowrap; } .actu-item { min-height: 44px; padding: 0 .3rem; border: 0; background: none; color: inherit; font: 500 1.02rem/1.2 "Spectral", Georgia, serif; white-space: nowrap; cursor: pointer; } .actu-item:focus-visible { outline-color: #a5362c; outline-offset: -3px; }
-.actu-sep { color: #a5362c; padding: 0 1rem; font-size: .6rem; } .actu-list { display: none; }
+.actu-line { display: flex; align-items: center; white-space: nowrap; } .actu-item { min-height: 44px; padding: 0 .3rem; border: 0; background: none; color: inherit; font: 500 1.02rem/1.2 "Spectral", Georgia, serif; white-space: nowrap; cursor: pointer; } .actu-item:hover { color: var(--gold); } .actu-item:focus-visible { outline-color: var(--gold); outline-offset: -3px; }
+.actu-sep { color: var(--gold); padding: 0 1rem; font-size: .6rem; } .actu-list { display: none; }
 @keyframes actu-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .actu-track { display: none; } .actu-list { display: grid; flex: 1; min-width: 0; padding: 0 .5rem; } .actu-list .actu-item { white-space: normal; text-align: left; } }
 /* Actualités sur la fiche du jour, liens d'un personnage */
 .actu-day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; } .actu-day li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .55rem .75rem; border: 1px solid var(--rule); border-radius: 3px; text-align: left; } .actu-day li div { min-width: 0; overflow-wrap: anywhere; } .actu-day b { font-weight: 500; } .actu-day small { display: block; color: var(--dim); font-style: italic; } .actu-day .btn { flex: none; }
 .liens .duo-names small { display: block; color: var(--dim); } .liens .duos { margin-top: 1rem; gap: .9rem; }
 .gaz-ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; } .gaz-ul .gaz { margin: 0; } .gaz.old { filter: sepia(.35) brightness(.78); }
-/* Esprits dans le fond du Compendium : le cadre de l'accueil devient translucide pour les laisser voir. */
+/* Lueurs et lucioles dans le fond du Compendium : le cadre de l'accueil devient translucide pour les laisser voir. */
 .sp-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 html:root.esprits { background: radial-gradient(ellipse 90% 26rem at 50% 0, rgba(47,158,152,.2), transparent 75%) no-repeat, var(--bg); }
 :root.esprits body { background: none; }
@@ -1383,7 +1379,7 @@ const actuNews = (id, kind, to, text) => to.filter(p => p !== me).forEach(p => {
   if (window.RP_SYNC?.newsOnce) RP_SYNC.newsOnce(key, n); else if (!NEWS.some(x => x.key === key)) NEWS.unshift({ ...n, key, read: false, at: Date.now() }); });
 const actuGo = (id, form) => { actuView.open = id; actuView.form = form || null; if (current !== 'actualites') go('actualites'); else actuRefresh();
   requestAnimationFrame(() => { const el = document.getElementById(form ? 'actu-act' : 'actu-' + id); el?.scrollIntoView({ block: form ? 'center' : 'start' }); }); };
-// Bandeau de l'accueil : une bande de papier où défilent les titres seuls (position calée sur l'heure, pour ne pas repartir du début à chaque
+// Bandeau de l'accueil : une bande où défilent les titres seuls (position calée sur l'heure, pour ne pas repartir du début à chaque
 // mise à jour de l'écran). Toucher un titre ouvre son article sur la page « Actualités ».
 function actuBandHtml() {
   const L = actuLive(); if (!L.length) return '';
@@ -3737,194 +3733,21 @@ function renderNav() {
 }
 
 
-// ---------- Animation météo de l'accueil ----------
-// Météo de Hingashi pour tous. Particules dessinées dans un canvas placé derrière le contenu de l'accueil :
-// elles ne prennent aucune place (pas de saut de page), ne captent aucun clic, restent sous 40, s'arrêtent quand l'appli
-// n'est pas à l'écran ou quand on quitte l'accueil, et sont coupées si l'appareil demande moins d'animations.
-const FX_CITY = PLACE_CLIMATE['Kugane'];
-const fxKind = () => {
-  if (window.FX_FORCE !== undefined) return window.FX_FORCE;   // tests : forcer un temps
-  const w = cityWeather(FX_CITY, tempAt(FX_CITY, rpDay)), k = Object.keys(W).find(x => W[x] === w);
-  return { snow:'snow', blizzard:'blizzard', rain:'rain', thunder:'storm', wind:'wind', gales:'wind', fog:'fog' }[k] || null;
-};
 const FX_PREF = 'rp-anim-meteo';
 const fxWanted = () => { try { return localStorage.getItem(FX_PREF) !== 'off'; } catch { return true; } };
 const fxReduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
-const FX = { canvas: null, ctx: null, parts: [], kind: null, raf: 0, last: 0, flash: 0, nextBolt: 0 };
 const rnd = (a, b) => a + Math.random() * (b - a);
-const FX_COUNT = { snow: 32, blizzard: 40, rain: 38, storm: 40, wind: 14, fog: 6 };
-const fxSpawn = (k, w, h, anywhere) => {
-  const y0 = anywhere ? rnd(0, h) : -20;
-  if (k === 'snow') return { x: rnd(0, w), y: y0, r: rnd(1.2, 2.8), vy: rnd(12, 26), drift: rnd(0, 6.3), sway: rnd(8, 20), a: rnd(.35, .7) };
-  if (k === 'blizzard') return { x: anywhere ? rnd(0, w) : rnd(-w * .3, w), y: y0, r: rnd(1, 2.4), vy: rnd(70, 120), vx: rnd(90, 160), a: rnd(.35, .75) };
-  if (k === 'rain' || k === 'storm') return { x: anywhere ? rnd(0, w) : rnd(-w * .2, w), y: y0, len: rnd(9, 16), vy: rnd(260, 380), vx: 55, a: rnd(.18, .35) };
-  if (k === 'wind') return { x: anywhere ? rnd(0, w) : -30, y: rnd(0, h), len: rnd(6, 14), vx: rnd(90, 170), wob: rnd(0, 6.3), rot: rnd(-.5, .5), a: rnd(.25, .5), grass: Math.random() < .5 };
-  if (k === 'fog') return { x: anywhere ? rnd(-w * .3, w) : -w * .6, y: rnd(h * .1, h * .9), rx: rnd(w * .35, w * .7), ry: rnd(50, 110), vx: rnd(6, 14), a: rnd(.1, .16) };
-};
-const fxView = () => document.getElementById('view');
-const fxStop = () => { cancelAnimationFrame(FX.raf); FX.raf = 0; };
-const fxOff = () => { fxStop(); FX.canvas?.remove(); fxView()?.classList.remove('fx-on'); };
-const fxFrame = now => {
-  const view = fxView(), cv = FX.canvas;
-  if (!cv || !cv.isConnected || current !== 'home' || document.hidden) { FX.raf = 0; return; }
-  // Le canvas suit la partie visible de l'accueil (déplacement par transform : rien ne bouge dans la page).
-  const r = view.getBoundingClientRect(), top = Math.max(0, -r.top), w = Math.round(r.width), h = Math.max(0, Math.round(Math.min(innerHeight, r.bottom) - Math.max(0, r.top)));
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
-  cv.style.transform = `translateY(${top}px)`;
-  const dt = Math.min(.05, (now - (FX.last || now)) / 1000); FX.last = now;
-  const c = FX.ctx, k = FX.kind; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
-  while (FX.parts.length < FX_COUNT[k]) FX.parts.push(fxSpawn(k, w, h, true));
-  const gold = '143,230,222', cream = '226,244,242', ember = '95,179,173';
-  for (let i = 0; i < FX.parts.length; i++) {
-    const p = FX.parts[i]; let gone = false;
-    if (k === 'snow') { p.y += p.vy * dt; p.drift += dt * .8; const x = p.x + Math.sin(p.drift) * p.sway;
-      c.fillStyle = `rgba(${cream},${p.a})`; c.beginPath(); c.arc(x, p.y, p.r, 0, 6.3); c.fill(); gone = p.y > h + 10; }
-    else if (k === 'blizzard') { p.y += p.vy * dt; p.x += p.vx * dt;
-      c.fillStyle = `rgba(${cream},${p.a})`; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.3); c.fill(); gone = p.y > h + 10 || p.x > w + 10; }
-    else if (k === 'rain' || k === 'storm') { p.y += p.vy * dt; p.x += p.vx * dt;
-      c.strokeStyle = `rgba(${gold},${p.a})`; c.lineWidth = 1; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.len * .2, p.y - p.len); c.stroke(); gone = p.y - p.len > h; }
-    else if (k === 'wind') { p.x += p.vx * dt; p.wob += dt * 3; const y = p.y + Math.sin(p.wob) * 4;
-      c.strokeStyle = `rgba(${p.grass ? ember : gold},${p.a})`; c.lineWidth = p.grass ? 1.2 : 1.6; c.lineCap = 'round';
-      c.beginPath(); if (p.grass) { c.moveTo(p.x, y); c.quadraticCurveTo(p.x + p.len * .5, y - 3 + p.rot * 6, p.x + p.len, y + p.rot * 4); } else { c.moveTo(p.x, y); c.lineTo(p.x + 1.5, y); } c.stroke(); gone = p.x > w + 30; }
-    else if (k === 'fog') { p.x += p.vx * dt;
-      const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.rx); g.addColorStop(0, `rgba(${cream},${p.a})`); g.addColorStop(1, `rgba(${cream},0)`);
-      c.fillStyle = g; c.save(); c.translate(p.x, p.y); c.scale(1, p.ry / p.rx); c.translate(-p.x, -p.y); c.beginPath(); c.arc(p.x, p.y, p.rx, 0, 6.3); c.fill(); c.restore(); gone = p.x - p.rx > w; }
-    if (gone) FX.parts[i] = fxSpawn(k, w, h, false);
-  }
-  // Orage : un éclair discret de temps en temps (léger voile clair, jamais de flash vif).
-  if (k === 'storm') {
-    if (now > FX.nextBolt) { FX.flash = .5; FX.nextBolt = now + rnd(7000, 16000); }
-    if (FX.flash > 0) { c.fillStyle = `rgba(${cream},${.09 * FX.flash})`; c.fillRect(0, 0, w, h); FX.flash = Math.max(0, FX.flash - dt * 2.5); }
-  }
-  FX.raf = requestAnimationFrame(fxFrame);
-};
-const fxStart = () => {
-  const view = fxView();
-  if (current !== 'home' || !view || !fxWanted() || fxReduced()) return fxOff();
-  const k = fxKind(); if (!k) return fxOff();
-  if (!FX.canvas) { FX.canvas = document.createElement('canvas'); FX.canvas.className = 'wx-fx'; FX.canvas.setAttribute('aria-hidden', 'true'); FX.ctx = FX.canvas.getContext('2d'); }
-  if (FX.kind !== k) { FX.kind = k; FX.parts = []; FX.nextBolt = performance.now() + rnd(3000, 8000); }
-  view.classList.add('fx-on'); view.prepend(FX.canvas);
-  if (!FX.raf && !document.hidden) { FX.last = 0; FX.raf = requestAnimationFrame(fxFrame); }
-};
-document.addEventListener('visibilitychange', () => { if (document.hidden) fxStop(); else if (current === 'home') { fxStart(); spStart(); } });
-try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => { if (current === 'home') { fxStart(); spStart(); } }); } catch {}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && current === 'home') spStart(); });
+try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => { if (current === 'home') spStart(); }); } catch {}
 document.addEventListener('change', e => { if (e.target.id !== 'fx-toggle') return;
-  try { localStorage.setItem(FX_PREF, e.target.checked ? 'on' : 'off'); } catch {} fxStart(); spStart(); });
-const fxToggleHtml = () => `<label class="check-inline fx-toggle"><input type="checkbox" id="fx-toggle" ${fxWanted() ? 'checked' : ''} ${fxReduced() ? 'disabled' : ''}> Animations (esprits et météo)${fxReduced() ? ' <small>(coupée : l\'appareil demande moins d\'animations)</small>' : ''}</label>`;
+  try { localStorage.setItem(FX_PREF, e.target.checked ? 'on' : 'off'); } catch {} spStart(); });
+const fxToggleHtml = () => `<label class="check-inline fx-toggle"><input type="checkbox" id="fx-toggle" ${fxWanted() ? 'checked' : ''} ${fxReduced() ? 'disabled' : ''}> Lueurs et lucioles dans le fond${fxReduced() ? ' <small>(coupée : l\'appareil demande moins d\'animations)</small>' : ''}</label>`;
 
-// ---------- Esprits du Compendium : lueurs, lucioles, lanternes, animaux fantomatiques, papillons, défilé, dragon et saison dans le fond ----------
-// Un canvas fixe, derrière toute la page (z-index négatif) : aucun clic capté, aucune place prise. Même réglage que l'animation de la météo.
+// ---------- Fond du Compendium : lueurs et lucioles (choix de Nono : aucune autre animation) ----------
+// Un canvas fixe, derrière toute la page (z-index négatif) : aucun clic capté, aucune place prise.
 // 30 images par seconde au plus ; arrêt quand l'appli n'est pas à l'écran, hors de l'accueil, ou si l'appareil demande moins d'animations.
-// Silhouettes tournées vers la droite, dans un cadre de 300 × 150 ; e : œil.
-const SP_FORMS = {
-  renard: { w: 300, h: 150, m: 'saut', e: [[243, 56, 2.6]], d: [
-    'M262 66C256 61 252 55 246 50L245 30C239 34 235 38 232 43C228 40 222 34 217 29C215 38 216 45 218 51C208 58 200 60 188 60C166 58 146 52 126 54C110 56 100 64 96 74C92 88 82 98 66 106C58 110 50 116 42 124C40 127 43 129 47 127C58 122 70 119 82 113C90 109 97 106 104 104C98 112 90 118 80 126C77 129 80 132 84 130C98 124 112 114 122 100C140 100 158 98 172 93C182 96 194 100 206 101C218 103 230 106 240 112C243 114 247 111 245 108C238 100 226 95 214 92C222 94 236 95 250 94C254 94 255 90 251 89C238 85 222 84 210 80C218 78 226 76 232 74C242 75 254 72 262 66Z',
-    'M112 60C92 50 74 54 58 46C42 38 28 24 6 26C18 32 22 44 36 54C52 66 76 72 100 74Z',
-    'M108 66C86 66 68 74 50 72C34 70 20 64 2 72C16 74 26 82 42 85C64 88 88 84 104 76Z',
-    'M118 56C102 40 88 38 76 26C66 16 56 4 38 2C48 12 48 26 58 36C72 50 92 58 108 64Z'] },
-  lapin: { w: 220, h: 150, m: 'saut', e: [[176, 62, 2.6]], d: [
-    'M196 70C194 60 186 52 176 50C172 36 160 18 142 8C138 6 136 9 138 13C142 28 150 42 160 52C152 34 138 20 122 16C118 15 117 18 119 21C126 36 140 50 154 58C146 64 138 64 128 62C108 56 84 58 68 72C58 82 54 92 46 98C36 104 24 108 14 116C11 119 14 122 18 121C32 118 48 116 60 110C70 116 84 112 94 106C110 108 124 106 136 102C146 108 160 114 176 116C180 116 181 112 178 110C168 106 160 100 154 94C164 98 176 100 188 98C192 97 191 93 188 92C178 90 170 88 166 84C180 86 194 82 196 70Z',
-    'M66 76C58 66 46 68 44 78C43 88 54 94 62 88Z',
-    'M50 92C36 88 26 94 6 90C18 100 32 104 46 102Z'] },
-  carpe: { w: 300, h: 130, m: 'nage', e: [[258, 58, 2.6]], d: [
-    'M286 66C276 50 254 42 230 42C200 40 170 44 144 52C122 58 104 62 88 62C96 68 96 72 88 76C108 82 130 86 154 88C186 92 222 92 250 86C268 82 280 76 286 66Z',
-    'M96 66C76 54 60 34 30 22C18 18 10 20 2 16C14 34 30 48 44 60C36 68 18 84 8 110C24 104 38 102 50 94C68 84 82 76 96 70Z',
-    'M196 44C184 26 162 16 136 16C146 28 150 40 156 50Z','M222 86C214 104 196 116 172 120C182 108 186 98 188 86Z','M156 86C148 98 134 106 118 108C126 98 130 92 132 82Z',
-    'M282 70C290 76 292 84 290 94C286 86 280 80 274 76Z'] },
-  grue: { w: 300, h: 180, m: 'vol', e: [[270, 72, 1.8]], d: [
-    'M298 78C288 76 280 72 274 68C266 64 258 68 254 74C244 86 228 90 210 86C190 82 168 84 150 92C134 98 118 102 104 102C122 110 146 114 168 110C190 108 206 102 220 98C238 96 252 90 262 78C272 78 286 80 298 78Z',
-    'M196 92C186 66 164 36 126 16C114 10 100 6 84 6C92 12 98 18 100 24C92 22 84 22 76 24C86 30 94 36 98 42C90 42 84 42 78 46C92 50 102 56 108 62C102 62 98 64 94 68C116 72 138 84 154 98Z',
-    'M180 104C172 122 156 142 130 158C122 162 114 166 104 166C110 160 112 156 112 150C106 152 100 152 94 150C102 144 106 138 108 132C102 132 98 132 92 128C112 124 130 114 144 102Z',
-    'M112 100C82 98 50 104 8 98C6 98 6 101 8 102C48 110 84 110 114 106Z'] },
-  tanuki: { w: 250, h: 150, m: 'marche', e: [[207, 66, 2.8]], d: [
-    'M236 76C232 70 226 66 220 62C220 52 216 40 206 38C198 36 194 42 193 48C186 44 178 44 172 48C168 40 160 38 156 44C152 52 156 60 160 64C140 54 112 50 90 56C68 62 56 78 56 96C56 106 60 114 64 118L60 136C60 140 64 141 68 141L78 141C81 141 82 138 81 135L84 124C98 128 116 128 130 124L132 136C132 140 135 141 139 141L148 141C151 141 152 138 151 135L152 118C160 114 166 108 170 100L178 134C179 139 182 140 186 140L194 140C197 140 197 137 196 134L188 98C200 98 214 94 222 88C230 88 238 82 236 76Z',
-    'M62 92C46 92 34 84 22 72C14 64 4 66 4 76C4 92 18 108 36 112C48 114 58 110 64 104Z'],
-    n: ['M196 60C206 56 218 60 224 68C216 76 202 76 194 70Z','M14 68L24 104L32 108L20 72Z','M34 82L42 112L52 110L44 88Z'] },
-  chat: { w: 250, h: 170, m: 'marche', e: [[214, 62, 2.6]], d: [
-    'M236 72C234 64 230 58 226 54L228 32C220 36 214 42 211 47C206 46 201 46 197 48C191 43 185 39 177 38L182 60C180 66 180 72 182 78C164 74 140 74 118 78C98 80 80 84 72 96C66 106 66 118 62 130L56 150C55 156 58 158 62 158L70 158C73 158 74 156 75 152L84 128C90 124 96 122 102 120L98 150C98 155 100 158 104 158L111 158C114 158 115 156 116 152L122 122C136 124 152 122 164 118L160 150C160 155 162 158 166 158L173 158C176 158 177 156 178 152L184 116L198 148C200 152 203 154 207 152L212 150C215 148 214 145 213 142L198 104C204 98 208 94 212 90C224 90 236 84 236 72Z',
-    'M76 100C56 98 44 84 42 66C40 46 52 34 48 16C46 8 38 4 32 10C38 18 34 28 28 40C18 62 24 90 48 104C58 110 70 112 78 110Z',
-    'M80 94C70 86 68 72 74 58C80 44 92 36 90 20C89 12 82 6 75 11C80 18 76 26 70 34C56 54 54 78 68 98Z'] },
-  corbeau: { w: 270, h: 170, m: 'vol', e: [[222, 84, 2.4]], d: [
-    'M262 94C254 88 246 84 238 82C232 74 220 72 210 78C194 84 172 84 150 88C122 92 96 100 74 110L20 118L44 122L22 132L56 128L44 140L84 128C108 128 140 126 166 118C190 112 212 106 226 96C236 98 250 98 262 94Z',
-    'M192 92C188 66 170 32 128 8L132 24L108 8L114 28L88 18L98 38L74 34L88 52L66 54L84 66C104 72 128 86 142 102Z',
-    'M178 108C172 126 156 146 130 162L132 150L112 160L116 146L96 150L104 138L90 136C108 128 124 120 134 108Z'] },
-};
-// Petits yokais du défilé nocturne, chacun dans un cadre de 70 × 90 (sol à 88), tournés vers la droite ; l : lanterne tenue au bout d'un bâton.
-const SP_CORTEGE = [
-  { d: 'M35 6L62 48C54 44 48 45 44 50C39 45 31 45 26 50C22 45 16 44 8 48ZM31 48H39V76L48 82C50 85 48 88 44 88H31C29 88 28 86 29 84L31 80Z', e: [[38, 32, 4.5]] },   // parapluie
-  { d: 'M22 26L16 12L28 20C33 17 41 17 46 20L56 10L52 28C58 36 57 46 50 52L58 62L52 66L46 60L50 86H40L36 70L30 86H20L24 58L14 66L10 60L22 50C15 43 16 33 22 26Z', e: [[34, 35, 2.6], [46, 35, 2.6]], l: [58, 40] },   // petit oni
-  { d: 'M35 34C52 34 60 48 60 62C60 78 50 88 35 88C20 88 10 78 10 62C10 48 18 34 35 34ZM30 36C28 26 22 22 18 22C20 28 24 32 27 37ZM40 36C40 26 46 20 52 20C50 27 46 32 43 37Z', e: [[33, 56, 3], [47, 56, 3]] },   // esprit rond
-  { d: 'M20 18L34 12L46 18L46 26L68 29C70 31 69 33 67 33L47 36C46 40 44 43 42 45L54 58L50 63L44 58L52 88H18L24 50L6 74C2 60 8 46 22 40C18 34 17 26 20 18Z', e: [[40, 26, 2.2]], l: [56, 44] },   // tengu au long nez
-  { d: 'M16 22C24 17 44 17 52 22L50 27C54 33 53 40 48 44L58 54L54 59L48 55C51 63 50 72 45 78L48 88H38L36 82H28L26 88H16L20 76C10 70 6 56 12 46C15 42 19 40 22 40C17 35 16 30 19 27Z', e: [[38, 33, 2.4]] },   // kappa
-  { d: 'M35 14C48 14 56 26 56 42C56 58 48 70 35 70C22 70 14 58 14 42C14 26 22 14 35 14ZM28 8H42V13H28ZM28 71H42V75H28ZM44 56C52 60 54 70 50 80C46 74 42 68 38 62Z', e: [[30, 36, 3.4], [44, 36, 3.4]], a: 1 },   // lanterne vivante
-  { d: 'M26 10L30 24C34 22 38 22 42 24L50 10L52 28C58 32 62 36 64 40C58 44 52 46 48 46L60 60L54 64L48 58L56 88H14L24 48C20 42 20 34 24 28ZM18 74C8 72 2 62 6 50C10 60 16 62 22 62Z', e: [[46, 33, 2.4]], l: [60, 46] },   // renard en kimono
-];
-const SP = { cv: null, c: null, raf: 0, last: 0, t: 0, flies: [], glows: [], ghosts: [], lamps: [], leaves: [], scenes: [], soon: { papillons: 6, defile: 45, dragon: 110 }, tour: 0, saison: null, next: 0, bag: [], img: {} };
-// Silhouette dessinée une fois : contour lumineux, corps translucide qui se dissout vers l'arrière.
-const spSprite = k => SP.img[k] ||= (() => { const f = SP_FORMS[k], s = 1.6, m = 26, cv = document.createElement('canvas'); cv.width = (f.w + m * 2) * s; cv.height = (f.h + m * 2) * s;
-  const c = cv.getContext('2d'); c.scale(s, s); c.translate(m, m); const P = f.d.map(d => new Path2D(d)), body = c.createLinearGradient(0, 0, 0, f.h);
-  body.addColorStop(0, 'rgba(201,255,250,.62)'); body.addColorStop(1, 'rgba(47,158,152,.3)');
-  c.shadowColor = 'rgba(143,230,222,.9)'; c.shadowBlur = 20 * s; c.fillStyle = body;
-  P.forEach((p, i) => { c.globalAlpha = i ? .55 : 1; c.fill(p); }); c.shadowBlur = 5 * s; c.lineWidth = 1.1; c.strokeStyle = 'rgba(226,255,251,.75)'; P.forEach((p, i) => { c.globalAlpha = i ? .5 : 1; c.stroke(p); });
-  c.globalAlpha = 1; c.shadowBlur = 10 * s; c.fillStyle = '#fff'; f.e.forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill(); });
-  c.shadowBlur = 0; c.fillStyle = 'rgba(7,30,33,.42)'; (f.n || []).forEach(x => c.fill(new Path2D(x)));   // masque et rayures du tanuki
-  c.globalCompositeOperation = 'destination-in'; const g = c.createLinearGradient(-m, 0, f.w * .75, 0); g.addColorStop(0, 'rgba(0,0,0,.12)'); g.addColorStop(1, '#000'); c.fillStyle = g; c.fillRect(-m, -m, f.w + 2 * m, f.h + 2 * m);
-  return cv; })();
-const spGhost = (w, h, k) => { if (!k) { if (!SP.bag.length) SP.bag = Object.keys(SP_FORMS).sort(() => Math.random() - .5); k = SP.bag.pop(); }
-  const f = SP_FORMS[k], size = Math.min(340, Math.max(190, w * .24)) * ({ lapin: .72, tanuki: .82, chat: .8, corbeau: .85 }[k] || 1) * rnd(.8, 1.1), dir = Math.random() < .5 ? 1 : -1;
-  return { k, w: size, h: size * f.h / f.w, dir, x: dir > 0 ? -size : w + size, y: rnd(h * .1, h * .78), v: rnd(38, 60) * ({ saut: 1.35, marche: .75 }[f.m] || 1), t: rnd(0, 6), a: rnd(.8, 1) }; };
+const SP = { cv: null, c: null, raf: 0, last: 0, t: 0, flies: [], glows: [] };
 const spLight = (c, x, y, r, a, rgb) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
-// Dessin préparé une fois sur un canvas à part, à l'échelle s.
-const spMake = (k, w, h, s, draw) => SP.img[k] ||= (() => { const cv = document.createElement('canvas'); cv.width = w * s; cv.height = h * s; const c = cv.getContext('2d'); c.scale(s, s); draw(c, s); return cv; })();
-const spCorner = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
-const spLantern = () => spMake('lanterne', 80, 110, 2, (c, s) => { spLight(c, 40, 52, 40, .5, '255,176,88'); const g = c.createLinearGradient(0, 26, 0, 80); g.addColorStop(0, 'rgba(214,96,52,.9)'); g.addColorStop(.6, 'rgba(255,186,102,.95)'); g.addColorStop(1, 'rgba(255,232,176,1)');
-  c.fillStyle = g; c.beginPath(); c.moveTo(24, 34); c.quadraticCurveTo(40, 20, 56, 34); c.quadraticCurveTo(60, 56, 52, 78); c.lineTo(28, 78); c.quadraticCurveTo(20, 56, 24, 34); c.fill();
-  c.strokeStyle = 'rgba(120,42,22,.5)'; c.lineWidth = 1; for (const y of [42, 54, 66]) { c.beginPath(); c.moveTo(23, y); c.quadraticCurveTo(40, y + 4, 57, y); c.stroke(); } c.fillStyle = 'rgba(120,42,22,.8)'; c.fillRect(29, 77, 22, 2.5); });
-const spMarcheur = i => spMake('cortege' + i, 100, 120, 2.4, (c, s) => { const f = SP_CORTEGE[i], p = new Path2D(f.d), g = c.createLinearGradient(0, 0, 0, 90); c.translate(12, 16); g.addColorStop(0, f.a ? 'rgba(255,190,110,.85)' : 'rgba(201,255,250,.8)'); g.addColorStop(1, f.a ? 'rgba(214,96,52,.6)' : 'rgba(47,158,152,.35)');
-  c.shadowColor = f.a ? 'rgba(255,176,88,.9)' : 'rgba(143,230,222,.8)'; c.shadowBlur = 9 * s; c.fillStyle = g; c.fill(p, 'nonzero'); c.shadowBlur = 0; c.lineWidth = 1; c.strokeStyle = 'rgba(235,255,252,.7)'; c.stroke(p);
-  c.fillStyle = '#071014'; f.e.forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill(); }); c.fillStyle = '#eafffc'; f.e.forEach(([x, y, r]) => { c.beginPath(); c.arc(x + r * .25, y - r * .2, r * .38, 0, 6.3); c.fill(); });
-  if (f.l) { const [x, y] = f.l; c.strokeStyle = 'rgba(201,255,250,.7)'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x - 4, y + 22); c.lineTo(x + 8, y - 14); c.lineTo(x + 14, y - 12); c.stroke(); spLight(c, x + 14, y, 17, .6, '255,176,88'); c.fillStyle = 'rgba(255,208,132,.95)'; c.beginPath(); c.ellipse(x + 14, y, 5, 7, 0, 0, 6.3); c.fill(); } });
-// Saison (mois de la journée RP) : pétales de cerisier au printemps, érable en automne, neige en hiver, et davantage de lucioles en été.
-const spSaison = () => SP.saison || ['neige', 'neige', 'petale', 'petale', 'petale', 'ete', 'ete', 'ete', 'erable', 'erable', 'erable', 'neige'][rpDay.getMonth()];
-const spFeuille = k => spMake(k, 40, 40, 1.5, c => { c.translate(20, 20);
-  if (k === 'petale') { const g = c.createLinearGradient(0, -13, 0, 13); g.addColorStop(0, 'rgba(255,214,226,.95)'); g.addColorStop(1, 'rgba(236,140,170,.8)'); c.fillStyle = g; c.fill(new Path2D('M0 13C-11 5-11-6-5-12L0-8L5-12C11-6 11 5 0 13Z')); }
-  else { c.fillStyle = 'rgba(214,88,48,.9)'; c.fill(new Path2D('M0-17L3-8L9-12L8-4L17-5L11 2L14 7L5 7L1 10L1 17L-1 17L-1 10L-5 7L-14 7L-11 2L-17-5L-8-4L-9-12L-3-8Z')); c.strokeStyle = 'rgba(255,190,120,.6)'; c.lineWidth = .8; c.stroke(new Path2D('M0 10V-13M0 6L-12-2M0 6L12-2')); } });
-const spSoir = () => { const h = new Date().getHours(); return h >= 18 || h < 6; };
-// Rendez-vous des scènes rares, en secondes d'animation : papillons souvent, défilé toutes les 2 à 4 minutes, dragon toutes les 6 à 10 minutes.
-const SP_RARE = { papillons: [14, 32], defile: [130, 250], dragon: [360, 600] };
-const spScene = (k, w, h) => { const dir = Math.random() < .5 ? 1 : -1, big = w > 900;
-  if (k === 'papillons') SP.scenes.push({ k, t: 0, x: dir > 0 ? -40 : w + 40, y: rnd(h * .2, h * .7), dir, L: Array.from({ length: big ? 7 : 5 }, () => ({ dx: rnd(-55, 55), dy: rnd(-45, 45), s: rnd(.7, 1.25), p: rnd(0, 6.3), c: Math.random() < .5 ? '143,230,222' : '196,178,255' })) });
-  // le défilé passe au-dessus de la barre du bas sur téléphone, au pied de l'écran sur PC
-  if (k === 'defile') { const n = big ? 7 : 6, z = big ? 1.15 : .82, nav = document.querySelector('nav')?.getBoundingClientRect(); SP.scenes.push({ k, t: 0, dir, z, x: dir > 0 ? -20 : w + 20, y: (nav && nav.width > w * .8 && nav.top > h * .5 ? nav.top : h) - 6, L: Array.from({ length: n }, (_, i) => (i + SP.tour) % SP_CORTEGE.length) }); SP.tour++; }
-  if (k === 'dragon') SP.scenes.push({ k, t: 0, dir, x: dir > 0 ? 0 : w, y: rnd(h * .28, h * .5), len: Math.max(620, w * .85), z: big ? 1 : .68 }); };
-const spPapillons = (c, p, w, dt) => { p.x += p.dir * 34 * dt; for (const b of p.L) { const x = p.x + b.dx + Math.sin(p.t * .9 + b.p) * 26, y = p.y + b.dy + Math.sin(p.t * 1.7 + b.p * 2) * 18, f = .18 + .82 * Math.abs(Math.sin(p.t * 7 + b.p)); spLight(c, x, y, 20 * b.s, .3, b.c);
-    c.save(); c.translate(x, y); c.rotate(p.dir * .45 + Math.sin(p.t + b.p) * .3); c.scale(b.s, b.s); c.fillStyle = `rgba(${b.c},.75)`; for (const d of [-1, 1]) { c.save(); c.scale(d * f, 1); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(4, -13, 16, -13, 14, -3); c.bezierCurveTo(13, 1, 6, 2, 0, 1); c.bezierCurveTo(9, 3, 11, 11, 6, 12); c.bezierCurveTo(2, 12, 0, 6, 0, 0); c.fill(); c.restore(); }
-    c.fillStyle = 'rgba(240,255,253,.9)'; c.fillRect(-.7, -5, 1.4, 11); c.restore(); }
-  return p.dir > 0 ? p.x < w + 100 : p.x > -100; };
-const spDefile = (c, p, w, dt) => { p.x += p.dir * 30 * dt; const pas = 74 * p.z, W = 100 * p.z, H = 120 * p.z; let vu = false;
-  p.L.forEach((i, n) => { const x = p.x - p.dir * (n * pas + W / 2), hop = Math.abs(Math.sin(p.t * 3.4 + n * 1.1)); if (x > -W && x < w + W) vu = true; c.save(); c.translate(x, p.y - hop * 5 * p.z); c.scale(p.dir, 1); c.rotate(Math.sin(p.t * 3.4 + n * 1.1) * .05); c.globalAlpha = .85; c.drawImage(spMarcheur(i), -W / 2, -104 * p.z, W, H); c.restore(); });
-  return vu || p.t < 6; };
-// Dragon de brume : un long corps qui suit sa tête le long d'une vague, en rubans superposés, avec crête, pattes, crinière et moustaches.
-const spDragon = (c, p, w, dt) => { p.x += p.dir * (w > 900 ? 105 : 72) * dt; const N = 64, z = p.z, at = u => { const x = p.x - p.dir * p.len * u, a = x / (150 * z + 60) + p.t * .35 * p.dir; return [x, p.y + Math.sin(a) * 62 * z + Math.sin(a * .43) * 34 * z]; };
-  const P = Array.from({ length: N + 1 }, (_, i) => at(i / N)), wd = u => z * (u < .06 ? 13 + u * 150 : 22 * Math.pow(1 - (u - .06) / .94, .75) + 1.5), side = (k, d) => P.map(([x, y], i) => { const [ax, ay] = P[Math.max(0, i - 1)], [bx, by] = P[Math.min(N, i + 1)], l = Math.hypot(bx - ax, by - ay) || 1, r = wd(i / N) * k; return [x + d * (by - ay) / l * r, y - d * (bx - ax) / l * r]; });
-  const ruban = (k, fill) => { const A = side(k, 1), B = side(k, -1).reverse(); c.beginPath(); A.concat(B).forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fillStyle = fill; c.fill(); return A; };
-  const g = (a, b) => { const q = c.createLinearGradient(p.x, 0, p.x - p.dir * p.len, 0); q.addColorStop(0, `rgba(190,255,248,${a})`); q.addColorStop(.6, `rgba(90,200,192,${a * .7})`); q.addColorStop(1, `rgba(47,158,152,${b})`); return q; };
-  c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; for (let i = 0; i < N; i += 3) spLight(c, P[i][0], P[i][1], wd(i / N) * 3 + 12, .13 * (1 - i / N), '110,220,210'); ruban(1, g(.42, .02)); ruban(.45, g(.3, .02));
-  const haut = side(1, -p.dir), bas = side(1, p.dir); c.fillStyle = 'rgba(190,255,248,.5)';   // crête dorsale
-  for (let i = 4; i < N - 6; i += 2) { const h = wd(i / N) * .8, [x, y] = haut[i], [x2, y2] = haut[i + 1], s = y < P[i][1] ? -1 : 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x2 - p.dir * h * .7, y2 + s * h); c.lineTo(x2, y2); c.fill(); }
-  c.strokeStyle = 'rgba(190,255,248,.45)';   // écailles, puis pattes
-  c.lineWidth = 1; for (let i = 4; i < N - 14; i += 2) { const [x, y] = P[i], r = wd(i / N) * .55; c.beginPath(); c.arc(x, y, r, p.dir > 0 ? 2 : -1.1, p.dir > 0 ? 4.2 : 1.1); c.stroke(); }
-  for (const i of [14, 17, 38, 41]) { const [x, y] = bas[i], s = y > P[i][1] ? 1 : -1, k = Math.sin(p.t * 2 + i) * 6 * z; c.lineWidth = 6 * z; c.beginPath(); c.moveTo(x, y); c.lineTo(x - p.dir * 16 * z, y + s * 18 * z + k); c.lineTo(x + p.dir * 2 * z, y + s * 34 * z + k); c.stroke(); c.lineWidth = 2 * z; for (const a of [-5, 3, 11]) { c.beginPath(); c.moveTo(x + p.dir * 2 * z, y + s * 34 * z + k); c.lineTo(x + p.dir * (a + 6) * z, y + s * 43 * z + k); c.stroke(); } }
-  const [hx, hy] = P[0], [nx, ny] = P[2]; c.translate(hx, hy); c.scale(p.dir * z, z); c.rotate(Math.max(-.5, Math.min(.5, Math.atan2(hy - ny, Math.abs(hx - nx))))); // tête
-  c.lineWidth = 3; for (let i = 0; i < 7; i++) { const a = -20 + i * 7, f = Math.sin(p.t * 3 + i) * 6; c.strokeStyle = `rgba(143,230,222,${.65 - i * .05})`; c.beginPath(); c.moveTo(-4, a * .7); c.quadraticCurveTo(-28, a + f, -58 - (i % 3) * 9, a * 1.6 + f * 1.6); c.stroke(); }
-  c.fillStyle = 'rgba(170,240,232,.72)'; c.fill(new Path2D('M-8-18C4-26 20-24 30-16C42-14 56-12 64-5C68-1 66 3 60 3L36 4C42 8 52 9 58 9C60 13 54 17 46 17C32 19 14 20 2 17C-8 14-14 4-13-6C-13-12-11-16-8-18Z'));
-  c.strokeStyle = 'rgba(214,255,250,.85)'; c.lineWidth = 3.4; c.stroke(new Path2D('M8-22C2-36-12-42-26-44M-6-39C-12-46-14-50-14-56M16-22C14-32 6-40-2-46')); c.lineWidth = 1.8;
-  const m = Math.sin(p.t * 2.4) * 9; c.beginPath(); c.moveTo(60, -4); c.bezierCurveTo(84, -18 + m, 88, 14 - m, 48, 30 + m); c.moveTo(58, 1); c.bezierCurveTo(76, 14 - m, 60, 34 + m, 28, 40 - m); c.stroke();
-  c.fillStyle = '#fff'; spLight(c, 24, -9, 11, .5, '255,190,110'); c.beginPath(); c.ellipse(24, -9, 4.4, 2.8, .2, 0, 6.3); c.fill(); c.restore();
-  return p.dir > 0 ? p.x < w + p.len + 80 : p.x > -p.len - 80; };
-const SP_DRAW = { papillons: spPapillons, defile: spDefile, dragon: spDragon };
 const spFrame = now => { const cv = SP.cv;
   if (!cv?.isConnected || current !== 'home' || document.hidden) { SP.raf = 0; return; }
   SP.raf = requestAnimationFrame(spFrame); if (now - SP.last < 31) return;
@@ -3934,36 +3757,12 @@ const spFrame = now => { const cv = SP.cv;
   // lueurs : trois nappes très lentes
   while (SP.glows.length < 3) SP.glows.push({ x: rnd(0, 1), y: rnd(.1, .9), r: rnd(.3, .5), t: rnd(0, 6.3), s: rnd(.05, .11) });
   for (const g of SP.glows) { const a = SP.t * g.s + g.t; spLight(c, w * (g.x + .16 * Math.sin(a)), h * (g.y + .14 * Math.cos(a * 1.3)), Math.max(w, h) * g.r, .1 + .04 * Math.sin(a * 3), '47,158,152'); }
-  // lanternes de papier : elles montent lentement, bien plus nombreuses le soir et la nuit
-  const nL = (spSoir() ? 1 : .35) * (w > 900 ? 9 : 5); while (SP.lamps.length < Math.round(nL)) SP.lamps.push({ x: rnd(.03, .97), y: SP.lampes ? h + 60 : rnd(0, h), s: rnd(.32, .85), t: rnd(0, 6.3) }); SP.lampes = true;
-  SP.lamps = SP.lamps.filter(p => { p.t += dt; p.y -= (7 + 15 * p.s) * dt; const H = 110 * p.s, W = 80 * p.s; c.save(); c.translate(p.x * w + Math.sin(p.t * .35) * 22, p.y); c.rotate(Math.sin(p.t * .8) * .07); c.globalAlpha = (.42 + .4 * p.s) * (.88 + .12 * Math.sin(p.t * 5)); c.drawImage(spLantern(), -W / 2, -H / 2, W, H); c.restore(); return p.y > -70; });
-  // esprits : la silhouette ondule par tranches, davantage vers la queue
-  if (SP.ghosts.length < (w > 900 ? 3 : 2) && SP.t > SP.next) { SP.ghosts.push(spGhost(w, h)); SP.next = SP.t + rnd(3.5, 8); }
-  SP.ghosts = SP.ghosts.filter(p => { p.x += p.dir * p.v * dt; p.t += dt; const img = spSprite(p.k), mv = SP_FORMS[p.k].m, jump = mv === 'saut', ph = p.t * (jump ? 2.6 : mv === 'marche' ? 3.4 : 1.1);
-    const y = p.y + Math.sin(ph) * (jump ? 16 : mv === 'marche' ? 3 : 10), edge = Math.min(1, Math.min(p.x + p.w, w - p.x + p.w) / (p.w * 1.2));
-    // tranches de 3 pixels entiers, dessinées à part : aucune couture visible
-    const T = SP.tmp ||= document.createElement('canvas'), W = Math.round(p.w * dpr), H = Math.round(p.h * dpr), m = Math.round(H * .12); T.width = W; T.height = H + 2 * m; const tc = T.getContext('2d');
-    for (let x = 0; x < W; x += 3) { const tail = 1 - x / W; tc.drawImage(img, x / W * img.width, 0, 3 / W * img.width, img.height, x, m + Math.sin(p.t * 3.2 - tail * 4.5) * H * .1 * tail * tail, 3, H); }
-    c.globalAlpha = Math.max(0, edge) * p.a * (.82 + .18 * Math.sin(p.t * 1.7));
-    c.save(); c.translate(p.x + p.w / 2, y); c.scale(p.dir, 1); if (jump) c.rotate(Math.cos(ph) * .09); c.drawImage(T, -p.w / 2, -p.h / 2 - m / dpr, p.w, p.h + 2 * m / dpr); c.restore();
-    if (Math.random() < dt * 3) SP.flies.push({ x: p.x + rnd(p.dir > 0 ? 0 : p.w * .5, p.dir > 0 ? p.w * .5 : p.w), y: y + rnd(-p.h / 3, p.h / 3), r: rnd(.8, 1.6), t: 0, sp: 1.2, vx: -p.dir * rnd(2, 9), vy: rnd(-12, -3), life: rnd(1.5, 3), c: '143,230,222' });
-    return p.dir > 0 ? p.x < w + p.w : p.x > -p.w * 2; });
-  // scènes : papillons, défilé nocturne, dragon de brume (jamais le défilé et le dragon ensemble)
-  c.globalAlpha = 1; for (const k in SP_RARE) if (SP.t > SP.soon[k]) { if (k !== 'papillons' && SP.scenes.some(p => p.k !== 'papillons')) SP.soon[k] = SP.t + 20; else { spScene(k, w, h); SP.soon[k] = SP.t + rnd(...SP_RARE[k]); } }
-  SP.scenes = SP.scenes.filter(p => { p.t += dt; c.globalAlpha = 1; return SP_DRAW[p.k](c, p, w, dt); }); c.globalAlpha = 1;
-  // saison : pétales, feuilles d'érable ou neige (pas de neige en double quand la météo en fait déjà tomber)
-  const sa = spSaison(), nS = sa === 'ete' || sa === 'neige' && ['snow', 'blizzard'].includes(FX.raf ? FX.kind : '') ? 0 : (sa === 'neige' ? 2 : 1) * (w > 900 ? 16 : 9);
-  if (SP.sa !== sa) { SP.sa = sa; SP.leaves = []; } while (SP.leaves.length < nS) SP.leaves.push({ x: rnd(-.1, 1), y: SP.leaves.plein ? -20 : rnd(-20, h), s: rnd(.35, .8), t: rnd(0, 6.3), v: rnd(16, 34), r: rnd(-1, 1) }); SP.leaves.plein = true;
-  c.globalCompositeOperation = 'source-over'; const L2 = SP.leaves.filter(p => { p.t += dt; p.y += p.v * dt; p.x += (12 + Math.sin(p.t * .9) * 16) * dt / w; const x = p.x * w;
-    if (sa === 'neige') { c.fillStyle = `rgba(226,244,242,${.25 + p.s * .5})`; c.beginPath(); c.arc(x, p.y, .8 + p.s * 2, 0, 6.3); c.fill(); }
-    else { c.save(); c.translate(x, p.y); c.rotate(p.t * p.r); c.scale(p.s, p.s * (.35 + .65 * Math.abs(Math.cos(p.t * 1.1)))); c.globalAlpha = .75; c.drawImage(spFeuille(sa), -20, -20, 40, 40); c.restore(); }
-    return p.y < h + 24 && p.x < 1.1; }); L2.plein = true; SP.leaves = L2; c.globalAlpha = 1; c.globalCompositeOperation = 'lighter';
-  // lucioles, et poussière laissée par les esprits
-  while (SP.flies.filter(p => !p.life).length < (w > 900 ? 26 : 14) * (sa === 'ete' ? 1.7 : 1)) SP.flies.push({ x: rnd(0, w), y: rnd(0, h), r: rnd(1.1, 2.1), t: rnd(0, 6.3), sp: rnd(.4, 1.1), vx: rnd(-9, 9), vy: rnd(-7, 5), c: Math.random() < .6 ? '244,226,150' : '143,230,222' });
+  // lucioles
+  while (SP.flies.length < (w > 900 ? 26 : 14)) SP.flies.push({ x: rnd(0, w), y: rnd(0, h), r: rnd(1.1, 2.1), t: rnd(0, 6.3), sp: rnd(.4, 1.1), vx: rnd(-9, 9), vy: rnd(-7, 5), c: Math.random() < .6 ? '244,226,150' : '143,230,222' });
   c.globalAlpha = 1;
   SP.flies = SP.flies.filter(p => { p.t += dt * p.sp; p.x += (p.vx + Math.sin(p.t * 1.3) * 9) * dt; p.y += (p.vy + Math.cos(p.t) * 7) * dt;
-    const a = p.life ? Math.max(0, 1 - p.t / p.life) * .7 : .1 + .75 * Math.max(0, Math.sin(p.t * 1.6)); spLight(c, p.x, p.y, p.r * 7, a * .55, p.c); c.fillStyle = `rgba(255,252,226,${a})`; c.beginPath(); c.arc(p.x, p.y, p.r * .75, 0, 6.3); c.fill();
-    return (p.life ? p.t < p.life : true) && p.x > -30 && p.x < w + 30 && p.y > -30 && p.y < h + 30; });
+    const a = .1 + .75 * Math.max(0, Math.sin(p.t * 1.6)); spLight(c, p.x, p.y, p.r * 7, a * .55, p.c); c.fillStyle = `rgba(255,252,226,${a})`; c.beginPath(); c.arc(p.x, p.y, p.r * .75, 0, 6.3); c.fill();
+    return p.x > -30 && p.x < w + 30 && p.y > -30 && p.y < h + 30; });
 };
 const spOff = () => { cancelAnimationFrame(SP.raf); SP.raf = 0; SP.cv?.remove(); root.classList.remove('esprits'); };
 const spStart = () => { if (current !== 'home' || !fxWanted() || fxReduced()) return spOff();
@@ -4043,7 +3842,7 @@ function renderHome() {
           <span class="state ${s.done || rpPlayed[c.id] ? 'done' : ''}">${s.done ? '✓ Terminé' : rpPlayed[c.id] ? '✓ Jouée en RP' : (s.mood || s.checked.size || s.trip ? 'En cours' : 'À remplir')}</span></button>`; }).join('')}
     </div>
     ${fxToggleHtml()}`;
-  fxStart(); spStart();
+  spStart();
 }
 
 // Réaffichage sans saut de page : la hauteur est gardée pendant le remplacement, et l'élément touché
@@ -4708,7 +4507,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-yk]'
 
 // Pages du groupe : { id: affichage }. Tout autre identifiant est celui d'un personnage.
 const PAGES = { home: renderHome, journal: renderJournal, profils: renderProfils, events: renderEvents, actualites: renderActus, enquetes: renderProjects, search: renderSearch };
-function go(id, keep) { if (!keep) ykView.id = null; resetSpacer(); lastPage = null; current = id; renderNav(); if (id !== 'home') { fxOff(); spOff(); } PAGES[id] ? PAGES[id]() : renderChar(id); window.scrollTo({ top:0 }); }
+function go(id, keep) { if (!keep) ykView.id = null; resetSpacer(); lastPage = null; current = id; renderNav(); if (id !== 'home') spOff(); PAGES[id] ? PAGES[id]() : renderChar(id); window.scrollTo({ top:0 }); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-wrap-open]'); if (!b) return;
