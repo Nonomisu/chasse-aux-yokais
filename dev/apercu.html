@@ -1045,6 +1045,46 @@ html:root.esprits { background: radial-gradient(ellipse 90% 26rem at 50% 0, rgba
 .yk-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; } .yk-list li { padding-left: 1.5rem; position: relative; line-height: 1.5; }
 .yk-list li::before { content: ""; position: absolute; left: .15rem; top: .5em; width: .55rem; height: .55rem; transform: rotate(45deg); background: var(--accent); } .yk-list.faib li::before { background: none; border: 1.5px solid #e0796a; }
 .yk-mj { margin-top: 1.6rem; padding: .8rem 1rem; border: 1px dashed #a5362c; border-radius: 3px; } .yk-mj summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; } .yk-mj small { color: var(--dim); } .yk-mj .yk-facts { margin-top: .8rem; }
+/* Contrats de chasse (Unegen) : l'affiche est un parchemin, tout le reste suit les couleurs de la fiche. */
+.ct-sum { margin: .2rem 0 0; color: var(--dim); }
+.ct { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; } .ct p.reserved { margin: 0; text-align: left; }
+.ct-h { display: flex; align-items: baseline; gap: .6rem; margin: 1rem 0 0; } .ct-h h3 { margin: 0; } .ct-h b { font: 500 .9rem/1 var(--body); color: var(--dim); }
+.ct-ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.ct-li { border: 1px solid var(--rule); border-radius: 3px; background: color-mix(in srgb, var(--surface) 70%, transparent); text-align: left; }
+.ct-open { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr) auto; gap: .15rem .9rem; align-items: center; width: 100%; padding: .7rem .8rem; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.ct-open .ct-sil { grid-row: 1 / span 3; width: 4.4rem; height: 4.4rem; padding: .3rem; box-sizing: border-box; --pap: #d9c49a; color: #2b1d10; background: radial-gradient(circle, #e6d5b0, #cfb789); border-radius: 2px; }
+.ct-open strong { font: 500 1.12rem/1.25 var(--body); overflow-wrap: anywhere; } .ct-open small { grid-column: 2 / -1; color: var(--dim); font-size: .9rem; line-height: 1.35; } .ct-open .ct-g { grid-column: 2 / -1; color: var(--gold); }
+.ct-rk { align-self: start; min-width: 2.1rem; padding: .25rem .4rem; border: 1px solid var(--gold); border-radius: 2px; color: var(--gold); font: 700 1rem/1 var(--display); text-align: center; }
+@media (hover: hover) { .ct-li:hover { border-color: var(--gold); } } .ct-open:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+.ct-plus { display: grid; gap: .7rem; padding: 0 .8rem .8rem; }
+.ct-jauge { display: grid; gap: .35rem; font-size: .92rem; } .ct-jauge i { display: block; height: 4px; background: var(--rule); } .ct-jauge i::before { content: ''; display: block; height: 100%; width: var(--p); background: var(--gold); } .ct-jauge.late { color: #e59a86; } .ct-jauge.late i::before { background: #d0604f; }
+.ct-av { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .92rem; } .ct-av > span { color: var(--dim); }
+.ct-av button { min-height: 40px; padding: .3rem .8rem; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--text); font: 400 .95rem/1 var(--body); cursor: pointer; } .ct-av button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.ct-act { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; } .ct-act label { display: flex; align-items: center; gap: .5rem; font-size: .92rem; } .ct-act .link { min-height: 40px; }
+.ct-act input[type=date] { width: auto; }
+.tabs .ct-n { display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; margin-left: .35rem; border-radius: 999px; background: var(--gold); color: var(--bg); font: 700 .72rem/1 var(--body); letter-spacing: 0; }
+.ct-arch { margin-top: .4rem; } .ct-arch summary { cursor: pointer; color: var(--dim); min-height: 40px; display: flex; align-items: center; } .ct-arch .ct-li { opacity: .8; }
+/* Fenêtre de l'affiche */
+.ct-win { width: min(26rem, 96vw); max-width: none; max-height: 96dvh; padding: 0; border: 0; background: none; color: var(--text); overflow: visible; }
+.ct-win[open] { display: flex; flex-direction: column; } .ct-win::backdrop { background: rgba(5,7,12,.84); }
+.ct-scroll { min-height: 0; overflow-y: auto; position: relative; overscroll-behavior: contain; padding: .5rem .5rem 0; outline: none; }
+.ct-af { --pap: #dcc8a0; --enc: #2b1d10; position: relative; padding: 1rem 1.15rem .9rem; color: var(--enc); text-align: center; font-family: "Spectral", Georgia, serif;
+  background: radial-gradient(ellipse at 50% 38%, rgba(255,246,218,.55), transparent 58%), radial-gradient(ellipse at 0 0, rgba(98,58,22,.5), transparent 32%), radial-gradient(ellipse at 100% 100%, rgba(84,48,18,.55), transparent 38%), radial-gradient(ellipse at 100% 0, rgba(98,58,22,.3), transparent 26%), radial-gradient(ellipse at 0 100%, rgba(98,58,22,.35), transparent 30%), #dcc8a0;
+  clip-path: polygon(0 5px, 9% 1px, 22% 6px, 38% 0, 55% 4px, 71% 1px, 86% 6px, 100% 2px, calc(100% - 4px) 17%, 100% 33%, calc(100% - 5px) 52%, 100% 70%, calc(100% - 3px) 86%, 100% calc(100% - 4px), 84% 100%, 66% calc(100% - 5px), 47% 100%, 29% calc(100% - 4px), 12% 100%, 2px calc(100% - 3px), 5px 81%, 0 62%, 4px 44%, 0 25%); }
+.ct-af p, .ct-af h2 { margin: 0; text-align: center; } .ct-top { display: flex; justify-content: space-between; font-size: .82rem; color: #5c4227; }
+.ct-win .ct-scroll .ct-af h2 { display: block; font: 700 clamp(1.3rem, 6.4vw, 1.7rem)/1.15 "Cinzel", Georgia, serif; letter-spacing: 0; text-transform: none; color: var(--enc); text-shadow: none; } .ct-af h2::after { display: none; }
+.ct-fig { position: relative; margin: .3rem 0 .1rem; } .ct-fig .ct-sil { display: block; width: 11.5rem; height: 9.6rem; margin: 0 auto; }
+.ct-kj { position: absolute; left: .1rem; top: .4rem; display: grid; font: 700 1.75rem/1.08 "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; color: rgba(43,29,16,.78); }
+.ct-sceau { position: absolute; right: -.1rem; top: .2rem; display: grid; align-content: center; justify-items: center; width: 4.5rem; height: 4.5rem; border: 3px double #a5281f; border-radius: 50%; color: #a5281f; transform: rotate(9deg); font: 700 1.7rem/1 "Cinzel", Georgia, serif; } .ct-sceau small { font: 500 .72rem/1.2 "Spectral", Georgia, serif; } .ct-sceau.l3 { font-size: 1.35rem; }
+.ct-tamp { position: absolute; left: 50%; top: 58%; padding: .15rem .8rem; border: 3px solid #a5281f; color: #a5281f; background: rgba(220,200,160,.55); transform: translate(-50%, -50%) rotate(-13deg); font: 700 1.5rem/1.2 "Cinzel", Georgia, serif; white-space: nowrap; }
+.ct-af .ct-cible { font: 500 1.4rem/1.2 "Spectral", Georgia, serif; overflow-wrap: anywhere; }
+.ct-af .ct-gils { margin: .3rem 0 .4rem; font: 700 1.75rem/1.1 "Cinzel", Georgia, serif; font-variant-numeric: lining-nums; } .ct-gils small { font: 500 1rem/1 "Spectral", Georgia, serif; }
+.ct-af .ct-txt { padding: .45rem 0 .55rem; border-top: 1px solid rgba(43,29,16,.5); font-style: italic; line-height: 1.42; }
+.ct-dl { margin: 0; padding: .45rem 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .18rem .8rem; border-top: 1px solid rgba(43,29,16,.5); border-bottom: 1px solid rgba(43,29,16,.5); text-align: left; line-height: 1.35; } .ct-dl dt { color: #5c4227; } .ct-dl dd { margin: 0; text-align: right; font-weight: 500; overflow-wrap: anywhere; }
+.ct-foot { display: flex; justify-content: space-between; align-items: end; gap: .8rem; padding-top: .45rem; text-align: left; font-size: .88rem; line-height: 1.3; } .ct-foot span b { display: block; font-weight: 500; font-size: .98rem; } .ct-foot svg { flex: none; width: 5.6rem; height: 2rem; }
+.ct-bar { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: .5rem .5rem 0; padding: .6rem .6rem max(.6rem, env(safe-area-inset-bottom)); background: var(--bg); border: 1px solid var(--rule); } .ct-bar .btn { min-height: 46px; margin: 0; } .ct-bar .main { grid-column: 1 / -1; background: var(--gold); border-color: var(--gold); color: var(--bg); } .ct-bar .solo { grid-column: 1 / -1; }
+.ct-nav { position: absolute; z-index: 1; top: 12.2rem; width: 46px; height: 46px; border: 0; background: none; cursor: pointer; } .ct-nav::before { content: ''; display: block; margin: auto; width: 17px; height: 28px; background: #a5281f; clip-path: polygon(100% 0, 0 50%, 100% 100%); } .ct-nav.av { right: .6rem; } .ct-nav.av::before { transform: scaleX(-1); } .ct-nav.ar { left: .6rem; }
+.ct-win button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 </style>
 
 <div class="layout">
@@ -2464,7 +2504,7 @@ const RANKS = ['D', 'C', 'B', 'A', 'S', 'SS', 'SSS'];
 const CONTRACTS = {};   // id → { start:'AAAA-MM-JJ', days, rank, monster, place }
 const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const dayIndex = k => Math.round((new Date(isoDay(rpDay) + 'T12:00') - new Date(k.start + 'T12:00')) / 864e5) + 1;
-const activeContract = id => { const k = CONTRACTS[id]; if (!k) return null; const n = dayIndex(k);
+const activeContract = id => { const p = contratDuJour(id); if (p) return p; const k = CONTRACTS[id]; if (!k) return null; const n = dayIndex(k);
   return n >= 1 && (!k.days || n <= k.days) ? { ...k, n } : null; };
 const contractDay = k => !k.days ? `jour ${k.n}` : k.days === 1 ? '1 jour' : k.n === k.days ? `dernier jour (${k.n}/${k.days})` : `jour ${k.n}/${k.days}`;
 const contractText = k => { if (!k) return ''; const bits = [!k.days ? `jour ${k.n}` : k.days === 1 ? '1 jour' : `jour ${k.n}/${k.days}`];
@@ -2822,10 +2862,11 @@ const wrapExtrasHtml = (c, y) => {
 
 // ---------- Onglets de la fiche : Journée / Historique / Fiche ----------
 const tabsHtml = id => `<div class="tabs" role="tablist">
-  <button type="button" role="tab" data-view="day" aria-selected="${!['history', 'fiche', 'liens'].includes(state[id].view)}">Journée</button>
+  <button type="button" role="tab" data-view="day" aria-selected="${!['history', 'fiche', 'liens', 'contrats'].includes(state[id].view)}">Journée</button>
   <button type="button" role="tab" data-view="history" aria-selected="${state[id].view === 'history'}">Historique</button>
   <button type="button" role="tab" data-view="fiche" aria-selected="${state[id].view === 'fiche'}">Fiche</button>
-  <button type="button" role="tab" data-view="liens" aria-selected="${state[id].view === 'liens'}">Liens</button></div>`;
+  <button type="button" role="tab" data-view="liens" aria-selected="${state[id].view === 'liens'}">Liens</button>${CONTRATS_DE.includes(id) ? `
+  <button type="button" role="tab" data-view="contrats" aria-selected="${state[id].view === 'contrats'}">Contrats de chasse${(n => n ? `<span class="ct-n" aria-label="${n} en attente">${n}</span>` : '')(ctMien(id) ? ctOffres().length : 0)}</button>` : ''}</div>`;
 const bindTabs = id => document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
   state[id].view = b.dataset.view; renderChar(id); window.scrollTo({ top:0 }); if (b.dataset.view === 'liens') openLinks();
 }));
@@ -3857,6 +3898,7 @@ const compressShot = (file, side0 = 1400, max = 600e3) => new Promise((ok, ko) =
     ok(out); };
   im.onerror = () => { URL.revokeObjectURL(url); ko(new Error('image')); }; im.src = url; });
 function renderHome() {
+  ctNews();
   setTimeout(birthdayNews, 0);
   root.className = 't-yokai';
   const visible = C.filter(shown);
@@ -4045,7 +4087,7 @@ const resetSpacer = () => { spacer().style.height = '0px'; };
 let toggleH = null;
 document.addEventListener('click', e => { if (e.target.closest('#view summary')) toggleH = fullH(); }, true);
 document.addEventListener('toggle', e => { if (toggleH != null && e.target.closest?.('#view')) { holdHeight(toggleH); toggleH = null; } }, true);
-const pageKey = id => { const s = state[id]; return id + ':' + (s.view === 'history' || s.view === 'liens' ? s.view : s.view === 'fiche' ? (fpEdit.has(id) ? 'fiche-saisie' : 'fiche') : s.done || !canEdit(id) ? 'recap' : 'form'); };
+const pageKey = id => { const s = state[id]; return id + ':' + (['history', 'liens', 'contrats'].includes(s.view) ? s.view : s.view === 'fiche' ? (fpEdit.has(id) ? 'fiche-saisie' : 'fiche') : s.done || !canEdit(id) ? 'recap' : 'form'); };
 function renderChar(id) {
   const view = document.getElementById('view');
   if (lastPage !== pageKey(id)) {   // autre fiche ou autre vue (récap, historique…) : affichage neuf
@@ -4086,6 +4128,7 @@ function renderCharNow(id) {
   if (s.view === 'history') return renderHistory(id);
   if (s.view === 'fiche') return renderFiche(id);
   if (s.view === 'liens') return renderLiens(id);
+  if (s.view === 'contrats' && CONTRATS_DE.includes(id)) return renderContrats(id);
   root.className = t.cls;
   // Activités retirées de la liste (ex. : une habitude abandonnée) : masquées, l'historique est conservé.
   const removed = c.removedActs ||= new Set();
@@ -4094,12 +4137,13 @@ function renderCharNow(id) {
   [...s.checked].forEach(l => { if (!actAvailable(id, l)) s.checked.delete(l); });
   if (s.checked.delete('Voyage')) delete s.slots['Voyage'];
   s.nightStates ||= new Set();
-  if (activeContract(id) && !s.contractOff) s.checked.add(CONTRACT_ACT);
+  if (activeContract(id) && !s.contractOff) { s.checked.add(CONTRACT_ACT); ctCompagnons(id); }
   if (!activeContract(id)) s.checked.delete(CONTRACT_ACT);
   const actRow = (label, special) => {
     const on = s.checked.has(label);
     const k = activeContract(id) || {};
-    const contract = on && label === CONTRACT_ACT ? `<div class="contract">
+    const contract = on && label === CONTRACT_ACT && k.key ? `<div class="contract"><p class="wide contract-day">${icon('target')}<span>${esc(k.monster)}, rang ${k.rank}, ${esc(k.place)} : ${contractDay(k)}</span></p><button type="button" class="link wide" data-ct-onglet style="justify-self:start;min-height:36px;font-size:.92rem;color:var(--gold);text-decoration:underline">Voir les contrats de chasse</button></div>`
+      : on && label === CONTRACT_ACT ? `<div class="contract">
         <p class="wide contract-day">${icon('target')}<span>${k.n ? (k.n > 1 ? `Contrat en cours : ${contractDay(k)}` : `Nouveau contrat : ${contractDay(k)}`) : ''}</span></p>
         <label><span>Début</span><input type="date" data-contract="start" value="${k.start || isoDay(rpDay)}" max="${isoDay(rpDay)}"></label>
         <label><span>Rang</span><select data-contract="rank"><option value="">—</option>${RANKS.map(r => `<option ${k.rank === r ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
@@ -4553,9 +4597,157 @@ function renderJournal() {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-yk]'); if (!b) return; ykView.id = b.dataset.yk || null; go('journal', true); });
 
+// ---------- Contrats de chasse d'Unegen ----------
+// Chaque semaine (du lundi 5 h au lundi suivant), 0 à 3 contrats sont proposés, chacun un jour tiré au sort. Le tirage vient de la date seule : il est le
+// même sur tous les appareils et ne demande aucun service. Un contrat accepté est recopié en entier dans shared/contrats : changer le bestiaire ou les
+// barèmes ne modifie jamais un contrat déjà pris. Seul le joueur d'Unegen répond aux offres ; les autres voient ses chasses en cours et terminées.
+// { items: { clé: { ...contrat, st: 'cours' | 'fini' | 'refus', d (1er jour), av: { perso: true }, res: 'ok' | 'echec', fin, bonus, gain, arch } } }
+let CONTRATS = null;   // rempli par sync.js
+const CONTRATS_DE = ['unegen'];
+const CT_NIV = ['Facile', 'Intermédiaire', 'Complexe'], CT_SIT = { solo: 'En solo', groupe: 'En groupe', choix: 'Au choix, seul ou en groupe' };
+// Rangs : niveau, chances dans le tirage, prime de base et supplément par jour. 1 gil = 1 yen : au Japon, une commune paie de 5 000 à 50 000 yens par ours abattu.
+const CT_RANGS = { D: [0, 24, 6000, 12000, 3000], C: [0, 26, 14000, 26000, 5000], B: [1, 22, 40000, 65000, 9000], A: [1, 14, 90000, 150000, 15000], S: [2, 8, 220000, 380000, 25000], SS: [2, 4, 500000, 800000, 40000], SSS: [2, 2, 1200000, 2000000, 80000] };
+// Zones : région, lieu, chances, autorité émettrice.
+const CT_ZONES = {
+  rubis: ['Othard', 'Mer de Rubis', 5, 'Confédération de la mer de Rubis'], yanxia: ['Othard', 'Yanxia', 6, 'Enclave domienne'], kugane: ['Hingashi', 'Environs de Kugane', 5, 'Sekiseigumi de Kugane'], steppe: ['Othard', "Steppe d'Azim", 4, 'Marchands de Reunion'],
+  noscea: ['Eorzea', 'Noscea', 2, 'Le Maelstrom'], sombre: ['Eorzea', 'Sombrelinceul', 2, "L'Ordre des Deux Vipères"], thanalan: ['Eorzea', 'Thanalan', 2, 'Les Immortels'], coerthas: ['Eorzea', 'Coerthas', 2, "Chevaliers du Temple d'Ishgard"], gyr: ['Eorzea', 'Gyr Abania', 2, "Résistance d'Ala Mhigo"],
+  thavnair: ['Ilsabard', 'Thavnair', 2, 'Armée radieuse'], garlemald: ['Ilsabard', 'Garlemald', 1, "Contingent d'Ilsabard"], tural: ['Tural', "Yak'Tel", 1, 'Tuliyollal'] };
+// Cibles : nom, dessin, niveau, zones, nombre (de, à), signalement, preuve à rapporter.
+const CT_CIBLES = [
+  ['Crabes de récif', 'crabe', 0, 'rubis noscea', 4, 8, 'Ils coupent les filets et pincent les pêcheuses de perles à marée basse.', 'une pince par bête'],
+  ['Serpents des rizières', 'serpent', 0, 'yanxia', 4, 8, 'Les paysans n\'osent plus entrer dans l\'eau pour repiquer le riz.', 'les peaux entières'],
+  ['Sangliers ravageurs', 'sanglier', 0, 'yanxia kugane sombre', 2, 5, 'Trois potagers retournés en une nuit, et une clôture neuve couchée à terre.', 'les défenses'],
+  ['Loups gris des collines', 'loup', 0, 'steppe coerthas gyr', 3, 6, 'La meute suit les troupeaux et ne craint plus les feux de camp.', 'les queues'],
+  ['Araignées des greniers', 'araignee', 0, 'kugane yanxia sombre', 4, 8, 'Elles ont tissé leurs toiles jusque dans les sacs de grain.', 'les crochets à venin'],
+  ['Mille-pattes des ruines', 'millepattes', 0, 'yanxia thanalan gyr', 3, 6, 'Longs comme le bras. Ils sortent des vieux murs dès qu\'il pleut.', 'les têtes'],
+  ['Cerfs aux bois noirs', 'cerf', 0, 'sombre yanxia tural', 2, 4, 'Ils arrachent l\'écorce des jeunes arbres et chargent les bûcherons.', 'les bois'],
+  ['Rapaces voleurs', 'rapace', 0, 'steppe thanalan gyr kugane', 3, 6, 'Deux agneaux et la perruque d\'un marchand ont disparu cette semaine.', 'une rémige par oiseau'],
+  ['Requins des hauts-fonds', 'requin', 0, 'rubis noscea thavnair', 2, 4, 'Ils rôdent autour des jonques à l\'heure où l\'on vide le poisson.', 'les ailerons'],
+  ['Tigre mangeur d\'hommes', 'tigre', 1, 'yanxia thavnair tural', 1, 1, 'Il attaque au crépuscule, toujours par-derrière. Deux voyageurs manquent.', 'la peau rayée'],
+  ['Ours balafré', 'ours', 1, 'kugane sombre coerthas', 1, 1, 'Une vieille lame est restée plantée dans son épaule. Il n\'hiberne plus.', 'la patte droite'],
+  ['Vieux solitaire aux trois défenses', 'sanglier', 1, 'yanxia kugane sombre', 1, 1, 'Il a renversé un chariot plein, avec son conducteur.', 'la troisième défense'],
+  ['Meneuse de la meute blanche', 'loup', 1, 'coerthas steppe garlemald', 1, 2, 'Elle choisit ses proies et rappelle sa meute avant l\'arrivée des chasseurs.', 'le collier de poils blancs'],
+  ['Pirates de la passe', 'bandit', 1, 'rubis noscea', 4, 7, 'Ils éteignent les fanaux pour jeter les bateaux sur les rochers.', 'leur pavillon'],
+  ['Pillards de la grand-route', 'bandit', 1, 'yanxia kugane thanalan gyr', 4, 7, 'Ils connaissent les horaires des convois. Quelqu\'un les renseigne.', 'le masque du chef'],
+  ['Crabe à carapace de pierre', 'crabe', 1, 'rubis thavnair noscea', 1, 1, 'On l\'a pris pour un îlot, jusqu\'à ce qu\'il emporte l\'amarre.', 'un éclat de carapace'],
+  ['Serpent à deux voix', 'serpent', 1, 'yanxia thavnair tural', 1, 1, 'Il imite les pleurs d\'un enfant près de la rivière.', 'la langue'],
+  ['Veuve des soies', 'araignee', 1, 'kugane yanxia sombre', 1, 1, 'Un atelier entier est pris dans ses fils. Les portes ne s\'ouvrent plus.', 'une bobine de son fil'],
+  ['Aigle des hautes passes', 'rapace', 1, 'steppe gyr coerthas', 1, 2, 'Il emporte les messagers montés, puis laisse tomber les selles.', 'les serres'],
+  ['Grand cerf de brume', 'cerf', 1, 'sombre coerthas yanxia', 1, 1, 'Ceux qui le suivent marchent toute la nuit et reviennent au même arbre.', 'un bois entier'],
+  ['Dragon de vase', 'dragon', 2, 'yanxia tural', 1, 1, 'Le fleuve a changé de lit depuis son réveil. Deux hameaux sont évacués.', 'une écaille ventrale'],
+  ['Serpent de marée', 'serpent', 2, 'rubis noscea', 1, 1, 'Sept navires perdus en une lune, tous par mer calme.', 'la crête'],
+  ['Tigre blanc du mont interdit', 'tigre', 2, 'yanxia thavnair', 1, 1, 'Les flèches le touchent et ne le blessent pas. Les moines refusent d\'en parler.', 'une griffe'],
+  ['Tyran des sables', 'millepattes', 2, 'thanalan steppe', 1, 1, 'Une caravane de quarante bêtes a disparu, sans une trace de lutte.', 'une mandibule'],
+  ['Dragon des neiges', 'dragon', 2, 'coerthas garlemald', 1, 1, 'Il ne chasse pas pour manger. Il garde quelque chose sous la glace.', 'une corne'],
+  ['Ours aux yeux rouges', 'ours', 2, 'garlemald coerthas kugane', 1, 1, 'Quatre chasseurs sont partis avant toi. Un seul est revenu, muet.', 'le crâne'],
+  ['Roi des hauts-fonds', 'requin', 2, 'rubis thavnair', 1, 1, 'Plus long qu\'une jonque. Il a appris à attendre sous les coques.', 'la mâchoire'],
+  ['Mère des tisseuses', 'araignee', 2, 'sombre tural kugane', 1, 1, 'Le bois est blanc de toiles, et plus aucun oiseau n\'y chante.', 'le cœur du nid'],
+  ['Capitaine sans pavillon', 'bandit', 2, 'rubis kugane noscea', 1, 1, 'Trois identités, deux visages connus, aucune erreur jusqu\'ici.', 'son sabre'] ];
+const CT_PRIMES = [['Rendu avant le dernier jour', 10, 2], ['Aucun dégât aux alentours', 10, 1], ['Preuve en parfait état', 15, 1], ['Discrétion totale', 15, 1], ['Aucun blessé', 10, 1]];   // condition, supplément en %, durée minimale
+// Dessins : moitié droite d'une tête, le reste vient par symétrie (m) ; ou dessin entier (e). n : encre, p : papier, t : trait d'encre, q : trait de papier.
+const CT_DESSINS = {
+  loup: { m: { n: ['M0 24 13 21 30 3 37 31 48 49 38 52 42 63 29 64 25 75 13 85 8 95 0 98Z'], p: ['M21 21 29 12 31 28Z', 'M9 47 27 39 24 48 14 52Z', 'M0 79H7L3 85 0 86Z'], q: [['M15 58 10 73', 2.4], ['M0 28V42M8 29 6 38', 2]] } },
+  ours: { m: { n: ['M0 14C10 12 18 14 24 18 26 7 43 7 45 20 46 28 41 33 37 35 45 47 45 63 37 75 29 89 14 95 0 95Z'], p: ['M30 22C32 16 39 17 39 22 39 26 36 29 33 29ZM8 44 24 38C23 45 15 49 8 44Z', 'M0 60C7 59 11 62 9 66 7 70 3 71 0 71Z'], q: [['M0 54C13 54 19 62 18 71 17 81 8 85 0 85M0 71V77C4 81 9 80 11 76', 2.4], ['M30 48 20 66M36 50 27 69', 2]] } },
+  tigre: { m: { n: ['M0 12C10 10 18 12 25 17 28 5 43 7 44 18 45 26 41 31 39 34 47 44 47 57 45 65L51 72 42 74 44 83 34 82C26 92 12 97 0 97Z'], p: ['M31 19C33 13 39 14 39 19 39 23 37 26 35 27ZM8 47C13 39 21 38 28 40 24 49 15 51 8 47Z', 'M0 61H9L5 68 0 70ZM7 79H12L9 88Z'], q: [['M0 17V31M9 17C11 23 9 28 5 32M19 19C20 25 17 30 12 33', 3], ['M46 48 32 51M46 59 31 58M43 70 30 65', 3], ['M0 70V75C4 81 12 80 15 74', 2.2]] } },
+  sanglier: { m: { n: ['M0 3 4 12 8 2 12 13 17 6 19 16 34 4 39 24C45 34 45 46 39 56L31 66C31 82 22 94 0 94Z', 'M22 71C33 73 38 66 37 54 47 67 41 86 23 83Z'], p: ['M10 42 26 35 22 46Z', 'M5 77C10 74 12 83 7 85 4 86 3 79 5 77Z', 'M23 73C31 73 36 65 35 55 42 67 36 81 23 81Z'], q: [['M0 68C12 68 19 73 19 80 19 88 11 92 0 92', 2.4], ['M29 17 33 11 35 23', 2]] } },
+  cerf: { m: { n: ['M0 42C6 41 10 43 13 46L31 41C29 52 20 56 14 56 13 69 9 81 6 91 4 96 2 97 0 97Z'], p: ['M5 60 12 57 10 63Z', 'M0 87H4L0 93Z'], t: [['M6 43C9 29 25 31 29 15M14 34C19 26 13 18 16 7M26 26C34 26 41 21 43 11M28 17 25 7', 4.2]], q: [['M0 50V72', 1.8]] } },
+  rapace: { m: { n: ['M0 12C6 12 9 16 9 22L8 31C20 21 36 16 51 21 50 32 47 38 44 42L47 50 39 50 41 59 32 57 32 66 22 62C18 66 12 68 8 66L13 88 5 83 0 94Z'], p: ['M2 20 6 19 5 22Z', 'M0 23 2 23 0 29Z'], q: [['M12 41C24 32 34 29 45 29M12 50C21 43 29 41 38 42M13 58C18 53 23 51 29 51', 2.2], ['M0 42 4 46 0 50M0 54 4 58 0 62', 1.8]] } },
+  crabe: { m: { n: ['M0 42C18 40 33 47 33 59 31 73 14 81 0 81Z', 'M40 36C29 31 27 14 38 5 36 13 38 18 42 20 44 13 48 9 50 12 55 25 50 36 40 36ZM4 30A5 5 0 1 0 14 30 5 5 0 1 0 4 30'], t: [['M8 42 9 32M31 53C40 49 42 42 41 33M31 64 44 61 49 74M29 71 40 75 43 88M22 77 31 85 29 96', 4.6]], q: [['M6 66C10 70 14 69 17 64M0 52C8 51 16 52 22 56', 2.2]] } },
+  araignee: { m: { n: ['M0 50C16 49 21 62 19 75 17 87 8 94 0 94Z', 'M0 29C7 29 11 33 11 39 11 45 7 50 0 50Z'], p: ['M0 58 8 66 0 74ZM0 78 5 83 0 88Z', 'M3 35A2 2 0 1 0 7 35 2 2 0 1 0 3 35'], t: [['M8 36 26 22 30 2M10 41 35 35 48 16M10 47 34 54 49 76M9 52 28 68 32 96', 4.2], ['M4 29 6 22', 3]] } },
+  dragon: { m: { n: ['M0 31C8 26 14 28 18 33 21 20 31 13 42 1 45 20 37 32 29 39L46 36 36 47 49 53 35 57 41 68 28 67C25 79 17 84 13 96L6 91 0 98Z'], p: ['M7 52 25 42 21 54Z', 'M3 77C6 74 9 78 7 81Z', 'M0 38 5 46 0 56Z'], t: [['M14 77C30 82 34 70 50 79', 3]], q: [['M0 86C5 88 9 86 12 82M12 62 18 70', 2]] } },
+  bandit: { m: { n: ['M0 13 52 47C34 55 16 57 0 57Z', 'M0 60C6 60 12 60 18 59 19 74 11 82 0 82Z', 'M0 84C15 81 27 86 38 98H0Z'], p: ['M4 66 14 63 12 69Z'], q: [['M0 20V52M8 24 14 51M16 30 29 48', 1.8], ['M4 90 20 97', 2]] } },
+  serpent: { e: { t: [['M18 86C44 101 90 94 82 77 74 62 24 76 24 57 24 41 66 49 63 28', 12]], n: ['M55 32C52 16 62 6 74 8 87 10 95 19 97 27L79 32C72 40 59 42 55 32Z', 'M8 80 20 81 19 91Z'], p: ['M72 17 79 18 74 22Z'], q: [['M18 86C44 101 90 94 82 77 74 62 24 76 24 57 24 41 66 49 63 28', 5, '1.6 5']] } },
+  millepattes: { e: { t: [['M74 16C14 12 18 46 50 50 84 54 86 86 26 87', 25, '2 6.2'], ['M74 16C14 12 18 46 50 50 84 54 86 86 26 87', 13, '7 1.2'], ['M84 13C90 6 94 6 98 8M85 21C92 21 95 25 97 30M25 89C16 87 11 91 6 96M25 89C16 84 11 84 5 84', 2.6]], n: ['M72 8C84 6 92 13 90 19 88 27 78 28 71 25Z'], p: ['M82 13 86 15 82 17Z'] } },
+  requin: { e: { n: ['M3 54C22 27 50 22 70 37L92 17C89 34 89 56 97 78L72 63C61 73 46 77 32 74L35 92C24 86 19 79 17 70 11 65 7 60 3 54Z', 'M37 31 55 6 61 33Z'], p: ['M18 44 26 43 22 48Z'], q: [['M9 57 14 62 18 57 23 63 28 58 32 62', 2.2], ['M40 41C37 48 37 54 40 61M47 39C44 47 44 55 47 63', 2]] } },
+};
+const ctSil = k => { const D = CT_DESSINS[k] || CT_DESSINS.loup, g = d => (d.n || []).map(x => `<path d="${x}" fill="currentColor"/>`).join('') + (d.t || []).map(([x, w, a]) => `<path d="${x}" fill="none" stroke="currentColor" stroke-width="${w}"${a ? ` stroke-dasharray="${a}"` : ' stroke-linecap="round" stroke-linejoin="round"'}/>`).join('')
+    + (d.q || []).map(([x, w, a]) => `<path d="${x}" fill="none" style="stroke:var(--pap)" stroke-width="${w}"${a ? ` stroke-dasharray="${a}"` : ' stroke-linecap="round" stroke-linejoin="round"'}/>`).join('') + (d.p || []).map(x => `<path d="${x}" style="fill:var(--pap)"/>`).join('');
+  return `<svg class="ct-sil" viewBox="-2 -1 104 102" aria-hidden="true">${D.m ? `<g transform="translate(49.7 0)">${g(D.m)}</g><g transform="translate(50.3 0) scale(-1 1)">${g(D.m)}</g>` : g(D.e)}</svg>`; };
+const ctJour = (iso, n) => { const d = new Date(iso + 'T12:00'); d.setDate(d.getDate() + n); return isoDay(d); }, ctEcart = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
+const ctGils = n => `${n.toLocaleString('fr-FR')} gils`, ctRond = n => { const p = n < 1e5 ? 500 : n < 1e6 ? 5000 : 5e4; return Math.round(n / p) * p; };
+const ctRand = (k, s, lo, hi) => lo + Math.floor(seeded(s + '|contrat|' + k) * (hi - lo + 1));
+const ctPoids = (k, s, L) => { let r = seeded(s + '|contrat|' + k) * L.reduce((a, x) => a + x[1], 0); for (const [v, p] of L) if ((r -= p) < 0) return v; return L[0][0]; };
+// Le contrat d'une clé (« lundi-numéro »), proposé le jour « at ».
+const ctTire = (k, at) => { const rang = ctPoids(k, 'rang', Object.entries(CT_RANGS).map(([r, x]) => [r, x[1]])), [niv, , lo, hi, jour] = CT_RANGS[rang];
+  const zone = ctPoids(k, 'zone', Object.entries(CT_ZONES).filter(([z]) => CT_CIBLES.some(c => c[2] === niv && c[3].split(' ').includes(z))).map(([z, x]) => [z, x[2]])), L = CT_CIBLES.filter(c => c[2] === niv && c[3].split(' ').includes(zone));
+  const [cible, sil, , , a, b, txt, preuve] = L[ctRand(k, 'cible', 0, L.length - 1)], duree = ctRand(k, 'duree', niv === 2 ? 3 : 1, 7), sit = ctPoids(k, 'sit', niv === 2 ? [['groupe', 6], ['choix', 3], ['solo', 1]] : niv ? [['groupe', 3], ['choix', 4], ['solo', 3]] : [['groupe', 1], ['choix', 4], ['solo', 5]]);
+  const gils = ctRond((lo + seeded('gils|contrat|' + k) * (hi - lo) + jour * (duree - 1)) * (sit === 'groupe' ? 1.3 : 1)), P = CT_PRIMES.filter(p => duree >= p[2]), pr = seeded('bonus|contrat|' + k) < .55 ? P[ctRand(k, 'prime', 0, P.length - 1)] : null;
+  return { num: String(ctRand(k, 'num', 1, 9999)).padStart(4, '0'), rang, niv, cible, sil, nb: ctRand(k, 'nb', a, b), txt, preuve, zone: CT_ZONES[zone][1], reg: CT_ZONES[zone][0], par: CT_ZONES[zone][3], sit, duree, gils, ...(pr ? { cond: pr[0], plus: ctRond(gils * pr[1] / 100) } : {}), at, lim: ctJour(at, ctRand(k, 'lim', 3, 6)) }; };
+const ctLundi = iso => ctJour(iso, -((new Date(iso + 'T12:00').getDay() + 6) % 7));
+const ctSemaine = lundi => Array.from({ length: ctPoids(lundi, 'nombre', [[0, 15], [1, 35], [2, 32], [3, 18]]) }, (_, i) => { const k = `${lundi}-${i + 1}`; return [k, ctTire(k, ctJour(lundi, ctRand(k, 'jour', 0, 6)))]; });
+const ctItems = () => Object.entries(CONTRATS?.items || {}).filter(([, x]) => x?.st);
+const ctOffres = () => { const j = isoDay(rpDay), l = ctLundi(j); return [...ctSemaine(ctJour(l, -7)), ...ctSemaine(l), ...(window.CONTRATS_TEST || []).map(k => [k, ctTire(k, j)])].filter(([k, x]) => x.at <= j && j <= x.lim && !CONTRATS?.items?.[k]?.st).sort((a, b) => a[1].at < b[1].at ? 1 : -1); };
+const ctFin = x => ctJour(x.d, x.duree - 1), ctN = x => ctEcart(x.d, isoDay(rpDay)) + 1;
+const ctCours = () => ctItems().filter(([, x]) => x.st === 'cours').sort((a, b) => ctFin(a[1]) < ctFin(b[1]) ? -1 : 1), ctFinis = arch => ctItems().filter(([, x]) => x.st === 'fini' && !!x.arch === arch).sort((a, b) => a[1].fin < b[1].fin ? 1 : -1);
+const ctAvec = x => Object.keys(x.av || {}).filter(c => x.av[c] && isChar(c)), ctMien = id => CONTRATS_DE.includes(id) && playerOf(id) === me;
+const ctSave = (k, f) => { CONTRATS ||= { items: {} }; const v = { items: { [k]: f } }; deepMerge(CONTRATS, JSON.parse(JSON.stringify(v))); window.RP_SYNC?.contratSet?.(v); };
+// Le contrat du jour, pour l'activité « Contrat de chasse » de la fiche : celui dont le terme est le plus proche.
+function contratDuJour(id) { if (!CONTRATS_DE.includes(id)) return null; const j = isoDay(rpDay), L = ctItems().filter(([, x]) => (x.st === 'cours' || x.st === 'fini' && x.fin === j) && x.d <= j && j <= ctFin(x)).sort((a, b) => ctFin(a[1]) < ctFin(b[1]) ? -1 : 1);
+  if (!L.length) return null; const [key, x] = L[0], n = L.length - 1;
+  return { key, start: x.d, days: x.duree, rank: x.rang, monster: x.cible, place: x.zone + (n ? ` (et ${n} autre${n > 1 ? 's' : ''} contrat${n > 1 ? 's' : ''})` : ''), n: ctN(x), av: [...new Set(L.flatMap(([, y]) => ctAvec(y)))] }; }
+// Les compagnons des contrats du jour sont notés avec l'activité, une seule fois par jour : Nono peut ensuite les changer sur la fiche.
+const ctCompagnons = (id, neuf) => { const s = state[id], k = contratDuJour(id); if (!k || !s.checked.has(CONTRACT_ACT)) return; const j = isoDay(rpDay) + '|' + k.av.join(); if (neuf ? s.ctAvec === j : s.ctAvec) return; s.ctAvec = j; k.av.forEach(o => setWith(id, CONTRACT_ACT, o, true, true)); };
+const ctNbTxt = x => x.nb > 1 ? `${x.nb} × ` : '';
+const ctAffiche = (x, page = '') => `<article class="ct-af"><p class="ct-top"><span>N° ${x.num}</span>${page ? `<b class="ct-pg">${page}</b>` : ''}<span>${esc(CT_NIV[x.niv])}</span></p><h2>Contrat de chasse</h2>
+  <div class="ct-fig"><span class="ct-kj" lang="ja" aria-hidden="true"><i style="font-style:normal">討</i><i style="font-style:normal">伐</i></span>${ctSil(x.sil)}<span class="ct-sceau${x.rang.length > 2 ? ' l3' : ''}"><small>Rang</small>${x.rang}</span>${x.st === 'cours' ? '<span class="ct-tamp">Accepté</span>' : x.st === 'fini' ? `<span class="ct-tamp">${x.res === 'ok' ? 'Rempli' : 'Échoué'}</span>` : ''}</div>
+  <p class="ct-cible">${esc(x.cible)}</p><p class="ct-gils">${x.gils.toLocaleString('fr-FR')} <small>gils</small></p><p class="ct-txt">${esc(x.txt)}</p>
+  <dl class="ct-dl"><dt>Nombre</dt><dd>${x.nb}</dd><dt>Lieu</dt><dd>${esc(x.reg)}, ${esc(x.zone)}</dd><dt>Situation</dt><dd>${CT_SIT[x.sit]}</dd><dt>Durée</dt><dd>${x.duree} jour${x.duree > 1 ? 's' : ''}</dd><dt>À rapporter</dt><dd>${esc(x.preuve)}</dd>${x.cond ? `<dt>Prime</dt><dd>${esc(x.cond)} : <span style="white-space:nowrap">+ ${ctGils(x.plus)}</span></dd>` : ''}${x.st && ctAvec(x).length ? `<dt>Avec</dt><dd>${esc(andList(ctAvec(x).map(nameOf)))}</dd>` : ''}</dl>
+  <div class="ct-foot"><span>Autorité émettrice<b>${esc(x.par)}</b>${x.st ? `Accepté le ${fmtIso(x.d)}` : `Répondre avant le ${fmtIso(ctJour(x.lim, 1))}`}</span><svg viewBox="0 0 110 40" aria-hidden="true"><path d="M4 28C14 6 20 6 18 22S26 34 32 18 42 12 40 26 52 30 58 20 66 16 68 24 84 24 104 10M20 35C46 29 70 31 98 27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div></article>`;
+// Fenêtre : une affiche à la fois ; plusieurs offres se feuillettent, comme dans le jeu.
+let ctBox = null; const ctVue = { id: null, L: [], i: 0 }, ctVus = (() => { try { return new Set(JSON.parse(localStorage.getItem('rp-contrats-vus') || '[]')); } catch { return new Set(); } })();
+const ctVu = L => { L.forEach(k => ctVus.add(k)); try { localStorage.setItem('rp-contrats-vus', JSON.stringify([...ctVus].slice(-40))); } catch {} };
+const ctGet = k => CONTRATS?.items?.[k]?.st ? CONTRATS.items[k] : ctOffres().find(([o]) => o === k)?.[1];
+function ctPaint() { const k = ctVue.L[ctVue.i], x = k && ctGet(k); if (!x) return ctBox.close(); const n = ctVue.L.length, neuf = !x.st && ctMien(ctVue.id);
+  ctBox.innerHTML = `<div class="ct-scroll" tabindex="0">${n > 1 ? '<button type="button" class="ct-nav ar" data-ct-nav="-1" aria-label="Contrat précédent"></button><button type="button" class="ct-nav av" data-ct-nav="1" aria-label="Contrat suivant"></button>' : ''}${ctAffiche(x, n > 1 ? `${ctVue.i + 1} / ${n}` : '')}</div><div class="ct-bar">${neuf ? `<button type="button" class="btn main" data-ct-ok="${k}">Accepter</button><button type="button" class="btn" data-ct-close>Plus tard</button><button type="button" class="btn" data-ct-non="${k}">Refuser</button>` : '<button type="button" class="btn solo" data-ct-close>Fermer</button>'}</div>`; if (neuf) ctVu([k]); }
+const ctOuvre = (id, L, i = 0, pop = false) => { Object.assign(ctVue, { id, L, i, pop }); if (!ctBox) { ctBox = document.createElement('dialog'); ctBox.className = 'ct-win'; ctBox.setAttribute('aria-label', 'Contrat de chasse'); document.body.append(ctBox); ctBox.addEventListener('click', e => { if (e.target === ctBox || e.target.closest('[data-ct-close]')) ctBox.close(); }); }
+  ctPaint(); if (!ctBox.open && ctBox.innerHTML) ctBox.showModal(); };
+// Proposés à l'ouverture de la fiche, une seule fois par appareil ; « Plus tard » les laisse dans l'onglet, avec leur nombre.
+const ctPropose = id => { if (!ctMien(id) || ctBox?.open || document.querySelector('dialog[open]')) return; const L = ctOffres().map(([k]) => k).filter(k => !ctVus.has(k)); if (L.length) ctOuvre(id, L, 0, true); };
+const ctNews = () => { if (!C.some(c => ctMien(c.id))) return; for (const [k, x] of ctOffres()) { const key = 'contrat:' + k, n = { to: me, text: `Un contrat de chasse de rang ${x.rang} est proposé à ${nameOf(CONTRATS_DE[0])} : ${x.cible}.`, charId: CONTRATS_DE[0] };
+  if (window.RP_SYNC?.newsOnce) RP_SYNC.newsOnce(key, n); else if (!NEWS.some(y => y.key === key)) NEWS.unshift({ ...n, key, read: false, at: Date.now() }); } };
+const ctLigne = (id, k, x) => { const mien = ctMien(id), n = x.d ? ctN(x) : 0, late = x.st === 'cours' && n > x.duree, av = ctAvec(x), j = isoDay(rpDay);
+  const quand = !x.st ? `Répondre avant le ${fmtIso(ctJour(x.lim, 1))}` : x.st === 'fini' ? `${x.res === 'ok' ? 'Rempli' : 'Échoué'} le ${fmtIso(x.fin)}${av.length ? ', avec ' + andList(av.map(nameOf)) : ''}` : x.st === 'refus' ? 'Refusé' : `Jusqu'au ${fmtIso(ctFin(x))}`;
+  return `<li class="ct-li"><button type="button" class="ct-open" data-ct-voir="${k}">${ctSil(x.sil)}<strong>${ctNbTxt(x)}${esc(x.cible)}</strong><span class="ct-rk" aria-label="Rang ${x.rang}">${x.rang}</span><small>${CT_NIV[x.niv]}, ${CT_SIT[x.sit].toLowerCase()} · ${x.duree} jour${x.duree > 1 ? 's' : ''} · ${esc(x.zone)}</small><small><span class="ct-g">${x.st === 'fini' ? x.res === 'ok' ? `${ctGils(x.gain ?? x.gils)} gagnés` : 'Aucune récompense' : ctGils(x.gils)}</span> · ${esc(quand)}</small></button>
+    ${x.st === 'cours' ? `<div class="ct-plus"><div class="ct-jauge${late ? ' late' : ''}"><i style="--p:${Math.min(100, Math.round(100 * n / x.duree))}%"></i>${late ? `Délai dépassé depuis le ${fmtIso(ctFin(x))}` : n === x.duree ? `Dernier jour (${n}/${x.duree})` : `Jour ${n}/${x.duree}`}</div>
+      ${mien ? `<div class="ct-av" role="group" aria-label="Compagnons de chasse"><span>Avec</span>${C.filter(c => c.id !== id).map(c => `<button type="button" data-ct-av="${k}:${c.id}" aria-pressed="${av.includes(c.id)}">${esc(c.name)}</button>`).join('')}</div>
+      <div class="ct-act"><label>Commencé le <input type="date" data-ct-d="${k}" value="${x.d}" min="${x.at}" max="${j}"></label></div>
+      ${x.cond ? `<div class="ct-act"><label><input type="checkbox" data-ct-bonus="${k}"${x.bonus ? ' checked' : ''}> ${esc(x.cond)} : + ${ctGils(x.plus)}</label></div>` : ''}
+      <div class="ct-act"><button type="button" class="btn" data-ct-fini="${k}:ok">Contrat rempli</button><button type="button" class="link" data-ct-fini="${k}:echec">Chasse échouée</button></div>` : av.length ? `<p class="reserved">Avec ${esc(andList(av.map(nameOf)))}</p>` : ''}</div>`
+    : mien && x.st === 'fini' ? `<div class="ct-plus"><div class="ct-act"><button type="button" class="link" data-ct-arch="${k}">${x.arch ? 'Sortir des archives' : 'Archiver'}</button>${x.arch ? '' : `<button type="button" class="link" data-ct-reprend="${k}">Remettre en cours</button>`}</div></div>`
+    : mien && x.st === 'refus' ? `<div class="ct-plus"><div class="ct-act"><button type="button" class="link" data-ct-ok="${k}">Accepter finalement</button></div></div>` : ''}</li>`; };
+function renderContrats(id) {
+  const c = C.find(x => x.id === id), t = THEMES[c.theme]; root.className = t.cls;
+  const mien = ctMien(id), O = mien ? ctOffres() : [], E = ctCours(), F = ctFinis(false), A = ctFinis(true), R = mien ? ctItems().filter(([, x]) => x.st === 'refus' && x.lim >= isoDay(rpDay)) : [], ok = [...F, ...A].filter(([, x]) => x.res === 'ok');
+  const ul = L => `<ul class="ct-ul">${L.map(([k, x]) => ctLigne(id, k, x)).join('')}</ul>`, bloc = (nom, L, vide) => `<div class="ct-h"><h3>${nom}</h3><b>${L.length || ''}</b></div>${L.length ? ul(L) : `<p class="reserved">${vide}</p>`}`;
+  document.getElementById('view').innerHTML = `${tabsHtml(id)}
+    <header><p class="kicker">${t.glyph} ${c.groups.join(' · ')}</p><h1>${c.name}${c.surname ? `<small>${c.surname}</small>` : ''}</h1></header>
+    <section class="ct"><h2>Contrats de chasse</h2><p class="ct-sum">${ok.length ? `${ok.length} contrat${ok.length > 1 ? 's' : ''} rempli${ok.length > 1 ? 's' : ''}, ${ctGils(ok.reduce((a, [, x]) => a + (x.gain ?? x.gils), 0))} gagnés.` : 'Aucun contrat rempli pour l\'instant.'}</p>
+      ${mien ? bloc('En attente', O, 'Aucun contrat proposé en ce moment. Il en arrive entre 0 et 3 par semaine.') : ''}${bloc('En cours', E, 'Aucune chasse en cours.')}${bloc('Terminés', F, 'Rien à classer.')}
+      ${R.length ? `<details class="ct-arch"><summary>Refusés (${R.length})</summary>${ul(R)}</details>` : ''}${A.length ? `<details class="ct-arch"${ctVue.arch ? ' open' : ''} data-ct-archives><summary>Archives (${A.length})</summary>${ul(A)}</details>` : ''}</section>`;
+  bindTabs(id);
+}
+const ctRefresh = id => { if (current === id) renderChar(id); };
+document.addEventListener('toggle', e => { if (e.target.matches?.('[data-ct-archives]')) ctVue.arch = e.target.open; }, true);
+document.addEventListener('change', e => { const id = current, D = e.target.dataset || {}; if (!ctMien(id)) return;
+  if (D.ctBonus) ctSave(D.ctBonus, { bonus: e.target.checked });
+  if (D.ctD) { const x = ctGet(D.ctD), v = e.target.value; if (x && v >= x.at && v <= isoDay(rpDay)) ctSave(D.ctD, { d: v }); ctRefresh(id); } });
+document.addEventListener('click', e => { const q = a => e.target.closest(`[data-ct-${a}]`), id = ctBox?.open ? ctVue.id : current; let b;
+  if ((b = q('nav'))) { ctVue.i = (ctVue.i + +b.dataset.ctNav + ctVue.L.length) % ctVue.L.length; ctPaint(); ctBox.querySelector(`[data-ct-nav="${b.dataset.ctNav}"]`)?.focus(); return; }
+  if ((b = q('voir'))) { const L = ctOffres().map(([k]) => k), i = L.indexOf(b.dataset.ctVoir); return ctOuvre(id, i < 0 ? [b.dataset.ctVoir] : L, Math.max(0, i)); }
+  if ((b = q('onglet'))) { state[id].view = 'contrats'; renderChar(id); return window.scrollTo({ top: 0 }); }
+  if (!ctMien(id)) return;
+  const suite = k => { if (!ctBox?.open) return ctRefresh(id); ctVue.L = ctVue.pop ? ctVue.L.filter(y => y !== k) : []; ctVue.i = Math.min(ctVue.i, ctVue.L.length - 1); ctVue.L.length ? ctPaint() : ctBox.close(); ctRefresh(id); };
+  if ((b = q('ok'))) { const k = b.dataset.ctOk, x = ctGet(k); if (!x || x.st && x.st !== 'refus') return; ctSave(k, { ...x, st: 'cours', d: isoDay(rpDay) }); state[id].contractOff = false; if (ctBox?.open && ctVue.L.length === 1) state[id].view = 'contrats'; return suite(k); }
+  if ((b = q('non'))) { const k = b.dataset.ctNon, x = ctGet(k); if (x && !x.st) ctSave(k, { ...x, st: 'refus' }); return suite(k); }
+  if ((b = q('av'))) { const [k, o] = b.dataset.ctAv.split(':'), x = ctGet(k), on = !x.av?.[o]; ctSave(k, { av: { [o]: on } }); if (x.d <= isoDay(rpDay) && isoDay(rpDay) <= ctFin(x) && state[id].checked.has(CONTRACT_ACT)) setWith(id, CONTRACT_ACT, o, on, true);
+    if (on && playerOf(o) !== me) { const key = `contrat:${k}:${o}`, n = { to: playerOf(o), text: `${nameOf(id)} propose à ${nameOf(o)} une chasse de rang ${x.rang} : ${x.cible} (${x.zone}).`, charId: o }; if (window.RP_SYNC?.newsOnce) RP_SYNC.newsOnce(key, n); else if (!NEWS.some(y => y.key === key)) NEWS.unshift({ ...n, key, read: false, at: Date.now() }); } return ctRefresh(id); }
+  if ((b = q('fini'))) { const [k, res] = b.dataset.ctFini.split(':'), x = ctGet(k); ctSave(k, { st: 'fini', res, fin: isoDay(rpDay), gain: res === 'ok' ? x.gils + (x.bonus && x.plus || 0) : 0 }); return ctRefresh(id); }
+  if ((b = q('reprend'))) { ctSave(b.dataset.ctReprend, { st: 'cours', res: null, fin: null, gain: null }); return ctRefresh(id); }
+  if ((b = q('arch'))) { const k = b.dataset.ctArch; ctSave(k, { arch: !ctGet(k).arch }); return ctRefresh(id); } });
+
 // Pages du groupe : { id: affichage }. Tout autre identifiant est celui d'un personnage.
 const PAGES = { home: renderHome, journal: renderJournal, profils: renderProfils, events: renderEvents, actualites: renderActus, enquetes: renderProjects, search: renderSearch };
-function go(id, keep) { if (!keep) ykView.id = null; resetSpacer(); lastPage = null; current = id; renderNav(); if (id !== 'home') spOff(); PAGES[id] ? PAGES[id]() : renderChar(id); window.scrollTo({ top:0 }); }
+function go(id, keep) { if (!keep) ykView.id = null; resetSpacer(); lastPage = null; current = id; renderNav(); if (id !== 'home') spOff(); PAGES[id] ? PAGES[id]() : renderChar(id); window.scrollTo({ top:0 }); if (CONTRATS_DE.includes(id)) ctPropose(id); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-wrap-open]'); if (!b) return;
