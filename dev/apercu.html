@@ -1066,6 +1066,8 @@ html:root.esprits { background: radial-gradient(ellipse 90% 26rem at 50% 0, rgba
 .ct-arch { margin-top: .4rem; } .ct-arch summary::before { content: '▸'; margin-right: .5rem; color: var(--gold); } .ct-arch[open] > summary::before { content: '▾'; } .ct-arch summary { cursor: pointer; color: var(--dim); min-height: 40px; display: flex; align-items: center; } .ct-arch .ct-li { opacity: .8; }
 .ct .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .ct-rangs li { position: relative; }
 .ct-essai { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem 0; border-top: 1px dashed var(--rule); color: var(--dim); font-size: .9rem; }
+.cal-day .ct-bande { position: absolute; bottom: 0; left: calc(-.25rem - 1px); right: -1px; height: 4px; background: #d0604f; } .cal-day .ct-bande.deb { left: 3px; border-radius: 2px 0 0 2px; } .cal-day .ct-bande.fin { right: 3px; } .cal-day:nth-child(7n+1) .ct-bande:not(.deb) { left: 0; } .cal-day:has(.ct-bande) { padding-bottom: 5px; } .cal-day:has(.ct-bande) .ico { width: .85rem; height: .85rem; } .cal-legend .ct-bande { display: inline-block; width: 1.1rem; height: 4px; background: #d0604f; vertical-align: middle; }
+.ct-cal { display: flex; align-items: flex-start; gap: .6rem; width: 100%; margin: .5rem 0; padding: .6rem .7rem; border: 1px solid var(--rule); border-radius: 3px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .ct-cal:hover { border-color: #d0604f; } .ct-cal .ico { flex: none; width: 1.2rem; height: 1.2rem; margin-top: .15rem; color: #e0796a; } .ct-cal b { display: block; font-weight: 500; color: var(--gold); } .ct-cal small { display: block; color: var(--dim); }
 .ct-rep { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; margin-top: .9rem; padding: .9rem 1rem .5rem; border: 1px solid var(--rule); border-radius: 3px; background: color-mix(in srgb, var(--surface) 70%, transparent); text-align: left; }
 .ct-rep p { margin: 0; text-align: left; } .ct-titre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; } .ct-titre strong { font: 500 1.25rem/1.2 var(--body); color: var(--gold); } .ct-titre span { color: var(--dim); font-size: .92rem; }
 .ct-rangs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; } .ct-rangs li { margin: 0; padding: .5rem 0; border: 1px solid var(--rule); border-radius: 2px; color: var(--dim); font: 700 1rem/1 var(--display); text-align: center; } .ct-rangs .on { background: var(--gold); border-color: var(--gold); color: var(--bg); } .ct-rangs .next { border-color: var(--gold); color: var(--gold); }
@@ -1762,14 +1764,15 @@ function renderEvents() {
       <div class="cal" role="grid">
         ${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(d => `<span class="cal-dow">${d}</span>`).join('')}
         ${'<span></span>'.repeat(lead)}
-        ${Array.from({ length: n }, (_, i) => new Date(y, m, i + 1)).map(d => { const iso = isoDay(d), L = on(iso), sp = calSpecials(d), k = L.length + sp.length;
+        ${Array.from({ length: n }, (_, i) => new Date(y, m, i + 1)).map(d => { const iso = isoDay(d), L = on(iso), sp = calSpecials(d), k = L.length + sp.length, ct = ctBande(iso);
           return `<button type="button" class="cal-day ${L.length ? 'filled ev-day' : sp.length ? 'sp-day' : ''} ${sameDay(d, rpDay) ? 'today' : ''} ${sel === iso ? 'sel' : ''}" data-ev-day="${iso}">
-            <span class="n">${d.getDate()}</span>${L.length ? icon(evType(L[0][1].type).icon) : sp.length ? icon(sp[0].ico) : ''}${k > 1 ? `<i class="ev-count">${k}</i>` : ''}</button>`; }).join('')}
+            <span class="n">${d.getDate()}</span>${L.length ? icon(evType(L[0][1].type).icon) : sp.length ? icon(sp[0].ico) : ''}${k > 1 ? `<i class="ev-count">${k}</i>` : ''}${ct}</button>`; }).join('')}
       </div>
-      <p class="reserved cal-legend">${icon('cake')} anniversaires · les autres icônes : évènements annoncés</p>
+      <p class="reserved cal-legend">${icon('cake')} anniversaires · les autres icônes : évènements annoncés · <i class="ct-bande"></i> contrats ${CONTRATS_DE.map(x => esc(deName(nameOf(x)))).join(', ')}</p>
       ${sel ? `<div class="day-detail"><h3>${fmtIso(sel)}</h3>
         ${calSpecialsHtml(isoDate(sel))}
-        ${selList.length ? selList.map(evCardHtml).join('') : calSpecials(isoDate(sel)).length ? '' : '<p class="reserved">Aucun évènement ce jour-là.</p>'}</div>` : ''}
+        ${CONTRATS_DE.map(x => ctCalHtml(x, sel, true)).join('')}
+        ${selList.length ? selList.map(evCardHtml).join('') : calSpecials(isoDate(sel)).length || ctLe(sel).length ? '' : '<p class="reserved">Aucun évènement ce jour-là.</p>'}</div>` : ''}
       ${evFormHtml(sel && sel >= isoDay(rpDay) ? sel : isoDay(rpDay))}
     </section>`;
 }
@@ -3592,14 +3595,15 @@ function renderHistory(id) {
         ${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(d => `<span class="cal-dow">${d}</span>`).join('')}
         ${'<span></span>'.repeat(lead)}
         ${days.map(d => { const r = dayRecord(c, d), f = festivalFor(c, d, r || { real: sameDay(d, rpDay) }), bd = birthdaysOn(c.id, d).length, ms = milestonesOn(c.id, d).length;
-          return `<button type="button" class="cal-day ${r ? 'filled' : ''} ${sameDay(d, rpDay) ? 'today' : ''} ${sel && sameDay(d, sel) ? 'sel' : ''} ${d > rpDay ? 'future' : ''}" data-day="${d.getDate()}" ${d > rpDay ? 'disabled' : ''}>
-            <span class="n">${d.getDate()}</span>${r?.cond ? icon(r.cond.icon) : ''}${f ? '<i class="fest-dot"></i>' : ''}${bd ? '<i class="bday-dot"></i>' : ''}${ms ? '<i class="ms-mark">✦</i>' : ''}</button>`; }).join('')}
+          const ct = CONTRATS_DE.includes(id) ? ctBande(isoDay(d)) : ''; return `<button type="button" class="cal-day ${r ? 'filled' : ''} ${sameDay(d, rpDay) ? 'today' : ''} ${sel && sameDay(d, sel) ? 'sel' : ''} ${d > rpDay && !ct ? 'future' : ''}" data-day="${d.getDate()}" ${d > rpDay && !ct ? 'disabled' : ''}>
+            <span class="n">${d.getDate()}</span>${r?.cond ? icon(r.cond.icon) : ''}${f ? '<i class="fest-dot"></i>' : ''}${bd ? '<i class="bday-dot"></i>' : ''}${ms ? '<i class="ms-mark">✦</i>' : ''}${ct}</button>`; }).join('')}
       </div>
-      <p class="reserved cal-legend"><span class="key filled"></span> journée remplie · <i class="fest-dot"></i> fête · <i class="bday-dot"></i> anniversaire · <i class="ms-mark">✦</i> moment marquant</p>
+      <p class="reserved cal-legend"><span class="key filled"></span> journée remplie · <i class="fest-dot"></i> fête · <i class="bday-dot"></i> anniversaire · <i class="ms-mark">✦</i> moment marquant${CONTRATS_DE.includes(id) ? ' · <i class="ct-bande"></i> contrat de chasse' : ''}</p>
       ${sel ? `<div class="day-detail">
         ${milestonesOn(id, sel).map(m => `<p class="milestone">${icon('ring')}<span>${esc(msLabel(m))}</span></p>`).join('')}
         ${selRec?.rp ? `<p class="where">${icon('star')}<span>Journée jouée en RP${isChar(selRec.rp) ? ' avec ' + esc(nameOf(selRec.rp)) : ''}</span></p>` : ''}
         <h3>${fmtDay(sel)}${specialDays(c, sel, selRec || { real: sameDay(sel, rpDay) }).map(x => ' · ' + esc(x)).join('')}</h3>
+        ${CONTRATS_DE.includes(id) ? ctCalHtml(id, isoDay(sel)) : ''}
         ${selRec ? `
           ${selRec.mood ? `<p class="recap-mood small">${esc(selRec.mood)}</p>` : ''}
           ${selRec.faits ? `<p class="where">${icon('star')}<span>Faits notoires : ${esc(selRec.faits)}</span></p>` : ''}
@@ -3609,7 +3613,7 @@ function renderHistory(id) {
           ${seesNights(id) && (selRec.nightStates?.length || selRec.nightNote) ? `<p class="where">${icon('nuit')}<span>Nuit : ${esc([nightStatesText(id, selRec.nightStates, selRec.nightNotes, selRec.calmWith), selRec.nightNote].filter(Boolean).join(' · '))}</span></p>` : ''}
           ${statesLine(id, selRec.phys, selRec.notes, 'heartbeat')}${statesLine(id, selRec.mental, selRec.notes, 'brain')}
           ${selRec.trip ? `<p class="where">${icon('route')}<span>Voyage${selRec.tripInfo?.from ? ' : ' + esc(REGIONS[selRec.tripInfo.from]?.label || '') + (selRec.tripInfo.to ? ' → ' + esc(REGIONS[selRec.tripInfo.to]?.label || '') : '') : ''}${selRec.tripInfo && tripBits(selRec.tripInfo) ? ' · ' + esc(tripBits(selRec.tripInfo)) : ''}</span></p>` : ''}`
-        : '<p class="reserved">Pas de fiche remplie ce jour-là.</p>'}
+        : sel > rpDay ? '' : '<p class="reserved">Pas de fiche remplie ce jour-là.</p>'}
       </div>` : '<p class="reserved">Touche un jour pour revoir sa fiche.</p>'}
     </section>
 
@@ -4631,40 +4635,136 @@ const CT_ZONES = {
   coerthas: ['Eorzea', 'Coerthas', 2, ["Chevaliers du Temple d'Ishgard", 'Clan Centurio', 'Maison Fortemps']], dravania: ['Eorzea', 'Dravania', 1, ['Clan Centurio']], gyr: ['Eorzea', 'Gyr Abania', 2, ["Résistance d'Ala Mhigo", 'Clan Centurio']],
   thavnair: ['Ilsabard', 'Thavnair', 2, ['Armée radieuse', 'Pêcheurs de Yedlihmad']], mersud: ['Ilsabard', 'Îles des Mers du Sud', 1, ['Armée radieuse']], garlemald: ['Ilsabard', 'Garlemald', 1, ["Contingent d'Ilsabard"]], werlyt: ['Ilsabard', 'Werlyt', 1, ['Habitants de Rocasternes']], corvos: ['Ilsabard', 'Corvos', 1, ['Résistance de Corvos']], bozja: ['Ilsabard', 'Bozja', 1, ['Résistance bozjienne']],
   tural: ['Tural', "Yak'Tel", 1, ['Tuliyollal', 'Chasseurs du Yak\'Tel']], shaaloani: ['Tural', 'Shaaloani', 1, ['Tuliyollal', 'Éleveurs du Shaaloani']], kozama: ['Tural', "Kozama'uka", 1, ['Tuliyollal']], urqopacha: ['Tural', 'Urqopacha', 1, ['Tuliyollal']] };
-// Cibles : nom, dessin, niveau, zones, nombre (de, à), signalement, preuve à rapporter.
+// Bestiaire : vrais monstres de FFXIV, sous leur nom français officiel, placés dans leur zone du jeu. Doma, Shirogane, les environs de Kugane, les Mers du Sud, Nagxia,
+// Dalmasca, Corvos et Werlyt n'ont pas de bestiaire à elles dans le jeu : elles reprennent celui des régions voisines.
+// Nom, pluriel, dessin, palier (0 : D et C ; 1 : B ; 2 : A ; 3 : S à SSS), zones, nombre (de, à), signalement, preuve à rapporter. Paliers 1 à 3 : les « élites » du jeu, à leur rang.
 const CT_CIBLES = [
-  ['Crabes de récif', 'crabe', 0, 'rubis noscea shirogane mersud', 4, 8, 'Ils coupent les filets et pincent les pêcheuses de perles à marée basse.', 'une pince par bête'],
-  ['Serpents des rizières', 'serpent', 0, 'yanxia doma nagxia', 4, 8, 'Les paysans n\'osent plus entrer dans l\'eau pour repiquer le riz.', 'les peaux entières'],
-  ['Sangliers ravageurs', 'sanglier', 0, 'yanxia kugane sombre doma corvos', 2, 5, 'Trois potagers retournés en une nuit, et une clôture neuve couchée à terre.', 'les défenses'],
-  ['Loups gris des collines', 'loup', 0, 'steppe coerthas gyr dravania werlyt bozja', 3, 6, 'La meute suit les troupeaux et ne craint plus les feux de camp.', 'les queues'],
-  ['Araignées des greniers', 'araignee', 0, 'kugane yanxia sombre doma nagxia', 4, 8, 'Elles ont tissé leurs toiles jusque dans les sacs de grain.', 'les crochets à venin'],
-  ['Mille-pattes des ruines', 'millepattes', 0, 'yanxia thanalan gyr dalmasca corvos bozja mordhona', 3, 6, 'Longs comme le bras. Ils sortent des vieux murs dès qu\'il pleut.', 'les têtes'],
-  ['Cerfs aux bois noirs', 'cerf', 0, 'sombre yanxia tural doma kozama dravania', 2, 4, 'Ils arrachent l\'écorce des jeunes arbres et chargent les bûcherons.', 'les bois'],
-  ['Rapaces voleurs', 'rapace', 0, 'steppe thanalan gyr kugane shaaloani urqopacha dalmasca', 3, 6, 'Deux agneaux et la perruque d\'un marchand ont disparu cette semaine.', 'une rémige par oiseau'],
-  ['Requins des hauts-fonds', 'requin', 0, 'rubis noscea thavnair mersud shirogane werlyt', 2, 4, 'Ils rôdent autour des jonques à l\'heure où l\'on vide le poisson.', 'les ailerons'],
-  ['Tigre mangeur d\'hommes', 'tigre', 1, 'yanxia thavnair tural doma nagxia corvos', 1, 1, 'Il attaque au crépuscule, toujours par-derrière. Deux voyageurs manquent.', 'la peau rayée'],
-  ['Ours balafré', 'ours', 1, 'kugane sombre coerthas doma dravania werlyt', 1, 1, 'Une vieille lame est restée plantée dans son épaule. Il n\'hiberne plus.', 'la patte droite'],
-  ['Vieux solitaire aux trois défenses', 'sanglier', 1, 'yanxia kugane sombre doma', 1, 1, 'Il a renversé un chariot plein, avec son conducteur.', 'la troisième défense'],
-  ['Meneuse de la meute blanche', 'loup', 1, 'coerthas steppe garlemald dravania bozja', 1, 2, 'Elle choisit ses proies et rappelle sa meute avant l\'arrivée des chasseurs.', 'le collier de poils blancs'],
-  ['Pirates de la passe', 'bandit', 1, 'rubis noscea mersud shirogane werlyt', 4, 7, 'Ils éteignent les fanaux pour jeter les bateaux sur les rochers.', 'leur pavillon'],
-  ['Pillards de la grand-route', 'bandit', 1, 'yanxia kugane thanalan gyr doma dalmasca bozja shaaloani mordhona', 4, 7, 'Ils connaissent les horaires des convois. Quelqu\'un les renseigne.', 'le masque du chef'],
-  ['Crabe à carapace de pierre', 'crabe', 1, 'rubis thavnair noscea mersud shirogane', 1, 1, 'On l\'a pris pour un îlot, jusqu\'à ce qu\'il emporte l\'amarre.', 'un éclat de carapace'],
-  ['Serpent à deux voix', 'serpent', 1, 'yanxia thavnair tural nagxia kozama', 1, 1, 'Il imite les pleurs d\'un enfant près de la rivière.', 'la langue'],
-  ['Veuve des soies', 'araignee', 1, 'kugane yanxia sombre doma nagxia mordhona', 1, 1, 'Un atelier entier est pris dans ses fils. Les portes ne s\'ouvrent plus.', 'une bobine de son fil'],
-  ['Aigle des hautes passes', 'rapace', 1, 'steppe gyr coerthas urqopacha shaaloani', 1, 2, 'Il emporte les messagers montés, puis laisse tomber les selles.', 'les serres'],
-  ['Grand cerf de brume', 'cerf', 1, 'sombre coerthas yanxia doma kozama', 1, 1, 'Ceux qui le suivent marchent toute la nuit et reviennent au même arbre.', 'un bois entier'],
-  ['Dragon de vase', 'dragon', 2, 'yanxia tural nagxia kozama doma', 1, 1, 'Le fleuve a changé de lit depuis son réveil. Deux hameaux sont évacués.', 'une écaille ventrale'],
-  ['Serpent de marée', 'serpent', 2, 'rubis noscea mersud shirogane', 1, 1, 'Sept navires perdus en une lune, tous par mer calme.', 'la crête'],
-  ['Tigre blanc du mont interdit', 'tigre', 2, 'yanxia thavnair nagxia doma corvos', 1, 1, 'Les flèches le touchent et ne le blessent pas. Les moines refusent d\'en parler.', 'une griffe'],
-  ['Tyran des sables', 'millepattes', 2, 'thanalan steppe dalmasca shaaloani', 1, 1, 'Une caravane de quarante bêtes a disparu, sans une trace de lutte.', 'une mandibule'],
-  ['Dragon des neiges', 'dragon', 2, 'coerthas garlemald dravania urqopacha', 1, 1, 'Il ne chasse pas pour manger. Il garde quelque chose sous la glace.', 'une corne'],
-  ['Ours aux yeux rouges', 'ours', 2, 'garlemald coerthas kugane werlyt bozja', 1, 1, 'Quatre chasseurs sont partis avant toi. Un seul est revenu, muet.', 'le crâne'],
-  ['Roi des hauts-fonds', 'requin', 2, 'rubis thavnair mersud shirogane', 1, 1, 'Plus long qu\'une jonque. Il a appris à attendre sous les coques.', 'la mâchoire'],
-  ['Mère des tisseuses', 'araignee', 2, 'sombre tural kugane nagxia mordhona', 1, 1, 'Le bois est blanc de toiles, et plus aucun oiseau n\'y chante.', 'le cœur du nid'],
-  ['Capitaine sans pavillon', 'bandit', 2, 'rubis kugane noscea shirogane werlyt', 1, 1, 'Trois identités, deux visages connus, aucune erreur jusqu\'ici.', 'son sabre'] ];
+  ['Requin volant', 'Requins volants', 'requin', 0, 'rubis shirogane mersud', 2, 4, 'Ils rôdent autour des jonques à l\'heure où l\'on vide le poisson.', 'les ailerons'],
+  ['Raie rayée', 'Raies rayées', 'raie', 0, 'rubis shirogane mersud', 3, 6, 'Les pêcheuses de perles n\'osent plus plonger. Deux d\'entre elles ont été piquées.', 'les dards'],
+  ['Serpent de mer', 'Serpents de mer', 'serpent', 0, 'rubis kugane shirogane mersud', 2, 4, 'Ils s\'enroulent aux ancres et font chavirer les petites barques.', 'les peaux entières'],
+  ['Shiranui', 'Shiranui', 'esprit', 0, 'rubis kugane shirogane', 3, 6, 'Des feux dansent sur l\'eau la nuit. Les barques qui les suivent ne rentrent pas.', 'leurs cendres, dans une urne scellée'],
+  ['Serpent d\'eau', 'Serpents d\'eau', 'serpent', 0, 'yanxia doma nagxia', 4, 8, 'Les paysans n\'osent plus entrer dans l\'eau pour repiquer le riz.', 'les peaux entières'],
+  ['Tigre yanxien', 'Tigres yanxiens', 'tigre', 0, 'yanxia doma nagxia', 1, 3, 'Des empreintes tout autour du puits, et trois chèvres de moins.', 'les griffes'],
+  ['Vanara', 'Vanaras', 'singe', 0, 'yanxia doma nagxia', 3, 6, 'Ils vident les vergers et jettent des pierres à qui proteste.', 'un collier par bête'],
+  ['Rhinoscarabée', 'Rhinoscarabées', 'guepe', 0, 'yanxia doma kugane', 4, 8, 'Ils percent les greniers et les toits de chaume.', 'les cornes'],
+  ['Dhole de la steppe', 'Dholes de la steppe', 'loup', 0, 'steppe', 4, 8, 'La meute suit les troupeaux et ne craint plus les feux de camp.', 'les queues'],
+  ['Baras', 'Baras', 'tigre', 0, 'steppe', 1, 3, 'Il a pris un cheval au milieu du campement, sans réveiller les chiens.', 'les crocs'],
+  ['Vombrellule', 'Vombrellules', 'guepe', 0, 'steppe', 5, 10, 'Leur bourdonnement affole les bêtes. Un troupeau entier s\'est dispersé.', 'les ailes'],
+  ['Khun chuluu', 'Khun chuluu', 'golem', 0, 'steppe', 2, 3, 'Les vieilles pierres se sont remises en marche sur la piste des marchands.', 'un éclat de chacune'],
+  ['Fileuse', 'Fileuses', 'araignee', 0, 'gyr corvos dalmasca', 4, 8, 'Elles ont tendu leurs toiles en travers du seul sentier praticable.', 'les crochets à venin'],
+  ['Pantera', 'Panteras', 'tigre', 0, 'gyr dalmasca', 1, 3, 'Elle suit les convois de loin et choisit toujours le dernier homme.', 'la peau'],
+  ['Frelon gazelle', 'Frelons gazelles', 'guepe', 0, 'gyr werlyt corvos', 4, 8, 'Un nid gros comme une charrette, à deux pas du village.', 'les dards'],
+  ['Vrai griffon', 'Vrais griffons', 'rapace', 0, 'gyr corvos', 1, 2, 'Il emporte les messagers montés, puis laisse tomber les selles.', 'les serres'],
+  ['Grizzli de montagne', 'Grizzlis de montagne', 'ours', 0, 'gyr werlyt dravania', 1, 3, 'Il a pris goût aux provisions des carriers et défonce les portes.', 'la patte droite'],
+  ['Bhut glacial', 'Bhuts glaciaux', 'esprit', 0, 'gyr nagxia corvos', 3, 5, 'Le froid tombe d\'un coup dans la vieille ruine, même en plein été.', 'leurs cendres, dans une urne scellée'],
+  ['Loup cendré', 'Loups cendrés', 'loup', 0, 'coerthas', 3, 6, 'On les entend chaque nuit un peu plus près des remparts.', 'les queues'],
+  ['Ours polaire', 'Ours polaires', 'ours', 0, 'coerthas', 1, 3, 'La faim l\'a fait descendre des glaciers jusqu\'aux premières fermes.', 'la peau'],
+  ['Hippogriffe', 'Hippogriffes', 'rapace', 0, 'coerthas mordhona', 2, 4, 'Ils plongent sur tout ce qui porte une crinière.', 'les rémiges'],
+  ['Ours brun', 'Ours bruns', 'ours', 0, 'dravania', 2, 4, 'Ils ont pillé le camp de chasse et n\'ont laissé que les marmites.', 'les griffes'],
+  ['Bandersnatch', 'Bandersnatchs', 'loup', 0, 'dravania', 2, 5, 'Ils traquent les chocobos sauvages, et maintenant ceux des voyageurs.', 'les crocs'],
+  ['Wyverne dravanienne', 'Wyvernes dravaniennes', 'dragon', 0, 'dravania', 1, 2, 'Elles tournent au-dessus du col et attendent qu\'un chariot s\'attarde.', 'une écaille par bête'],
+  ['Cobra des lacs', 'Cobras des lacs', 'serpent', 0, 'mordhona', 3, 6, 'Ils se chauffent sur la route, exactement de la couleur de la route.', 'les crochets'],
+  ['Mégalocrabe', 'Mégalocrabes', 'crabe', 0, 'noscea mersud', 3, 6, 'Ils coupent les filets et pincent les ramasseurs à marée basse.', 'une pince par bête'],
+  ['Coeurl des jungles', 'Coeurls des jungles', 'tigre', 0, 'noscea mersud', 1, 3, 'On ne voit de lui que deux moustaches et une ombre dans les fougères.', 'les moustaches'],
+  ['Loup sauvage', 'Loups sauvages', 'loup', 0, 'noscea', 3, 6, 'Les bergers dorment à tour de rôle, et ce n\'est plus suffisant.', 'les queues'],
+  ['Verrat sauvage', 'Verrats sauvages', 'sanglier', 0, 'sombre', 2, 5, 'Trois potagers retournés en une nuit, et une clôture neuve couchée à terre.', 'les défenses'],
+  ['Adamankhélone', 'Adamankhélones', 'tortue', 0, 'sombre', 1, 2, 'Elle s\'est couchée en travers du chemin et mord ceux qui la contournent.', 'un éclat de carapace'],
+  ['Vide-gousset Ventrerouge', 'Vide-goussets Ventrerouge', 'bandit', 0, 'sombre', 4, 7, 'Ils connaissent les horaires des convois. Quelqu\'un les renseigne.', 'leurs masques'],
+  ['Yarzon charognard', 'Yarzons charognards', 'araignee', 0, 'sombre thanalan', 4, 8, 'Ils déterrent les morts, et commencent à ne plus attendre.', 'les pattes avant'],
+  ['Peiste sablon', 'Peistes sablon', 'dragon', 0, 'thanalan dalmasca', 2, 4, 'Son souffle raidit les membres. Un porteur est revenu la main grise.', 'la langue'],
+  ['Crabe d\'Akyaali', 'Crabes d\'Akyaali', 'crabe', 0, 'thavnair', 3, 6, 'Ils ont pris la plage, les paniers et la cabane du pêcheur.', 'une pince par bête'],
+  ['Bhujanga', 'Bhujanga', 'serpent', 0, 'thavnair', 2, 4, 'Il attend dans les racines, à hauteur de cheville.', 'les crochets'],
+  ['Kacchapa', 'Kacchapa', 'tortue', 0, 'thavnair', 1, 3, 'Il a piétiné deux étals d\'épices et semble y avoir pris goût.', 'un éclat de carapace'],
+  ['Canis lupinus', 'Canes lupini', 'loup', 0, 'garlemald werlyt corvos', 3, 6, 'Ils chassent dans les rues vides, entre les maisons abandonnées.', 'les queues'],
+  ['Ours d\'Éblana', 'Ours d\'Éblana', 'ours', 0, 'garlemald', 1, 2, 'La neige garde ses traces : elles font le tour de chaque abri.', 'la peau'],
+  ['Vengeur autonome', 'Vengeurs autonomes', 'golem', 0, 'garlemald werlyt', 1, 3, 'Plus personne ne le commande, et il continue sa ronde.', 'le noyau magitek'],
+  ['Taïpan de Bozja', 'Taïpans de Bozja', 'serpent', 0, 'bozja', 3, 6, 'Les sapeurs en trouvent dans chaque tranchée rouverte.', 'les crochets'],
+  ['Bandersnatch de Bozja', 'Bandersnatchs de Bozja', 'loup', 0, 'bozja', 2, 5, 'Ils suivent l\'odeur des cuisines de campagne.', 'les crocs'],
+  ['Spectre de Bozja', 'Spectres de Bozja', 'esprit', 0, 'bozja', 3, 5, 'La citadelle est tombée, mais ses morts tiennent encore la muraille.', 'leurs cendres, dans une urne scellée'],
+  ['Morbol turalien', 'Morbols turaliens', 'plante', 0, 'kozama', 1, 2, 'L\'odeur suffit à fermer le chemin sur une demi-malm.', 'une liane'],
+  ['Poliste', 'Polistes', 'guepe', 0, 'kozama', 5, 9, 'Les récolteurs ont abandonné leurs paniers et courent encore.', 'les dards'],
+  ['Ocelot', 'Ocelots', 'tigre', 0, 'kozama tural', 2, 4, 'Il visite les poulaillers et referme presque la porte derrière lui.', 'une touffe de poils tachetés'],
+  ['Endeuilleur', 'Endeuilleurs', 'araignee', 0, 'kozama tural', 3, 6, 'Son nom vient de ceux qui restent.', 'les crochets à venin'],
+  ['Morpho bleu', 'Morphos bleus', 'guepe', 0, 'tural', 5, 9, 'Leur poussière d\'ailes endort. On a retrouvé un cueilleur au bout de deux jours.', 'les ailes intactes'],
+  ['Aspic', 'Aspics', 'serpent', 0, 'shaaloani', 3, 6, 'Les éleveurs perdent un rroneek par semaine le long de la voie ferrée.', 'les crochets'],
+  ['Crabe virevolteur', 'Crabes virevolteurs', 'crabe', 0, 'shaaloani', 4, 8, 'On les prend pour des buissons poussés par le vent. C\'est une erreur.', 'une pince par bête'],
+  ['Loup argenté', 'Loups argentés', 'loup', 0, 'urqopacha', 3, 6, 'La meute coupe la route des alpagas à chaque passage du col.', 'les queues'],
+  ['Bandercoeurl', 'Bandercoeurls', 'tigre', 0, 'urqopacha', 1, 2, 'Il laisse passer les caravanes chargées et suit celles qui boitent.', 'les moustaches'],
+  ['Gauki la Lame forte', 'Gauki la Lame forte', 'tortue', 1, 'rubis shirogane', 1, 1, 'Pillard des Kojins rouges, fine lame. Plusieurs pêcheurs ont croisé sa route.', 'son sabre'],
+  ['Guhuo Niao', 'Guhuo Niao', 'rapace', 1, 'rubis kugane shirogane', 1, 1, 'Il imite les pleurs d\'un nourrisson. Ses victimes sont retrouvées vidées de leur sang.', 'une plume noire'],
+  ['Deidar', 'Deidar', 'golem', 1, 'yanxia doma kugane', 1, 1, 'La tête d\'un colosse d\'argile, éveillée par un rituel manqué. Elle roule en quête d\'un corps.', 'l\'ofuda collé à son front'],
+  ['Gyorai le Vif', 'Gyorai le Vif', 'bandit', 1, 'yanxia doma nagxia', 1, 1, 'Ancien marchand namazu, devenu brigand. Rapide, et mauvais perdant.', 'sa bourse'],
+  ['Kurma', 'Kurma', 'tortue', 1, 'steppe', 1, 1, 'Une vénérable carapace qui a déjà coûté la vie à bien des chasseurs. Les tribus la saluent.', 'un éclat de carapace'],
+  ['Aswang', 'Aswang', 'dragon', 1, 'steppe nagxia', 1, 1, 'Un lézard ailé que l\'on croyait inventé par un marchand trop bavard.', 'une membrane d\'aile'],
+  ['Ouzelum', 'Ouzelum', 'rapace', 1, 'gyr dalmasca corvos', 1, 1, 'Un gagana géant au bec en faucille. Des enfants ont disparu.', 'le bec'],
+  ['Gwas-y-neidr', 'Gwas-y-neidr', 'guepe', 1, 'gyr werlyt', 1, 1, 'La plus forte de son espèce : elle a dévoré tous ses prétendants.', 'une aile'],
+  ['Manes', 'Manes', 'esprit', 1, 'gyr bozja corvos', 1, 1, 'Un noble oublié dans un cachot secret d\'Ala Mhigo. Il réclame encore qu\'on lui ouvre.', 'la clé de sa cellule'],
+  ['Naul', 'Naul', 'dragon', 1, 'coerthas', 1, 1, 'Cette wyverne a pris part à la ruine de la Veille d\'Acier. Le Saint-Siège paie pour sa tête.', 'une corne'],
+  ['Texta', 'Texta', 'loup', 1, 'dravania', 1, 1, 'Pourquoi chasser, quand les caravanes livrent les repas ?', 'les crocs'],
+  ['Roi des sangsues', 'Roi des sangsues', 'plante', 1, 'mordhona', 1, 1, 'Il a grossi dans les eaux troubles du lac, et il a encore soif.', 'sa ventouse'],
+  ['Casque noir', 'Casque noir', 'crabe', 1, 'noscea mersud', 1, 1, 'Il porte le casque d\'un aventurier, et en cherche un plus grand. L\'ancien propriétaire est parfois encore dedans.', 'le casque'],
+  ['Sophie la dardante', 'Sophie la dardante', 'guepe', 1, 'sombre thanalan', 1, 1, 'Un frelon géant engraissé aux abeilles, et pourtant très agile.', 'le dard'],
+  ['Iravati', 'Iravati', 'mammouth', 1, 'thavnair nagxia', 1, 1, 'Il a bu les élixirs des alchimistes, et presque tous leurs secrets.', 'une défense'],
+  ['Rosier de l\'empereur', 'Rosier de l\'empereur', 'plante', 1, 'garlemald werlyt', 1, 1, 'Offert à l\'empereur, échappé de sa serre, et parfaitement remis du froid.', 'une rose entière'],
+  ['Pita dément', 'Pita dément', 'plante', 1, 'urqopacha', 1, 1, 'Il aurait dû faner depuis longtemps. Il frappe encore.', 'le cœur de la plante'],
+  ['Go\'ozoabek\'be', 'Go\'ozoabek\'be', 'singe', 1, 'kozama', 1, 1, 'Il a déjà tué chez les Hanuhanu, et il recommencera.', 'ses griffes'],
+  ['Hadoll Ja le foufeuillu', 'Hadoll Ja le foufeuillu', 'plante', 1, 'tural', 1, 1, 'Un démon de feuillage qui appelle l\'orage sur les villages.', 'son masque de feuilles'],
+  ['Uktena', 'Uktena', 'serpent', 1, 'shaaloani', 1, 1, 'Des écailles d\'argent, et des voyageurs avalés d\'une seule bouchée.', 'trois écailles d\'argent'],
+  ['Funa Yurei', 'Funa Yurei', 'esprit', 2, 'rubis shirogane mersud', 1, 1, 'Un noyé qui demande une louche pour remplir ta barque. N\'en donne qu\'une sans fond.', 'la louche'],
+  ['Oni Yumemi', 'Oni Yumemi', 'oni', 2, 'rubis kugane shirogane', 1, 1, 'Il assomme ses proies et les dévore pendant qu\'elles rêvent.', 'son dard glacé'],
+  ['Kamaitachi', 'Kamaitachi', 'loup', 2, 'kugane yanxia doma', 1, 1, 'Le vent passe, et la plaie s\'ouvre sans une goutte de sang.', 'une lame de faux'],
+  ['Angada', 'Angada', 'singe', 2, 'yanxia doma nagxia', 1, 1, 'Fils d\'un grand chef vanara, déjà plus fort que son père. Il vit seul et tient à le rester.', 'son collier'],
+  ['Gajasura', 'Gajasura', 'mammouth', 2, 'yanxia doma nagxia dalmasca', 1, 1, 'Chef des Matangas chassés de leurs terres, qui vivent désormais de pillage.', 'son arme'],
+  ['Girimekhala', 'Girimekhala', 'mammouth', 2, 'steppe', 1, 1, 'Les anciens l\'appellent la montagne qui marche. Une balle de mousquet y a rebondi.', 'une défense'],
+  ['Sum', 'Sum', 'grenouille', 2, 'steppe', 1, 1, 'Sa peau rouge sang ne se cache pas. C\'est un avertissement.', 'un lambeau de peau rouge'],
+  ['Vochstein', 'Vochstein', 'rapace', 2, 'gyr corvos', 1, 1, 'L\'étalon griffon d\'un célèbre élevage, relâché pour qu\'aucun soldat ne le monte.', 'une rémige dorée'],
+  ['Aqrabuamelu', 'Aqrabuamelu', 'araignee', 2, 'gyr dalmasca werlyt bozja', 1, 1, 'Un scorpion de lave qui boit le céruleum. Chaque réservoir le rend plus brûlant.', 'son aiguillon'],
+  ['Mirka', 'Mirka', 'singe', 2, 'coerthas', 1, 1, 'Une yétie cornue, chose rare. Si elle grandit, toutes les autres la suivront.', 'une corne'],
+  ['Seigneur des wyvernes', 'Seigneur des wyvernes', 'dragon', 2, 'dravania', 1, 1, 'La plus vieille des wyvernes. Aucun canon n\'a encore su l\'atteindre.', 'une griffe'],
+  ['Kurrea', 'Kurrea', 'grenouille', 2, 'mordhona', 1, 1, 'Elle volait le gibier des chasseurs. Elle a fini par préférer les chasseurs.', 'la peau'],
+  ['Nahn', 'Nahn', 'crabe', 2, 'noscea mersud', 1, 1, 'Un crabe mangeur d\'hommes, ramené des profondeurs pour servir d\'arme.', 'la grande pince'],
+  ['Girtab', 'Girtab', 'araignee', 2, 'sombre', 1, 1, 'Elle garde ses prises en vie dans sa toile, pour les manger fraîches.', 'une bobine de son fil'],
+  ['Maahes', 'Maahes', 'tigre', 2, 'thanalan dalmasca', 1, 1, 'Échappé de l\'arène, il s\'est habitué au goût des caravaniers.', 'son collier d\'arène'],
+  ['Sugriva', 'Sugriva', 'loup', 2, 'thavnair', 1, 1, 'Un chef de meute chassé par les siens, qui se venge sur tout ce qui passe.', 'sa fourrure'],
+  ['Yilan', 'Yilan', 'grenouille', 2, 'thavnair nagxia', 1, 1, 'Sa lumière rapetisse les proies. Ensuite, il lui suffit d\'ouvrir la gueule.', 'un organe lumineux'],
+  ['Minerva', 'Minerva', 'golem', 2, 'garlemald bozja', 1, 1, 'Une machine de guerre bâtie sur le modèle d\'un sasquatch. Elle n\'a pas froid.', 'le noyau magitek'],
+  ['Trilleur de pluie', 'Trilleur de pluie', 'rapace', 2, 'kozama', 1, 1, 'Quand son chant s\'arrête, il est déjà trop tard pour s\'abriter.', 'une plume'],
+  ['Rrax Yity\'a', 'Rrax Yity\'a', 'singe', 2, 'tural', 1, 1, 'Son nom veut dire « le cri du sang ». Il l\'a mérité.', 'une touffe de crinière'],
+  ['Keheniheyamewi', 'Keheniheyamewi', 'plante', 2, 'shaaloani', 1, 1, '« La bouche qui souffle le poison ». On s\'y perd, puis on y entre.', 'une fiole de son souffle'],
+  ['Reine des guêpes', 'Reine des guêpes', 'guepe', 2, 'urqopacha', 1, 1, 'Le bourdonnement s\'entend d\'une vallée à l\'autre.', 'son dard'],
+  ['Okina', 'Okina', 'raie', 3, 'rubis shirogane mersud', 1, 1, 'Aux grandes marées, une ombre passe sous les jonques. Sa gueule est plus large que leur coque.', 'un fragment de nageoire'],
+  ['Ôtake Maru', 'Ôtake Maru', 'oni', 3, 'kugane rubis shirogane', 1, 1, 'Un seigneur oni sorti du chaudron des enfers. Les moines refusent d\'en parler.', 'sa corne'],
+  ['Gamma', 'Gamma', 'golem', 3, 'yanxia doma werlyt corvos', 1, 1, 'Une arme impériale sans pilote, oubliée dans le noir. Elle, n\'a rien oublié.', 'son œil de verre'],
+  ['Daidarabotchi', 'Daidarabotchi', 'golem', 3, 'yanxia doma', 1, 1, 'Une colline s\'est levée cette nuit. Les traces de pas sont devenues des étangs.', 'une poignée de sa terre'],
+  ['Ô-tengu', 'Ô-tengu', 'rapace', 3, 'yanxia kugane doma', 1, 1, 'Il corrige les orgueilleux. Tu n\'es pas le premier chasseur qu\'on lui envoie.', 'son éventail'],
+  ['Orghana', 'Orghana', 'golem', 3, 'steppe', 1, 1, 'La stèle d\'un héros xaela rejoue sa vengeance à travers la steppe, année après année.', 'un éclat de la stèle'],
+  ['Mangeur d\'os', 'Mangeur d\'os', 'dragon', 3, 'gyr dalmasca corvos', 1, 1, 'On le croyait éteint. La caravane est arrivée sans un seul chocobo.', 'un croc'],
+  ['Udumbara', 'Udumbara', 'plante', 3, 'gyr nagxia', 1, 1, 'Patiente, silencieuse, sous tes pieds. Elle entend crier les plantes que l\'on piétine.', 'une graine'],
+  ['Safat', 'Safat', 'dragon', 3, 'coerthas mordhona', 1, 1, 'Il vit au-dessus des nuages. Ses œufs éclosent en tombant.', 'une coquille d\'œuf'],
+  ['Sênmurw', 'Sênmurw', 'rapace', 3, 'dravania coerthas', 1, 1, 'Le roi des griffons. Il emporte les bêtes par troupeaux.', 'une rémige'],
+  ['Croabéros', 'Croabéros', 'grenouille', 3, 'noscea', 1, 1, 'Un gentilhomme s\'est penché pour ramasser une bague. On cherche encore le gentilhomme.', 'la bague'],
+  ['Wulgaru', 'Wulgaru', 'plante', 3, 'sombre', 1, 1, 'Un arbre comme un autre, jusqu\'au matin où il manque les hommes attachés à son tronc.', 'une branche rouge'],
+  ['Nunyunuwi', 'Nunyunuwi', 'golem', 3, 'thanalan', 1, 1, 'Gardien d\'un temple oublié, il dort parmi les rochers et se bat jusqu\'au bout.', 'la pierre de son front'],
+  ['Sphatika', 'Sphatika', 'dragon', 3, 'thavnair nagxia', 1, 1, 'Des écailles de quartz et une langue comme un fouet.', 'une écaille de quartz'],
+  ['Armstrong', 'Armstrong', 'golem', 3, 'garlemald bozja werlyt', 1, 1, 'L\'une des dernières machines de l\'Empire. Elle prend ses décisions toute seule.', 'le noyau magitek'],
+  ['Kirlirger l\'abominable', 'Kirlirger l\'abominable', 'bandit', 3, 'urqopacha', 1, 1, 'Un chevalier géant sans honneur, qui n\'attaque que les nuits de brouillard.', 'son heaume'],
+  ['Ihnuxokiy', 'Ihnuxokiy', 'guepe', 3, 'kozama', 1, 1, 'Les Hanuhanu l\'appellent le chevalier à l\'armure sanglante.', 'une plaque de sa carapace'],
+  ['Neyozzoteel', 'Neyozzoteel', 'plante', 3, 'tural', 1, 1, 'Elle erre dans la jungle et devient folle à l\'odeur de l\'engrais.', 'son cœur ligneux'],
+  ['Sansheya', 'Sansheya', 'esprit', 3, 'shaaloani', 1, 1, 'Une flamme bleue qui dort sous la terre, et que ses serviteurs réveillent en s\'y jetant.', 'une braise bleue']];
+const CT_PALIER = { D: 0, C: 0, B: 1, A: 2, S: 3, SS: 3, SSS: 3 };
 const CT_PRIMES = [['Rendu avant le dernier jour', 10, 2], ['Aucun dégât aux alentours', 10, 1], ['Preuve en parfait état', 15, 1], ['Discrétion totale', 15, 1], ['Aucun blessé', 10, 1]];   // condition, supplément en %, durée minimale
 // Dessins : moitié droite d'une tête, le reste vient par symétrie (m) ; ou dessin entier (e). n : encre, p : papier, t : trait d'encre, q : trait de papier.
 const CT_DESSINS = {
+  plante: { m: { n: ['M0 20C22 18 38 34 38 52 38 72 22 82 0 82Z'], p: ['M0 48 5 57 10 47 15 56 20 45 25 53 32 41C31 60 18 70 0 70Z'], t: [['M10 22C14 10 24 4 34 8M24 28C34 18 44 18 48 26M34 66C44 68 48 78 46 88M22 78C28 84 30 92 26 98M6 80C8 88 8 94 4 98', 4.6]], q: [['M0 28V38M12 28 10 36', 1.8]] } },
+  esprit: { e: { n: ['M50 3C60 20 84 34 84 60 84 84 70 97 50 97 30 97 16 84 16 60 16 44 27 38 28 22 38 28 42 36 42 43 50 34 54 20 50 3Z'], p: ['M31 58C38 54 45 58 46 66 38 69 31 66 31 58ZM69 58C62 54 55 58 54 66 62 69 69 66 69 58Z', 'M41 79C46 75 54 75 59 79 55 87 45 87 41 79Z'] } },
+  golem: { m: { n: ['M0 6H15L22 15V33L15 41H0Z', 'M0 45H22L31 34 47 38 50 59 45 66 50 92 37 98 32 73 26 66 24 78H0Z', 'M0 81H21L25 98H9L6 87H0Z'], p: ['M5 20 17 18V26L7 28Z'], q: [['M0 52 8 59 4 69M35 45 41 56 37 63', 2]] } },
+  tortue: { m: { n: ['M0 22C24 22 37 40 37 58 37 78 20 90 0 90Z', 'M0 2C9 2 11 12 8 21H0Z', 'M25 29C31 17 44 17 47 26 45 35 39 37 34 40Z', 'M34 73C43 76 47 86 42 93 34 93 28 88 25 81Z', 'M0 89H4L0 98Z'], p: ['M3 9 7 10 4 13Z'], q: [['M0 34H10L18 48 12 65H0M18 48H36M12 65 21 80M10 34 17 26', 2.4]] } },
+  guepe: { m: { n: ['M0 17C8 17 13 24 10 31H0Z', 'M0 30C11 30 13 38 10 45H0Z', 'M0 45C13 48 15 62 11 74 8 85 4 90 0 98Z', 'M9 33C23 13 44 7 50 15 51 28 28 38 10 40Z', 'M9 42C24 41 41 52 41 60 35 67 18 54 9 46Z'], p: ['M4 21 9 22 7 27Z'], t: [['M3 18C6 10 10 6 15 4', 2.4]], q: [['M0 56H14M0 65H13M0 74H10', 3], ['M14 34 41 18M15 45 33 57', 1.6]] } },
+  raie: { m: { n: ['M0 14 6 7 11 18C27 25 43 38 50 57 36 54 23 62 13 73 8 79 4 81 0 81Z'], p: ['M4 24 10 25 7 30Z'], t: [['M0 78V99', 4]], q: [['M5 40 11 42M5 47 11 49M5 54 11 56', 2], ['M19 35C27 39 34 45 39 50', 1.8]] } },
+  grenouille: { m: { n: ['M0 30C6 30 10 28 14 22 18 11 33 11 35 24 35 30 33 34 30 37 42 47 47 61 40 74 50 80 51 92 44 95H28L22 88C14 92 6 92 0 92Z'], p: ['M18 25C21 18 29 18 31 25 28 30 21 30 18 25Z'], q: [['M0 57C12 57 23 53 31 44', 2.6], ['M31 62C33 70 30 78 24 84', 2.2], ['M3 40 5 42', 2]] } },
+  mammouth: { m: { n: ['M0 8C14 6 24 12 27 23 40 18 51 28 50 46 48 60 38 64 29 58 28 66 23 72 17 74 12 77 11 84 9 98H0Z'], p: ['M11 41 21 37 18 44Z'], t: [['M20 71C21 90 36 97 44 82', 5]], q: [['M0 62H11M0 71H10M0 80H9M0 89H8', 1.8], ['M32 30C41 32 43 44 36 51', 2]] } },
+  singe: { m: { n: ['M0 6C18 6 29 16 31 31 43 27 50 42 42 51 38 55 33 54 31 53 35 67 30 81 20 89 12 95 4 96 0 96Z'], p: ['M5 43C10 36 19 36 22 41 19 49 10 50 5 43Z', 'M0 65C10 64 17 68 17 74 14 81 7 83 0 83Z'], q: [['M0 53V60M2 57 5 60', 2], ['M34 37C40 36 42 42 37 46', 2]] } },
+  oni: { m: { n: ['M0 22C9 20 16 21 20 25L29 2C38 13 38 28 31 37 41 45 41 65 32 77 24 90 12 97 0 97Z'], p: ['M7 48 27 39 23 52 11 55Z', 'M0 75 6 71 8 63 12 71 24 69C19 83 9 86 0 86Z'], q: [['M0 32V46M7 31 5 41', 2.2], ['M0 58 5 62', 2.2]] } },
   loup: { m: { n: ['M0 24 13 21 30 3 37 31 48 49 38 52 42 63 29 64 25 75 13 85 8 95 0 98Z'], p: ['M21 21 29 12 31 28Z', 'M9 47 27 39 24 48 14 52Z', 'M0 79H7L3 85 0 86Z'], q: [['M15 58 10 73', 2.4], ['M0 28V42M8 29 6 38', 2]] } },
   ours: { m: { n: ['M0 14C10 12 18 14 24 18 26 7 43 7 45 20 46 28 41 33 37 35 45 47 45 63 37 75 29 89 14 95 0 95Z'], p: ['M30 22C32 16 39 17 39 22 39 26 36 29 33 29ZM8 44 24 38C23 45 15 49 8 44Z', 'M0 60C7 59 11 62 9 66 7 70 3 71 0 71Z'], q: [['M0 54C13 54 19 62 18 71 17 81 8 85 0 85M0 71V77C4 81 9 80 11 76', 2.4], ['M30 48 20 66M36 50 27 69', 2]] } },
   tigre: { m: { n: ['M0 12C10 10 18 12 25 17 28 5 43 7 44 18 45 26 41 31 39 34 47 44 47 57 45 65L51 72 42 74 44 83 34 82C26 92 12 97 0 97Z'], p: ['M31 19C33 13 39 14 39 19 39 23 37 26 35 27ZM8 47C13 39 21 38 28 40 24 49 15 51 8 47Z', 'M0 61H9L5 68 0 70ZM7 79H12L9 88Z'], q: [['M0 17V31M9 17C11 23 9 28 5 32M19 19C20 25 17 30 12 33', 3], ['M46 48 32 51M46 59 31 58M43 70 30 65', 3], ['M0 70V75C4 81 12 80 15 74', 2.2]] } },
@@ -4702,10 +4802,10 @@ const ctPartage = (id, x) => { const P = ctParts(id, x), t = ctTotal(x), n = P.r
 const ctManque = x => x.sit === 'groupe' && !ctAvec(x).length;   // un contrat en groupe demande au moins un compagnon
 // Le contrat d'une clé (« lundi-numéro »), proposé le jour « at ».
 const ctTire = (k, at, top = ctRep(at).top) => { const rang = ctPoids(k, 'rang', CT_ORDRE.slice(0, top + 1).map((r, i) => [r, CT_CHANCES[top - i]])), [niv, , lo, hi, jour] = CT_RANGS[rang];
-  const zone = ctPoids(k, 'zone', Object.entries(CT_ZONES).filter(([z]) => CT_CIBLES.some(c => c[2] === niv && c[3].split(' ').includes(z))).map(([z, x]) => [z, x[2]])), L = CT_CIBLES.filter(c => c[2] === niv && c[3].split(' ').includes(zone));
-  const [cible, sil, , , a, b, txt, preuve] = L[ctRand(k, 'cible', 0, L.length - 1)], duree = ctRand(k, 'duree', niv === 2 ? 3 : 1, 7), sit = CT_GROUPE.includes(rang) ? 'groupe' : ctPoids(k, 'sit', niv === 2 ? [['groupe', 6], ['choix', 3], ['solo', 1]] : niv ? [['groupe', 3], ['choix', 4], ['solo', 3]] : [['groupe', 1], ['choix', 4], ['solo', 5]]);
+  const zone = ctPoids(k, 'zone', Object.entries(CT_ZONES).filter(([z]) => CT_CIBLES.some(c => c[3] === CT_PALIER[rang] && c[4].split(' ').includes(z))).map(([z, x]) => [z, x[2]])), L = CT_CIBLES.filter(c => c[3] === CT_PALIER[rang] && c[4].split(' ').includes(zone));
+  const [un, des, sil, , , a, b, txt, preuve] = L[ctRand(k, 'cible', 0, L.length - 1)], nb = ctRand(k, 'nb', a, b), cible = nb > 1 ? des : un, duree = ctRand(k, 'duree', niv === 2 ? 3 : 1, 7), sit = CT_GROUPE.includes(rang) ? 'groupe' : ctPoids(k, 'sit', niv === 2 ? [['groupe', 6], ['choix', 3], ['solo', 1]] : niv ? [['groupe', 3], ['choix', 4], ['solo', 3]] : [['groupe', 1], ['choix', 4], ['solo', 5]]);
   const gils = ctRond((lo + seeded('gils|contrat|' + k) * (hi - lo) + jour * (duree - 1)) * (sit === 'groupe' ? 1.3 : 1)), P = CT_PRIMES.filter(p => duree >= p[2]), pr = seeded('bonus|contrat|' + k) < .55 ? P[ctRand(k, 'prime', 0, P.length - 1)] : null;
-  return { num: String(ctRand(k, 'num', 1, 9999)).padStart(4, '0'), rang, niv, cible, sil, nb: ctRand(k, 'nb', a, b), txt, preuve, zone: CT_ZONES[zone][1], reg: CT_ZONES[zone][0], par: CT_ZONES[zone][3][ctRand(k, 'par', 0, CT_ZONES[zone][3].length - 1)], sit, duree, gils, ...(pr ? { cond: pr[0], plus: ctRond(gils * pr[1] / 100) } : {}), at, lim: ctJour(at, ctRand(k, 'lim', 3, 6)) }; };
+  return { num: String(ctRand(k, 'num', 1, 9999)).padStart(4, '0'), rang, niv, cible, sil, nb, txt, preuve, zone: CT_ZONES[zone][1], reg: CT_ZONES[zone][0], par: CT_ZONES[zone][3][ctRand(k, 'par', 0, CT_ZONES[zone][3].length - 1)], sit, duree, gils, ...(pr ? { cond: pr[0], plus: ctRond(gils * pr[1] / 100) } : {}), at, lim: ctJour(at, ctRand(k, 'lim', 3, 6)) }; };
 const ctLundi = iso => ctJour(iso, -((new Date(iso + 'T12:00').getDay() + 6) % 7));
 const ctSemaine = lundi => Array.from({ length: ctPoids(lundi, 'nombre', [[0, 15], [1, 35], [2, 32], [3, 18]]) }, (_, i) => { const k = `${lundi}-${i + 1}`; return [k, ctTire(k, ctJour(lundi, ctRand(k, 'jour', 0, 6)))]; });
 const ctItems = () => Object.entries(CONTRATS?.items || {}).filter(([, x]) => x?.st);
@@ -4718,6 +4818,10 @@ const ctSave = (k, f) => { CONTRATS ||= { items: {} }; const v = { items: { [k]:
 function contratDuJour(id) { if (!CONTRATS_DE.includes(id)) return null; const j = isoDay(rpDay), L = ctItems().filter(([, x]) => (x.st === 'cours' || x.st === 'fini' && x.fin === j) && x.d <= j && j <= ctFin(x)).sort((a, b) => ctFin(a[1]) < ctFin(b[1]) ? -1 : 1);
   if (!L.length) return null; const [key, x] = L[0], n = L.length - 1;
   return { key, start: x.d, days: x.duree, rank: x.rang, monster: x.cible, place: x.zone + (n ? ` (et ${n} autre${n > 1 ? 's' : ''} contrat${n > 1 ? 's' : ''})` : ''), n: ctN(x), av: [...new Set(L.flatMap(([, y]) => ctAvec(y)))] }; }
+// Au calendrier : du jour d'acceptation (ou de la date de début choisie) au terme prévu ; un contrat terminé s'arrête le jour où il l'a été.
+const ctBout = x => x.st === 'fini' ? x.fin : ctFin(x), ctLe = iso => ctItems().filter(([, x]) => (x.st === 'cours' || x.st === 'fini') && x.d <= iso && iso <= ctBout(x)).sort((a, b) => a[1].d < b[1].d ? -1 : 1);
+const ctBande = iso => { const L = ctLe(iso); return L.length ? `<i class="ct-bande${L.some(([, x]) => x.d === iso) ? ' deb' : ''}${L.some(([, x]) => ctBout(x) === iso) ? ' fin' : ''}"></i>` : ''; };
+const ctCalHtml = (id, iso, nom) => ctLe(iso).map(([k, x]) => `<button type="button" class="ct-cal" data-ct-voir="${k}" data-ct-id="${id}">${icon('target')}<span><b>${nom ? `${esc(nameOf(id))}, contrat de chasse` : 'Contrat de chasse'}</b>${ctNbTxt(x)}${esc(x.cible)}, rang ${x.rang}, ${esc(x.zone)}<small>${x.st === 'fini' ? x.res === 'ok' ? 'Rempli' : 'Échoué' : `Jour ${ctEcart(x.d, iso) + 1}/${x.duree}`} · du ${ctDate(x.d)} au ${ctDate(ctBout(x))}${ctAvec(x).length ? ` · avec ${esc(andList(ctAvec(x).map(nameOf)))}` : ''}</small></span></button>`).join('');
 // Les compagnons des contrats du jour sont notés avec l'activité, une seule fois par jour : Nono peut ensuite les changer sur la fiche.
 const ctCompagnons = (id, neuf) => { const s = state[id], k = contratDuJour(id); if (!k || !s.checked.has(CONTRACT_ACT)) return; const j = isoDay(rpDay) + '|' + k.av.join(); if (neuf ? s.ctAvec === j : s.ctAvec) return; s.ctAvec = j; k.av.forEach(o => setWith(id, CONTRACT_ACT, o, true, true)); };
 const ctNbTxt = x => x.nb > 1 ? `${x.nb} × ` : '';
@@ -4776,7 +4880,7 @@ document.addEventListener('change', e => { const id = current, D = e.target.data
   if (D.ctD) { const x = ctGet(D.ctD), v = e.target.value; if (x && v >= x.at && v <= isoDay(rpDay)) ctSave(D.ctD, { d: v }); ctRefresh(id); } });
 document.addEventListener('click', e => { const q = a => e.target.closest(`[data-ct-${a}]`), id = ctBox?.open ? ctVue.id : current; let b;
   if ((b = q('nav'))) { ctVue.i = (ctVue.i + +b.dataset.ctNav + ctVue.L.length) % ctVue.L.length; ctPaint(); ctBox.querySelector(`[data-ct-nav="${b.dataset.ctNav}"]`)?.focus(); return; }
-  if ((b = q('voir'))) { const L = ctOffres().map(([k]) => k), i = L.indexOf(b.dataset.ctVoir); return ctOuvre(id, i < 0 ? [b.dataset.ctVoir] : L, Math.max(0, i)); }
+  if ((b = q('voir'))) { const vu = b.dataset.ctId; if (vu) return ctOuvre(vu, [b.dataset.ctVoir]); const L = ctOffres().map(([k]) => k), i = L.indexOf(b.dataset.ctVoir); return ctOuvre(id, i < 0 ? [b.dataset.ctVoir] : L, Math.max(0, i)); }
   if ((b = q('onglet'))) { state[id].view = 'contrats'; renderChar(id); return window.scrollTo({ top: 0 }); }
   if (!ctMien(id)) return;
   const suite = k => { if (!ctBox?.open) return ctRefresh(id); ctVue.L = ctVue.pop ? ctVue.L.filter(y => y !== k) : []; ctVue.i = Math.min(ctVue.i, ctVue.L.length - 1); ctVue.L.length ? ctPaint() : ctBox.close(); ctRefresh(id); };
