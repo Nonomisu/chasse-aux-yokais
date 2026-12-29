@@ -1063,7 +1063,16 @@ html:root.esprits { background: radial-gradient(ellipse 90% 26rem at 50% 0, rgba
 .ct-act { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; } .ct-act label { display: flex; align-items: center; gap: .5rem; font-size: .92rem; } .ct-act .link { min-height: 40px; }
 .ct-act input[type=date] { width: auto; }
 .tabs .ct-n { display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; margin-left: .35rem; border-radius: 999px; background: var(--gold); color: var(--bg); font: 700 .72rem/1 var(--body); letter-spacing: 0; }
-.ct-arch { margin-top: .4rem; } .ct-arch summary { cursor: pointer; color: var(--dim); min-height: 40px; display: flex; align-items: center; } .ct-arch .ct-li { opacity: .8; }
+.ct-arch { margin-top: .4rem; } .ct-arch summary::before { content: '▸'; margin-right: .5rem; color: var(--gold); } .ct-arch[open] > summary::before { content: '▾'; } .ct-arch summary { cursor: pointer; color: var(--dim); min-height: 40px; display: flex; align-items: center; } .ct-arch .ct-li { opacity: .8; }
+.ct .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .ct-rangs li { position: relative; }
+.ct-essai { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem 0; border-top: 1px dashed var(--rule); color: var(--dim); font-size: .9rem; }
+.ct-rep { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; margin-top: .9rem; padding: .9rem 1rem .5rem; border: 1px solid var(--rule); border-radius: 3px; background: color-mix(in srgb, var(--surface) 70%, transparent); text-align: left; }
+.ct-rep p { margin: 0; text-align: left; } .ct-titre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; } .ct-titre strong { font: 500 1.25rem/1.2 var(--body); color: var(--gold); } .ct-titre span { color: var(--dim); font-size: .92rem; }
+.ct-rangs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; } .ct-rangs li { margin: 0; padding: .5rem 0; border: 1px solid var(--rule); border-radius: 2px; color: var(--dim); font: 700 1rem/1 var(--display); text-align: center; } .ct-rangs .on { background: var(--gold); border-color: var(--gold); color: var(--bg); } .ct-rangs .next { border-color: var(--gold); color: var(--gold); }
+.ct-but { display: grid; gap: .65rem; } .ct-but b { font-weight: 600; color: var(--gold); } .ct-rep .ct-jauge i { height: 6px; }
+.ct-jal { list-style: none; margin: .2rem 0 .7rem; padding: 0; display: grid; gap: .5rem; } .ct-jal li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: .8rem; align-items: center; margin: 0; color: var(--dim); } .ct-jal b { font: 700 .95rem/1 var(--display); text-align: center; } .ct-jal small { display: block; font-size: .88rem; } .ct-jal .on, .ct-jal .on b { color: var(--text); }
+.ct-parts { display: grid; gap: .35rem; font-size: .95rem; } .ct-parts p { display: flex; align-items: center; gap: 1rem; margin: 0; color: var(--dim); min-height: 2rem; } .ct-parts > div { display: grid; grid-template-columns: minmax(0, 1fr) 40px 3.6rem 40px; align-items: center; gap: .1rem .3rem; } .ct-parts b { font-weight: 500; grid-row: 1; } .ct-parts em { grid-column: 1 / -1; font-style: normal; color: var(--gold); margin-top: -.6rem; } .ct-parts div span { text-align: center; }
+.ct-parts div button { width: 40px; height: 40px; border: 1px solid var(--rule); border-radius: 50%; background: none; color: var(--text); font: 400 1.2rem/1 var(--body); cursor: pointer; } .ct-parts button:disabled, .ct-act .btn:disabled { opacity: .4; cursor: default; }
 /* Fenêtre de l'affiche */
 .ct-win { width: min(26rem, 96vw); max-width: none; max-height: 96dvh; padding: 0; border: 0; background: none; color: var(--text); overflow: visible; }
 .ct-win[open] { display: flex; flex-direction: column; } .ct-win::backdrop { background: rgba(5,7,12,.84); }
@@ -4604,45 +4613,55 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-yk]'
 // { items: { clé: { ...contrat, st: 'cours' | 'fini' | 'refus', d (1er jour), av: { perso: true }, res: 'ok' | 'echec', fin, bonus, gain, arch } } }
 let CONTRATS = null;   // rempli par sync.js
 const CONTRATS_DE = ['unegen'];
-const CT_NIV = ['Facile', 'Intermédiaire', 'Complexe'], CT_SIT = { solo: 'En solo', groupe: 'En groupe', choix: 'Au choix, seul ou en groupe' };
-// Rangs : niveau, chances dans le tirage, prime de base et supplément par jour. 1 gil = 1 yen : au Japon, une commune paie de 5 000 à 50 000 yens par ours abattu.
-const CT_RANGS = { D: [0, 24, 6000, 12000, 3000], C: [0, 26, 14000, 26000, 5000], B: [1, 22, 40000, 65000, 9000], A: [1, 14, 90000, 150000, 15000], S: [2, 8, 220000, 380000, 25000], SS: [2, 4, 500000, 800000, 40000], SSS: [2, 2, 1200000, 2000000, 80000] };
-// Zones : région, lieu, chances, autorité émettrice.
+const CT_NIV = ['Facile', 'Intermédiaire', 'Élite'], CT_SIT = { solo: 'En solo', groupe: 'En groupe', choix: 'Au choix, seul ou en groupe' };
+// Rangs : niveau, points de réputation, prime de base et supplément par jour. 1 gil = 1 yen : au Japon, une commune paie de 5 000 à 50 000 yens par ours abattu.
+const CT_RANGS = { D: [0, 10, 6000, 12000, 3000], C: [0, 15, 14000, 26000, 5000], B: [1, 25, 40000, 65000, 9000], A: [1, 40, 90000, 150000, 15000], S: [2, 70, 220000, 380000, 25000], SS: [2, 110, 500000, 800000, 40000], SSS: [2, 180, 1200000, 2000000, 80000] };
+const CT_ORDRE = Object.keys(CT_RANGS), CT_GROUPE = ['SS', 'SSS'];   // rangs toujours en groupe
+// Réputation : titre, rang débloqué, points à atteindre, contrats du rang précédent à remplir. D et C sont ouverts dès le départ.
+// Prime obtenue : + 20 % des points. Échec : moitié des points perdue, sans jamais redescendre sous un jalon atteint.
+const CT_JALONS = [['Chasseur de passage', 'C', 0, 0], ['Pisteur', 'B', 60, 2], ['Traqueur', 'A', 160, 3], ['Chasseur d\'élite', 'S', 320, 3], ['Fléau des bêtes', 'SS', 560, 2], ['Légende vivante', 'SSS', 900, 2]];
+// Chances selon l'écart avec le meilleur rang débloqué : les contrats suivent la réputation, les petits rangs se font rares.
+const CT_CHANCES = [26, 30, 22, 12, 6, 3, 2];
+// Zones : région, lieu, chances, autorités émettrices possibles (tirées au sort avec la zone).
 const CT_ZONES = {
-  rubis: ['Othard', 'Mer de Rubis', 5, 'Confédération de la mer de Rubis'], yanxia: ['Othard', 'Yanxia', 6, 'Enclave domienne'], kugane: ['Hingashi', 'Environs de Kugane', 5, 'Sekiseigumi de Kugane'], steppe: ['Othard', "Steppe d'Azim", 4, 'Marchands de Reunion'],
-  noscea: ['Eorzea', 'Noscea', 2, 'Le Maelstrom'], sombre: ['Eorzea', 'Sombrelinceul', 2, "L'Ordre des Deux Vipères"], thanalan: ['Eorzea', 'Thanalan', 2, 'Les Immortels'], coerthas: ['Eorzea', 'Coerthas', 2, "Chevaliers du Temple d'Ishgard"], gyr: ['Eorzea', 'Gyr Abania', 2, "Résistance d'Ala Mhigo"],
-  thavnair: ['Ilsabard', 'Thavnair', 2, 'Armée radieuse'], garlemald: ['Ilsabard', 'Garlemald', 1, "Contingent d'Ilsabard"], tural: ['Tural', "Yak'Tel", 1, 'Tuliyollal'] };
+  rubis: ['Othard', 'Mer de Rubis', 6, ['Confédération de la mer de Rubis', 'Kojins de la Turquoise', "Village d'Isari"]], yanxia: ['Othard', 'Yanxia', 7, ['Enclave domienne', 'Village de Namai', 'Temple des Héritiers des Dosojins']], doma: ['Othard', 'Doma', 5, ['Enclave domienne', 'Maison Rijin', 'Shinobis de Doma']],
+  kugane: ['Hingashi', 'Environs de Kugane', 6, ['Sekiseigumi de Kugane', 'Marchands de Kugane', "Compagnie de l'Est d'Aldenard"]], shirogane: ['Hingashi', 'Shirogane', 3, ['Sekiseigumi de Kugane', 'Habitants de Shirogane']], steppe: ['Othard', "Steppe d'Azim", 4, ['Marchands de Reunion', 'Tribu Mol', 'Tribu Oronir']],
+  nagxia: ['Othard', 'Nagxia', 3, ['Résistance de Nagxia', 'Enclave domienne']], dalmasca: ['Othard', 'Dalmasca', 2, ['Résistance dalmasque', 'Clan Centurio']],
+  noscea: ['Eorzea', 'Noscea', 2, ['Le Maelstrom', 'Guilde des pêcheurs de Limsa Lominsa']], sombre: ['Eorzea', 'Sombrelinceul', 2, ["L'Ordre des Deux Vipères", 'Guilde des tanneurs de Gridania']], thanalan: ['Eorzea', 'Thanalan', 2, ['Les Immortels', "Guilde des mineurs d'Ul'dah"]], mordhona: ['Eorzea', 'Mor Dhona', 1, ['Aventuriers du Glas des revenants']],
+  coerthas: ['Eorzea', 'Coerthas', 2, ["Chevaliers du Temple d'Ishgard", 'Clan Centurio', 'Maison Fortemps']], dravania: ['Eorzea', 'Dravania', 1, ['Clan Centurio']], gyr: ['Eorzea', 'Gyr Abania', 2, ["Résistance d'Ala Mhigo", 'Clan Centurio']],
+  thavnair: ['Ilsabard', 'Thavnair', 2, ['Armée radieuse', 'Pêcheurs de Yedlihmad']], mersud: ['Ilsabard', 'Îles des Mers du Sud', 1, ['Armée radieuse']], garlemald: ['Ilsabard', 'Garlemald', 1, ["Contingent d'Ilsabard"]], werlyt: ['Ilsabard', 'Werlyt', 1, ['Habitants de Rocasternes']], corvos: ['Ilsabard', 'Corvos', 1, ['Résistance de Corvos']], bozja: ['Ilsabard', 'Bozja', 1, ['Résistance bozjienne']],
+  tural: ['Tural', "Yak'Tel", 1, ['Tuliyollal', 'Chasseurs du Yak\'Tel']], shaaloani: ['Tural', 'Shaaloani', 1, ['Tuliyollal', 'Éleveurs du Shaaloani']], kozama: ['Tural', "Kozama'uka", 1, ['Tuliyollal']], urqopacha: ['Tural', 'Urqopacha', 1, ['Tuliyollal']] };
 // Cibles : nom, dessin, niveau, zones, nombre (de, à), signalement, preuve à rapporter.
 const CT_CIBLES = [
-  ['Crabes de récif', 'crabe', 0, 'rubis noscea', 4, 8, 'Ils coupent les filets et pincent les pêcheuses de perles à marée basse.', 'une pince par bête'],
-  ['Serpents des rizières', 'serpent', 0, 'yanxia', 4, 8, 'Les paysans n\'osent plus entrer dans l\'eau pour repiquer le riz.', 'les peaux entières'],
-  ['Sangliers ravageurs', 'sanglier', 0, 'yanxia kugane sombre', 2, 5, 'Trois potagers retournés en une nuit, et une clôture neuve couchée à terre.', 'les défenses'],
-  ['Loups gris des collines', 'loup', 0, 'steppe coerthas gyr', 3, 6, 'La meute suit les troupeaux et ne craint plus les feux de camp.', 'les queues'],
-  ['Araignées des greniers', 'araignee', 0, 'kugane yanxia sombre', 4, 8, 'Elles ont tissé leurs toiles jusque dans les sacs de grain.', 'les crochets à venin'],
-  ['Mille-pattes des ruines', 'millepattes', 0, 'yanxia thanalan gyr', 3, 6, 'Longs comme le bras. Ils sortent des vieux murs dès qu\'il pleut.', 'les têtes'],
-  ['Cerfs aux bois noirs', 'cerf', 0, 'sombre yanxia tural', 2, 4, 'Ils arrachent l\'écorce des jeunes arbres et chargent les bûcherons.', 'les bois'],
-  ['Rapaces voleurs', 'rapace', 0, 'steppe thanalan gyr kugane', 3, 6, 'Deux agneaux et la perruque d\'un marchand ont disparu cette semaine.', 'une rémige par oiseau'],
-  ['Requins des hauts-fonds', 'requin', 0, 'rubis noscea thavnair', 2, 4, 'Ils rôdent autour des jonques à l\'heure où l\'on vide le poisson.', 'les ailerons'],
-  ['Tigre mangeur d\'hommes', 'tigre', 1, 'yanxia thavnair tural', 1, 1, 'Il attaque au crépuscule, toujours par-derrière. Deux voyageurs manquent.', 'la peau rayée'],
-  ['Ours balafré', 'ours', 1, 'kugane sombre coerthas', 1, 1, 'Une vieille lame est restée plantée dans son épaule. Il n\'hiberne plus.', 'la patte droite'],
-  ['Vieux solitaire aux trois défenses', 'sanglier', 1, 'yanxia kugane sombre', 1, 1, 'Il a renversé un chariot plein, avec son conducteur.', 'la troisième défense'],
-  ['Meneuse de la meute blanche', 'loup', 1, 'coerthas steppe garlemald', 1, 2, 'Elle choisit ses proies et rappelle sa meute avant l\'arrivée des chasseurs.', 'le collier de poils blancs'],
-  ['Pirates de la passe', 'bandit', 1, 'rubis noscea', 4, 7, 'Ils éteignent les fanaux pour jeter les bateaux sur les rochers.', 'leur pavillon'],
-  ['Pillards de la grand-route', 'bandit', 1, 'yanxia kugane thanalan gyr', 4, 7, 'Ils connaissent les horaires des convois. Quelqu\'un les renseigne.', 'le masque du chef'],
-  ['Crabe à carapace de pierre', 'crabe', 1, 'rubis thavnair noscea', 1, 1, 'On l\'a pris pour un îlot, jusqu\'à ce qu\'il emporte l\'amarre.', 'un éclat de carapace'],
-  ['Serpent à deux voix', 'serpent', 1, 'yanxia thavnair tural', 1, 1, 'Il imite les pleurs d\'un enfant près de la rivière.', 'la langue'],
-  ['Veuve des soies', 'araignee', 1, 'kugane yanxia sombre', 1, 1, 'Un atelier entier est pris dans ses fils. Les portes ne s\'ouvrent plus.', 'une bobine de son fil'],
-  ['Aigle des hautes passes', 'rapace', 1, 'steppe gyr coerthas', 1, 2, 'Il emporte les messagers montés, puis laisse tomber les selles.', 'les serres'],
-  ['Grand cerf de brume', 'cerf', 1, 'sombre coerthas yanxia', 1, 1, 'Ceux qui le suivent marchent toute la nuit et reviennent au même arbre.', 'un bois entier'],
-  ['Dragon de vase', 'dragon', 2, 'yanxia tural', 1, 1, 'Le fleuve a changé de lit depuis son réveil. Deux hameaux sont évacués.', 'une écaille ventrale'],
-  ['Serpent de marée', 'serpent', 2, 'rubis noscea', 1, 1, 'Sept navires perdus en une lune, tous par mer calme.', 'la crête'],
-  ['Tigre blanc du mont interdit', 'tigre', 2, 'yanxia thavnair', 1, 1, 'Les flèches le touchent et ne le blessent pas. Les moines refusent d\'en parler.', 'une griffe'],
-  ['Tyran des sables', 'millepattes', 2, 'thanalan steppe', 1, 1, 'Une caravane de quarante bêtes a disparu, sans une trace de lutte.', 'une mandibule'],
-  ['Dragon des neiges', 'dragon', 2, 'coerthas garlemald', 1, 1, 'Il ne chasse pas pour manger. Il garde quelque chose sous la glace.', 'une corne'],
-  ['Ours aux yeux rouges', 'ours', 2, 'garlemald coerthas kugane', 1, 1, 'Quatre chasseurs sont partis avant toi. Un seul est revenu, muet.', 'le crâne'],
-  ['Roi des hauts-fonds', 'requin', 2, 'rubis thavnair', 1, 1, 'Plus long qu\'une jonque. Il a appris à attendre sous les coques.', 'la mâchoire'],
-  ['Mère des tisseuses', 'araignee', 2, 'sombre tural kugane', 1, 1, 'Le bois est blanc de toiles, et plus aucun oiseau n\'y chante.', 'le cœur du nid'],
-  ['Capitaine sans pavillon', 'bandit', 2, 'rubis kugane noscea', 1, 1, 'Trois identités, deux visages connus, aucune erreur jusqu\'ici.', 'son sabre'] ];
+  ['Crabes de récif', 'crabe', 0, 'rubis noscea shirogane mersud', 4, 8, 'Ils coupent les filets et pincent les pêcheuses de perles à marée basse.', 'une pince par bête'],
+  ['Serpents des rizières', 'serpent', 0, 'yanxia doma nagxia', 4, 8, 'Les paysans n\'osent plus entrer dans l\'eau pour repiquer le riz.', 'les peaux entières'],
+  ['Sangliers ravageurs', 'sanglier', 0, 'yanxia kugane sombre doma corvos', 2, 5, 'Trois potagers retournés en une nuit, et une clôture neuve couchée à terre.', 'les défenses'],
+  ['Loups gris des collines', 'loup', 0, 'steppe coerthas gyr dravania werlyt bozja', 3, 6, 'La meute suit les troupeaux et ne craint plus les feux de camp.', 'les queues'],
+  ['Araignées des greniers', 'araignee', 0, 'kugane yanxia sombre doma nagxia', 4, 8, 'Elles ont tissé leurs toiles jusque dans les sacs de grain.', 'les crochets à venin'],
+  ['Mille-pattes des ruines', 'millepattes', 0, 'yanxia thanalan gyr dalmasca corvos bozja mordhona', 3, 6, 'Longs comme le bras. Ils sortent des vieux murs dès qu\'il pleut.', 'les têtes'],
+  ['Cerfs aux bois noirs', 'cerf', 0, 'sombre yanxia tural doma kozama dravania', 2, 4, 'Ils arrachent l\'écorce des jeunes arbres et chargent les bûcherons.', 'les bois'],
+  ['Rapaces voleurs', 'rapace', 0, 'steppe thanalan gyr kugane shaaloani urqopacha dalmasca', 3, 6, 'Deux agneaux et la perruque d\'un marchand ont disparu cette semaine.', 'une rémige par oiseau'],
+  ['Requins des hauts-fonds', 'requin', 0, 'rubis noscea thavnair mersud shirogane werlyt', 2, 4, 'Ils rôdent autour des jonques à l\'heure où l\'on vide le poisson.', 'les ailerons'],
+  ['Tigre mangeur d\'hommes', 'tigre', 1, 'yanxia thavnair tural doma nagxia corvos', 1, 1, 'Il attaque au crépuscule, toujours par-derrière. Deux voyageurs manquent.', 'la peau rayée'],
+  ['Ours balafré', 'ours', 1, 'kugane sombre coerthas doma dravania werlyt', 1, 1, 'Une vieille lame est restée plantée dans son épaule. Il n\'hiberne plus.', 'la patte droite'],
+  ['Vieux solitaire aux trois défenses', 'sanglier', 1, 'yanxia kugane sombre doma', 1, 1, 'Il a renversé un chariot plein, avec son conducteur.', 'la troisième défense'],
+  ['Meneuse de la meute blanche', 'loup', 1, 'coerthas steppe garlemald dravania bozja', 1, 2, 'Elle choisit ses proies et rappelle sa meute avant l\'arrivée des chasseurs.', 'le collier de poils blancs'],
+  ['Pirates de la passe', 'bandit', 1, 'rubis noscea mersud shirogane werlyt', 4, 7, 'Ils éteignent les fanaux pour jeter les bateaux sur les rochers.', 'leur pavillon'],
+  ['Pillards de la grand-route', 'bandit', 1, 'yanxia kugane thanalan gyr doma dalmasca bozja shaaloani mordhona', 4, 7, 'Ils connaissent les horaires des convois. Quelqu\'un les renseigne.', 'le masque du chef'],
+  ['Crabe à carapace de pierre', 'crabe', 1, 'rubis thavnair noscea mersud shirogane', 1, 1, 'On l\'a pris pour un îlot, jusqu\'à ce qu\'il emporte l\'amarre.', 'un éclat de carapace'],
+  ['Serpent à deux voix', 'serpent', 1, 'yanxia thavnair tural nagxia kozama', 1, 1, 'Il imite les pleurs d\'un enfant près de la rivière.', 'la langue'],
+  ['Veuve des soies', 'araignee', 1, 'kugane yanxia sombre doma nagxia mordhona', 1, 1, 'Un atelier entier est pris dans ses fils. Les portes ne s\'ouvrent plus.', 'une bobine de son fil'],
+  ['Aigle des hautes passes', 'rapace', 1, 'steppe gyr coerthas urqopacha shaaloani', 1, 2, 'Il emporte les messagers montés, puis laisse tomber les selles.', 'les serres'],
+  ['Grand cerf de brume', 'cerf', 1, 'sombre coerthas yanxia doma kozama', 1, 1, 'Ceux qui le suivent marchent toute la nuit et reviennent au même arbre.', 'un bois entier'],
+  ['Dragon de vase', 'dragon', 2, 'yanxia tural nagxia kozama doma', 1, 1, 'Le fleuve a changé de lit depuis son réveil. Deux hameaux sont évacués.', 'une écaille ventrale'],
+  ['Serpent de marée', 'serpent', 2, 'rubis noscea mersud shirogane', 1, 1, 'Sept navires perdus en une lune, tous par mer calme.', 'la crête'],
+  ['Tigre blanc du mont interdit', 'tigre', 2, 'yanxia thavnair nagxia doma corvos', 1, 1, 'Les flèches le touchent et ne le blessent pas. Les moines refusent d\'en parler.', 'une griffe'],
+  ['Tyran des sables', 'millepattes', 2, 'thanalan steppe dalmasca shaaloani', 1, 1, 'Une caravane de quarante bêtes a disparu, sans une trace de lutte.', 'une mandibule'],
+  ['Dragon des neiges', 'dragon', 2, 'coerthas garlemald dravania urqopacha', 1, 1, 'Il ne chasse pas pour manger. Il garde quelque chose sous la glace.', 'une corne'],
+  ['Ours aux yeux rouges', 'ours', 2, 'garlemald coerthas kugane werlyt bozja', 1, 1, 'Quatre chasseurs sont partis avant toi. Un seul est revenu, muet.', 'le crâne'],
+  ['Roi des hauts-fonds', 'requin', 2, 'rubis thavnair mersud shirogane', 1, 1, 'Plus long qu\'une jonque. Il a appris à attendre sous les coques.', 'la mâchoire'],
+  ['Mère des tisseuses', 'araignee', 2, 'sombre tural kugane nagxia mordhona', 1, 1, 'Le bois est blanc de toiles, et plus aucun oiseau n\'y chante.', 'le cœur du nid'],
+  ['Capitaine sans pavillon', 'bandit', 2, 'rubis kugane noscea shirogane werlyt', 1, 1, 'Trois identités, deux visages connus, aucune erreur jusqu\'ici.', 'son sabre'] ];
 const CT_PRIMES = [['Rendu avant le dernier jour', 10, 2], ['Aucun dégât aux alentours', 10, 1], ['Preuve en parfait état', 15, 1], ['Discrétion totale', 15, 1], ['Aucun blessé', 10, 1]];   // condition, supplément en %, durée minimale
 // Dessins : moitié droite d'une tête, le reste vient par symétrie (m) ; ou dessin entier (e). n : encre, p : papier, t : trait d'encre, q : trait de papier.
 const CT_DESSINS = {
@@ -4664,19 +4683,33 @@ const ctSil = k => { const D = CT_DESSINS[k] || CT_DESSINS.loup, g = d => (d.n |
     + (d.q || []).map(([x, w, a]) => `<path d="${x}" fill="none" style="stroke:var(--pap)" stroke-width="${w}"${a ? ` stroke-dasharray="${a}"` : ' stroke-linecap="round" stroke-linejoin="round"'}/>`).join('') + (d.p || []).map(x => `<path d="${x}" style="fill:var(--pap)"/>`).join('');
   return `<svg class="ct-sil" viewBox="-2 -1 104 102" aria-hidden="true">${D.m ? `<g transform="translate(49.7 0)">${g(D.m)}</g><g transform="translate(50.3 0) scale(-1 1)">${g(D.m)}</g>` : g(D.e)}</svg>`; };
 const ctJour = (iso, n) => { const d = new Date(iso + 'T12:00'); d.setDate(d.getDate() + n); return isoDay(d); }, ctEcart = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
+const ctDate = iso => fmtIso(iso).replace(/^1 /, '1er ');
 const ctGils = n => `${n.toLocaleString('fr-FR')} gils`, ctRond = n => { const p = n < 1e5 ? 500 : n < 1e6 ? 5000 : 5e4; return Math.round(n / p) * p; };
 const ctRand = (k, s, lo, hi) => lo + Math.floor(seeded(s + '|contrat|' + k) * (hi - lo + 1));
 const ctPoids = (k, s, L) => { let r = seeded(s + '|contrat|' + k) * L.reduce((a, x) => a + x[1], 0); for (const [v, p] of L) if ((r -= p) < 0) return v; return L[0][0]; };
+// Réputation au matin d'un jour (ou maintenant), recalculée depuis les contrats terminés. Le rang d'une offre dépend de la réputation du jour où elle
+// arrive : débloquer un rang ne change donc jamais une offre déjà affichée.
+const ctPts = x => { const p = CT_RANGS[x.rang][1]; return x.res === 'ok' ? p + (x.bonus ? Math.round(p / 5) : 0) : -Math.floor(p / 2); };
+const ctRep = avant => { let pts = 0, niv = 0; const faits = {}, L = ctItems().filter(([, x]) => x.st === 'fini' && (!avant || x.fin < avant)).sort((a, b) => a[1].fin === b[1].fin ? (a[0] < b[0] ? -1 : 1) : a[1].fin < b[1].fin ? -1 : 1);
+  for (const [, x] of L) { pts = Math.max(CT_JALONS[niv][2], pts + ctPts(x)); if (x.res === 'ok') faits[x.rang] = (faits[x.rang] || 0) + 1;
+    while (CT_JALONS[niv + 1] && pts >= CT_JALONS[niv + 1][2] && (faits[CT_JALONS[niv][1]] || 0) >= CT_JALONS[niv + 1][3]) niv++; }
+  if (window.CONTRATS_SIM) { niv = window.CONTRATS_SIM; pts = Math.max(pts, CT_JALONS[niv][2]); }
+  return { pts, niv, faits, top: CT_ORDRE.indexOf(CT_JALONS[niv][1]), titre: CT_JALONS[niv][0] }; };
+// Partage : une part chacun au départ (Unegen et ses compagnons), au choix ensuite. Le reste de la division va à Unegen.
+const ctTotal = x => x.st === 'fini' ? x.gain ?? x.gils : x.gils + (x.bonus && x.plus || 0);
+const ctParts = (id, x) => [id, ...ctAvec(x).filter(o => o !== id)].map(o => [o, x.parts?.[o] ?? 1]);
+const ctPartage = (id, x) => { const P = ctParts(id, x), t = ctTotal(x), n = P.reduce((a, [, p]) => a + p, 0) || 1, D = P.map(([o, p]) => [o, Math.floor(t * p / n), p]); D[0][1] += t - D.reduce((a, d) => a + d[1], 0); return D; };
+const ctManque = x => x.sit === 'groupe' && !ctAvec(x).length;   // un contrat en groupe demande au moins un compagnon
 // Le contrat d'une clé (« lundi-numéro »), proposé le jour « at ».
-const ctTire = (k, at) => { const rang = ctPoids(k, 'rang', Object.entries(CT_RANGS).map(([r, x]) => [r, x[1]])), [niv, , lo, hi, jour] = CT_RANGS[rang];
+const ctTire = (k, at, top = ctRep(at).top) => { const rang = ctPoids(k, 'rang', CT_ORDRE.slice(0, top + 1).map((r, i) => [r, CT_CHANCES[top - i]])), [niv, , lo, hi, jour] = CT_RANGS[rang];
   const zone = ctPoids(k, 'zone', Object.entries(CT_ZONES).filter(([z]) => CT_CIBLES.some(c => c[2] === niv && c[3].split(' ').includes(z))).map(([z, x]) => [z, x[2]])), L = CT_CIBLES.filter(c => c[2] === niv && c[3].split(' ').includes(zone));
-  const [cible, sil, , , a, b, txt, preuve] = L[ctRand(k, 'cible', 0, L.length - 1)], duree = ctRand(k, 'duree', niv === 2 ? 3 : 1, 7), sit = ctPoids(k, 'sit', niv === 2 ? [['groupe', 6], ['choix', 3], ['solo', 1]] : niv ? [['groupe', 3], ['choix', 4], ['solo', 3]] : [['groupe', 1], ['choix', 4], ['solo', 5]]);
+  const [cible, sil, , , a, b, txt, preuve] = L[ctRand(k, 'cible', 0, L.length - 1)], duree = ctRand(k, 'duree', niv === 2 ? 3 : 1, 7), sit = CT_GROUPE.includes(rang) ? 'groupe' : ctPoids(k, 'sit', niv === 2 ? [['groupe', 6], ['choix', 3], ['solo', 1]] : niv ? [['groupe', 3], ['choix', 4], ['solo', 3]] : [['groupe', 1], ['choix', 4], ['solo', 5]]);
   const gils = ctRond((lo + seeded('gils|contrat|' + k) * (hi - lo) + jour * (duree - 1)) * (sit === 'groupe' ? 1.3 : 1)), P = CT_PRIMES.filter(p => duree >= p[2]), pr = seeded('bonus|contrat|' + k) < .55 ? P[ctRand(k, 'prime', 0, P.length - 1)] : null;
-  return { num: String(ctRand(k, 'num', 1, 9999)).padStart(4, '0'), rang, niv, cible, sil, nb: ctRand(k, 'nb', a, b), txt, preuve, zone: CT_ZONES[zone][1], reg: CT_ZONES[zone][0], par: CT_ZONES[zone][3], sit, duree, gils, ...(pr ? { cond: pr[0], plus: ctRond(gils * pr[1] / 100) } : {}), at, lim: ctJour(at, ctRand(k, 'lim', 3, 6)) }; };
+  return { num: String(ctRand(k, 'num', 1, 9999)).padStart(4, '0'), rang, niv, cible, sil, nb: ctRand(k, 'nb', a, b), txt, preuve, zone: CT_ZONES[zone][1], reg: CT_ZONES[zone][0], par: CT_ZONES[zone][3][ctRand(k, 'par', 0, CT_ZONES[zone][3].length - 1)], sit, duree, gils, ...(pr ? { cond: pr[0], plus: ctRond(gils * pr[1] / 100) } : {}), at, lim: ctJour(at, ctRand(k, 'lim', 3, 6)) }; };
 const ctLundi = iso => ctJour(iso, -((new Date(iso + 'T12:00').getDay() + 6) % 7));
 const ctSemaine = lundi => Array.from({ length: ctPoids(lundi, 'nombre', [[0, 15], [1, 35], [2, 32], [3, 18]]) }, (_, i) => { const k = `${lundi}-${i + 1}`; return [k, ctTire(k, ctJour(lundi, ctRand(k, 'jour', 0, 6)))]; });
 const ctItems = () => Object.entries(CONTRATS?.items || {}).filter(([, x]) => x?.st);
-const ctOffres = () => { const j = isoDay(rpDay), l = ctLundi(j); return [...ctSemaine(ctJour(l, -7)), ...ctSemaine(l), ...(window.CONTRATS_TEST || []).map(k => [k, ctTire(k, j)])].filter(([k, x]) => x.at <= j && j <= x.lim && !CONTRATS?.items?.[k]?.st).sort((a, b) => a[1].at < b[1].at ? 1 : -1); };
+const ctOffres = () => { const j = isoDay(rpDay), l = ctLundi(j); return [...ctSemaine(ctJour(l, -7)), ...ctSemaine(l), ...(window.CONTRATS_TEST?.() || []).map(k => [k, ctTire(k, j)])].filter(([k, x]) => x.at <= j && j <= x.lim && !CONTRATS?.items?.[k]?.st).sort((a, b) => a[1].at < b[1].at ? 1 : -1); };
 const ctFin = x => ctJour(x.d, x.duree - 1), ctN = x => ctEcart(x.d, isoDay(rpDay)) + 1;
 const ctCours = () => ctItems().filter(([, x]) => x.st === 'cours').sort((a, b) => ctFin(a[1]) < ctFin(b[1]) ? -1 : 1), ctFinis = arch => ctItems().filter(([, x]) => x.st === 'fini' && !!x.arch === arch).sort((a, b) => a[1].fin < b[1].fin ? 1 : -1);
 const ctAvec = x => Object.keys(x.av || {}).filter(c => x.av[c] && isChar(c)), ctMien = id => CONTRATS_DE.includes(id) && playerOf(id) === me;
@@ -4691,8 +4724,8 @@ const ctNbTxt = x => x.nb > 1 ? `${x.nb} × ` : '';
 const ctAffiche = (x, page = '') => `<article class="ct-af"><p class="ct-top"><span>N° ${x.num}</span>${page ? `<b class="ct-pg">${page}</b>` : ''}<span>${esc(CT_NIV[x.niv])}</span></p><h2>Contrat de chasse</h2>
   <div class="ct-fig"><span class="ct-kj" lang="ja" aria-hidden="true"><i style="font-style:normal">討</i><i style="font-style:normal">伐</i></span>${ctSil(x.sil)}<span class="ct-sceau${x.rang.length > 2 ? ' l3' : ''}"><small>Rang</small>${x.rang}</span>${x.st === 'cours' ? '<span class="ct-tamp">Accepté</span>' : x.st === 'fini' ? `<span class="ct-tamp">${x.res === 'ok' ? 'Rempli' : 'Échoué'}</span>` : ''}</div>
   <p class="ct-cible">${esc(x.cible)}</p><p class="ct-gils">${x.gils.toLocaleString('fr-FR')} <small>gils</small></p><p class="ct-txt">${esc(x.txt)}</p>
-  <dl class="ct-dl"><dt>Nombre</dt><dd>${x.nb}</dd><dt>Lieu</dt><dd>${esc(x.reg)}, ${esc(x.zone)}</dd><dt>Situation</dt><dd>${CT_SIT[x.sit]}</dd><dt>Durée</dt><dd>${x.duree} jour${x.duree > 1 ? 's' : ''}</dd><dt>À rapporter</dt><dd>${esc(x.preuve)}</dd>${x.cond ? `<dt>Prime</dt><dd>${esc(x.cond)} : <span style="white-space:nowrap">+ ${ctGils(x.plus)}</span></dd>` : ''}${x.st && ctAvec(x).length ? `<dt>Avec</dt><dd>${esc(andList(ctAvec(x).map(nameOf)))}</dd>` : ''}</dl>
-  <div class="ct-foot"><span>Autorité émettrice<b>${esc(x.par)}</b>${x.st ? `Accepté le ${fmtIso(x.d)}` : `Répondre avant le ${fmtIso(ctJour(x.lim, 1))}`}</span><svg viewBox="0 0 110 40" aria-hidden="true"><path d="M4 28C14 6 20 6 18 22S26 34 32 18 42 12 40 26 52 30 58 20 66 16 68 24 84 24 104 10M20 35C46 29 70 31 98 27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div></article>`;
+  <dl class="ct-dl"><dt>Nombre</dt><dd>${x.nb}</dd><dt>Lieu</dt><dd>${esc(x.reg)}, ${esc(x.zone)}</dd><dt>Situation</dt><dd>${CT_SIT[x.sit]}</dd><dt>Durée</dt><dd>${x.duree} jour${x.duree > 1 ? 's' : ''}</dd><dt>À rapporter</dt><dd>${esc(x.preuve)}</dd>${x.st === 'fini' ? '' : `<dt>Réputation</dt><dd>+ ${CT_RANGS[x.rang][1]} points</dd>`}${x.cond ? `<dt>Prime</dt><dd>${esc(x.cond)} : <span style="white-space:nowrap">+ ${ctGils(x.plus)}</span></dd>` : ''}${x.st && ctAvec(x).length ? `<dt>Avec</dt><dd>${esc(andList(ctAvec(x).map(nameOf)))}</dd><dt>Partage</dt><dd>${ctPartage(CONTRATS_DE[0], x).map(([o, g]) => `<span style="white-space:nowrap">${esc(nameOf(o))} : ${ctGils(g)}</span>`).join('<br>')}</dd>` : ''}</dl>
+  <div class="ct-foot"><span>Autorité émettrice<b>${esc(x.par)}</b>${x.st ? `Accepté le ${ctDate(x.d)}` : `Répondre avant le ${ctDate(ctJour(x.lim, 1))}`}</span><svg viewBox="0 0 110 40" aria-hidden="true"><path d="M4 28C14 6 20 6 18 22S26 34 32 18 42 12 40 26 52 30 58 20 66 16 68 24 84 24 104 10M20 35C46 29 70 31 98 27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div></article>`;
 // Fenêtre : une affiche à la fois ; plusieurs offres se feuillettent, comme dans le jeu.
 let ctBox = null; const ctVue = { id: null, L: [], i: 0 }, ctVus = (() => { try { return new Set(JSON.parse(localStorage.getItem('rp-contrats-vus') || '[]')); } catch { return new Set(); } })();
 const ctVu = L => { L.forEach(k => ctVus.add(k)); try { localStorage.setItem('rp-contrats-vus', JSON.stringify([...ctVus].slice(-40))); } catch {} };
@@ -4706,22 +4739,32 @@ const ctPropose = id => { if (!ctMien(id) || ctBox?.open || document.querySelect
 const ctNews = () => { if (!C.some(c => ctMien(c.id))) return; for (const [k, x] of ctOffres()) { const key = 'contrat:' + k, n = { to: me, text: `Un contrat de chasse de rang ${x.rang} est proposé à ${nameOf(CONTRATS_DE[0])} : ${x.cible}.`, charId: CONTRATS_DE[0] };
   if (window.RP_SYNC?.newsOnce) RP_SYNC.newsOnce(key, n); else if (!NEWS.some(y => y.key === key)) NEWS.unshift({ ...n, key, read: false, at: Date.now() }); } };
 const ctLigne = (id, k, x) => { const mien = ctMien(id), n = x.d ? ctN(x) : 0, late = x.st === 'cours' && n > x.duree, av = ctAvec(x), j = isoDay(rpDay);
-  const quand = !x.st ? `Répondre avant le ${fmtIso(ctJour(x.lim, 1))}` : x.st === 'fini' ? `${x.res === 'ok' ? 'Rempli' : 'Échoué'} le ${fmtIso(x.fin)}${av.length ? ', avec ' + andList(av.map(nameOf)) : ''}` : x.st === 'refus' ? 'Refusé' : `Jusqu'au ${fmtIso(ctFin(x))}`;
-  return `<li class="ct-li"><button type="button" class="ct-open" data-ct-voir="${k}">${ctSil(x.sil)}<strong>${ctNbTxt(x)}${esc(x.cible)}</strong><span class="ct-rk" aria-label="Rang ${x.rang}">${x.rang}</span><small>${CT_NIV[x.niv]}, ${CT_SIT[x.sit].toLowerCase()} · ${x.duree} jour${x.duree > 1 ? 's' : ''} · ${esc(x.zone)}</small><small><span class="ct-g">${x.st === 'fini' ? x.res === 'ok' ? `${ctGils(x.gain ?? x.gils)} gagnés` : 'Aucune récompense' : ctGils(x.gils)}</span> · ${esc(quand)}</small></button>
-    ${x.st === 'cours' ? `<div class="ct-plus"><div class="ct-jauge${late ? ' late' : ''}"><i style="--p:${Math.min(100, Math.round(100 * n / x.duree))}%"></i>${late ? `Délai dépassé depuis le ${fmtIso(ctFin(x))}` : n === x.duree ? `Dernier jour (${n}/${x.duree})` : `Jour ${n}/${x.duree}`}</div>
+  const quand = !x.st ? `Répondre avant le ${ctDate(ctJour(x.lim, 1))}` : x.st === 'fini' ? `${x.res === 'ok' ? 'Rempli' : 'Échoué'} le ${ctDate(x.fin)}${av.length ? ', avec ' + andList(av.map(nameOf)) : ''}` : x.st === 'refus' ? 'Refusé' : `Jusqu'au ${ctDate(ctFin(x))}`;
+  return `<li class="ct-li"><button type="button" class="ct-open" data-ct-voir="${k}">${ctSil(x.sil)}<strong>${ctNbTxt(x)}${esc(x.cible)}</strong><span class="ct-rk" aria-label="Rang ${x.rang}">${x.rang}</span><small>${CT_NIV[x.niv]}, ${CT_SIT[x.sit].toLowerCase()} · ${x.duree} jour${x.duree > 1 ? 's' : ''} · ${esc(x.zone)}</small><small><span class="ct-g">${x.st === 'fini' ? x.res === 'ok' ? `${ctGils(ctTotal(x))} gagnés${av.length ? `, dont ${ctGils(ctPartage(id, x)[0][1])} pour ${esc(nameOf(id))}` : ''}` : 'Aucune récompense' : ctGils(x.gils)}</span> · ${esc(quand)}</small></button>
+    ${x.st === 'cours' ? `<div class="ct-plus"><div class="ct-jauge${late ? ' late' : ''}"><i style="--p:${Math.min(100, Math.round(100 * n / x.duree))}%"></i>${late ? `Délai dépassé depuis le ${ctDate(ctFin(x))}` : n === x.duree ? `Dernier jour (${n}/${x.duree})` : `Jour ${n}/${x.duree}`}</div>
       ${mien ? `<div class="ct-av" role="group" aria-label="Compagnons de chasse"><span>Avec</span>${C.filter(c => c.id !== id).map(c => `<button type="button" data-ct-av="${k}:${c.id}" aria-pressed="${av.includes(c.id)}">${esc(c.name)}</button>`).join('')}</div>
+      ${av.length ? `<div class="ct-parts" role="group" aria-label="Partage des gils"><p><span>Partage des gils</span>${ctParts(id, x).some(([, p]) => p !== 1) ? `<button type="button" class="link" data-ct-egal="${k}">Parts égales</button>` : ''}</p>${ctPartage(id, x).map(([o, g, p]) => `<div><b>${esc(nameOf(o))}</b><button type="button" data-ct-part="${k}:${o}:-1" aria-label="Une part de moins pour ${esc(nameOf(o))}"${p < 1 || ctParts(id, x).reduce((a, q) => a + q[1], 0) < 2 ? ' disabled' : ''}>−</button><span>${p} part${p > 1 ? 's' : ''}</span><button type="button" data-ct-part="${k}:${o}:1" aria-label="Une part de plus pour ${esc(nameOf(o))}"${p > 8 ? ' disabled' : ''}>+</button><em>${ctGils(g)}</em></div>`).join('')}</div>` : ''}
       <div class="ct-act"><label>Commencé le <input type="date" data-ct-d="${k}" value="${x.d}" min="${x.at}" max="${j}"></label></div>
       ${x.cond ? `<div class="ct-act"><label><input type="checkbox" data-ct-bonus="${k}"${x.bonus ? ' checked' : ''}> ${esc(x.cond)} : + ${ctGils(x.plus)}</label></div>` : ''}
-      <div class="ct-act"><button type="button" class="btn" data-ct-fini="${k}:ok">Contrat rempli</button><button type="button" class="link" data-ct-fini="${k}:echec">Chasse échouée</button></div>` : av.length ? `<p class="reserved">Avec ${esc(andList(av.map(nameOf)))}</p>` : ''}</div>`
+      ${ctManque(x) ? '<p class="reserved">Ce contrat se fait en groupe : choisis au moins un compagnon pour le terminer.</p>' : ''}
+      <div class="ct-act"><button type="button" class="btn" data-ct-fini="${k}:ok"${ctManque(x) ? ' disabled' : ''}>Contrat rempli</button><button type="button" class="link" data-ct-fini="${k}:echec">Chasse échouée</button></div>` : av.length ? `<p class="reserved">Avec ${esc(andList(av.map(nameOf)))}</p>` : ''}</div>`
     : mien && x.st === 'fini' ? `<div class="ct-plus"><div class="ct-act"><button type="button" class="link" data-ct-arch="${k}">${x.arch ? 'Sortir des archives' : 'Archiver'}</button>${x.arch ? '' : `<button type="button" class="link" data-ct-reprend="${k}">Remettre en cours</button>`}</div></div>`
     : mien && x.st === 'refus' ? `<div class="ct-plus"><div class="ct-act"><button type="button" class="link" data-ct-ok="${k}">Accepter finalement</button></div></div>` : ''}</li>`; };
+const ctReputation = id => { const r = ctRep(), n = CT_JALONS[r.niv + 1], avant = CT_JALONS[r.niv], f = n && Math.min(n[3], r.faits[avant[1]] || 0), pc = n ? Math.min(100, Math.round(100 * (r.pts - avant[2]) / (n[2] - avant[2]))) : 100;
+  return `<div class="ct-rep"><p class="ct-titre"><strong>${esc(r.titre)}</strong><span>${r.pts} points de réputation</span></p>
+    <ol class="ct-rangs" aria-label="Rangs débloqués">${CT_ORDRE.map((x, i) => `<li class="${i <= r.top ? 'on' : i === r.top + 1 ? 'next' : ''}"><span class="sr-only">Rang </span>${x}<span class="sr-only">${i <= r.top ? ', débloqué' : ', verrouillé'}</span></li>`).join('')}</ol>
+    ${n ? `<div class="ct-but"><p>Pour débloquer le <b>rang ${n[1]}</b></p><div class="ct-jauge"><i style="--p:${pc}%"></i><span>Réputation : ${Math.min(r.pts, n[2])} / ${n[2]} points</span></div><div class="ct-jauge"><i style="--p:${Math.round(100 * f / n[3])}%"></i><span>Contrats de rang ${avant[1]} remplis : ${f} / ${n[3]}</span></div></div>` : '<p class="reserved">Tous les rangs sont débloqués.</p>'}
+    <details class="ct-arch"><summary>Tous les jalons</summary><ul class="ct-jal">${CT_JALONS.map((j, i) => `<li${i <= r.niv ? ' class="on"' : ''}><b>${i ? j[1] : 'D, C'}</b><span>${esc(j[0])}<small>${i ? `${j[2]} points et ${j[3]} contrats de rang ${CT_JALONS[i - 1][1]}` : 'Dès le départ'}</small></span></li>`).join('')}</ul>
+      <p class="reserved">Points par contrat rempli : ${CT_ORDRE.map(x => `${x} ${CT_RANGS[x][1]}`).join(', ')}. Une prime obtenue en ajoute 20 %. Un échec en retire la moitié, sans jamais faire perdre un rang.</p></details>${window.CONTRATS_TEST_HTML?.() || ''}</div>`; };
 function renderContrats(id) {
   const c = C.find(x => x.id === id), t = THEMES[c.theme]; root.className = t.cls;
   const mien = ctMien(id), O = mien ? ctOffres() : [], E = ctCours(), F = ctFinis(false), A = ctFinis(true), R = mien ? ctItems().filter(([, x]) => x.st === 'refus' && x.lim >= isoDay(rpDay)) : [], ok = [...F, ...A].filter(([, x]) => x.res === 'ok');
+  const gains = {}; ok.forEach(([, x]) => ctPartage(id, x).forEach(([o, g]) => gains[o] = (gains[o] || 0) + g));
   const ul = L => `<ul class="ct-ul">${L.map(([k, x]) => ctLigne(id, k, x)).join('')}</ul>`, bloc = (nom, L, vide) => `<div class="ct-h"><h3>${nom}</h3><b>${L.length || ''}</b></div>${L.length ? ul(L) : `<p class="reserved">${vide}</p>`}`;
   document.getElementById('view').innerHTML = `${tabsHtml(id)}
     <header><p class="kicker">${t.glyph} ${c.groups.join(' · ')}</p><h1>${c.name}${c.surname ? `<small>${c.surname}</small>` : ''}</h1></header>
-    <section class="ct"><h2>Contrats de chasse</h2><p class="ct-sum">${ok.length ? `${ok.length} contrat${ok.length > 1 ? 's' : ''} rempli${ok.length > 1 ? 's' : ''}, ${ctGils(ok.reduce((a, [, x]) => a + (x.gain ?? x.gils), 0))} gagnés.` : 'Aucun contrat rempli pour l\'instant.'}</p>
+    <section class="ct"><h2>Contrats de chasse</h2><p class="ct-sum">${ok.length ? `${ok.length} contrat${ok.length > 1 ? 's' : ''} rempli${ok.length > 1 ? 's' : ''}, ${ctGils(gains[id] || 0)} pour ${esc(nameOf(id))}${Object.keys(gains).filter(o => o !== id && gains[o]).map(o => `, ${ctGils(gains[o])} pour ${esc(nameOf(o))}`).join('')}.` : 'Aucun contrat rempli pour l\'instant.'}</p>
+      ${ctReputation(id)}
       ${mien ? bloc('En attente', O, 'Aucun contrat proposé en ce moment. Il en arrive entre 0 et 3 par semaine.') : ''}${bloc('En cours', E, 'Aucune chasse en cours.')}${bloc('Terminés', F, 'Rien à classer.')}
       ${R.length ? `<details class="ct-arch"><summary>Refusés (${R.length})</summary>${ul(R)}</details>` : ''}${A.length ? `<details class="ct-arch"${ctVue.arch ? ' open' : ''} data-ct-archives><summary>Archives (${A.length})</summary>${ul(A)}</details>` : ''}</section>`;
   bindTabs(id);
@@ -4729,7 +4772,7 @@ function renderContrats(id) {
 const ctRefresh = id => { if (current === id) renderChar(id); };
 document.addEventListener('toggle', e => { if (e.target.matches?.('[data-ct-archives]')) ctVue.arch = e.target.open; }, true);
 document.addEventListener('change', e => { const id = current, D = e.target.dataset || {}; if (!ctMien(id)) return;
-  if (D.ctBonus) ctSave(D.ctBonus, { bonus: e.target.checked });
+  if (D.ctBonus) { ctSave(D.ctBonus, { bonus: e.target.checked }); ctRefresh(id); }
   if (D.ctD) { const x = ctGet(D.ctD), v = e.target.value; if (x && v >= x.at && v <= isoDay(rpDay)) ctSave(D.ctD, { d: v }); ctRefresh(id); } });
 document.addEventListener('click', e => { const q = a => e.target.closest(`[data-ct-${a}]`), id = ctBox?.open ? ctVue.id : current; let b;
   if ((b = q('nav'))) { ctVue.i = (ctVue.i + +b.dataset.ctNav + ctVue.L.length) % ctVue.L.length; ctPaint(); ctBox.querySelector(`[data-ct-nav="${b.dataset.ctNav}"]`)?.focus(); return; }
@@ -4741,7 +4784,13 @@ document.addEventListener('click', e => { const q = a => e.target.closest(`[data
   if ((b = q('non'))) { const k = b.dataset.ctNon, x = ctGet(k); if (x && !x.st) ctSave(k, { ...x, st: 'refus' }); return suite(k); }
   if ((b = q('av'))) { const [k, o] = b.dataset.ctAv.split(':'), x = ctGet(k), on = !x.av?.[o]; ctSave(k, { av: { [o]: on } }); if (x.d <= isoDay(rpDay) && isoDay(rpDay) <= ctFin(x) && state[id].checked.has(CONTRACT_ACT)) setWith(id, CONTRACT_ACT, o, on, true);
     if (on && playerOf(o) !== me) { const key = `contrat:${k}:${o}`, n = { to: playerOf(o), text: `${nameOf(id)} propose à ${nameOf(o)} une chasse de rang ${x.rang} : ${x.cible} (${x.zone}).`, charId: o }; if (window.RP_SYNC?.newsOnce) RP_SYNC.newsOnce(key, n); else if (!NEWS.some(y => y.key === key)) NEWS.unshift({ ...n, key, read: false, at: Date.now() }); } return ctRefresh(id); }
-  if ((b = q('fini'))) { const [k, res] = b.dataset.ctFini.split(':'), x = ctGet(k); ctSave(k, { st: 'fini', res, fin: isoDay(rpDay), gain: res === 'ok' ? x.gils + (x.bonus && x.plus || 0) : 0 }); return ctRefresh(id); }
+  if ((b = q('part'))) { const [k, o, d] = b.dataset.ctPart.split(':'), x = ctGet(k); ctSave(k, { parts: { [o]: Math.min(9, Math.max(0, (x.parts?.[o] ?? 1) + +d)) } }); ctRefresh(id); document.querySelector(`[data-ct-part="${b.dataset.ctPart}"]`)?.focus({ preventScroll: true }); return; }
+  if ((b = q('egal'))) { const k = b.dataset.ctEgal; ctSave(k, { parts: Object.fromEntries(ctParts(id, ctGet(k)).map(([o]) => [o, 1])) }); return ctRefresh(id); }
+  if ((b = q('fini'))) { const [k, res] = b.dataset.ctFini.split(':'), x = ctGet(k), avant = ctRep().niv; if (res === 'ok' && ctManque(x)) return; ctSave(k, { st: 'fini', res, fin: isoDay(rpDay), gain: res === 'ok' ? ctTotal(x) : 0 });
+    const dire = (key, n) => { if (window.RP_SYNC?.newsOnce) RP_SYNC.newsOnce(key, n); else if (!NEWS.some(y => y.key === key)) NEWS.unshift({ ...n, key, read: false, at: Date.now() }); }, r = ctRep();
+    if (res === 'ok') ctPartage(id, ctGet(k)).slice(1).forEach(([o, g]) => { if (g && playerOf(o) !== me) dire(`contrat-part:${k}:${o}`, { to: playerOf(o), text: `Contrat rempli : ${nameOf(o)} reçoit ${ctGils(g)} (${x.cible}).`, charId: o }); });
+    if (r.niv > avant) dire(`contrat-rang:${CT_JALONS[r.niv][1]}`, { to: me, text: `${nameOf(id)} débloque les contrats de rang ${CT_JALONS[r.niv][1]} : ${r.titre}.`, charId: id });
+    return ctRefresh(id); }
   if ((b = q('reprend'))) { ctSave(b.dataset.ctReprend, { st: 'cours', res: null, fin: null, gain: null }); return ctRefresh(id); }
   if ((b = q('arch'))) { const k = b.dataset.ctArch; ctSave(k, { arch: !ctGet(k).arch }); return ctRefresh(id); } });
 
