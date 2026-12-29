@@ -2269,7 +2269,7 @@ const REGIONS = {
     ile:           { label:'Île de Thavnair', city:'mumbai', places:['Radz-at-Han', 'Yedlihmad', 'Jungle des Sangha'] },
     mersdusud:     { label:'Îles des Mers du Sud', city:'tahiti', places:[] },            // Tahiti
   } },
-  tural:    { label:'Tural', city:'cancun', places:['S9', "Elek'Trique", 'Les Faubourgs', 'Tuliyollal', "Yak'Tel", 'Shaaloani'] },
+  tural:    { label:'Tural', city:'cancun', places:['S9', "Elek'Trique", 'Les Faubourgs', 'Tuliyollal', "Yak T'el", 'Shaaloani'] },
   autres:   { label:'Autres', city:null, places:[] },   // lieux libres : climat du foyer
 };
 // Ordre d'affichage, identique sur toutes les fiches.
@@ -2284,6 +2284,7 @@ Object.entries(REGIONS).forEach(([r, x]) => {
   x.places.forEach(pl => PLACE_REGION[pl] = r);
 });
 const REGION_NAME = {};
+// « Yak T'el » s'écrit ici comme dans le jeu ; Journée RP écrit encore « Yak'Tel » : à convertir à la recopie.
 // Climat propre de certains lieux (ville réelle de référence).
 const PLACE_CLIMATE = {
   'Grand Bazar':'lisbon', 'Limsa Lominsa':'lisbon', 'Brumée':'lisbon',     // Noscea : Portugal
@@ -2291,7 +2292,7 @@ const PLACE_CLIMATE = {
   "Ul'dah":'marrakech',                                             // Ul'dah : Maroc
   'Rocasternes':'varna', 'Ala Mhigo':'erzurum',                     // Gyr Abania : mer Noire / Turquie montagneuse
   'Shaaloani':'arizona',                                             // Shaaloani : plaines arides type Arizona
-  'Tuliyollal':'cancun', "Yak'Tel":'jungle',                        // Tural : côte caraïbe / jungle mexicaine
+  'Tuliyollal':'cancun', "Yak T'el":'jungle',                        // Tural : côte caraïbe / jungle mexicaine
   'Liujia':'liujia', 'Shirogane':'beijing', 'Kugane':'beijing', 'Chez Hokkyoku':'beijing', 'Chez Unegen':'beijing', 'Doma':'kyoto',   // Doma : plaines tempérées et humides (type Kyoto)
   'Jungle des Sangha':'kerala', 'Yedlihmad':'pondy', 'Radz-at-Han':'mumbai',
   'Ishgard':'alps',
@@ -4634,7 +4635,7 @@ const CT_ZONES = {
   noscea: ['Eorzea', 'Noscea', 2, ['Le Maelstrom', 'Guilde des pêcheurs de Limsa Lominsa']], sombre: ['Eorzea', 'Sombrelinceul', 2, ["L'Ordre des Deux Vipères", 'Guilde des tanneurs de Gridania']], thanalan: ['Eorzea', 'Thanalan', 2, ['Les Immortels', "Guilde des mineurs d'Ul'dah"]], mordhona: ['Eorzea', 'Mor Dhona', 1, ['Aventuriers du Glas des revenants']],
   coerthas: ['Eorzea', 'Coerthas', 2, ["Chevaliers du Temple d'Ishgard", 'Clan Centurio', 'Maison Fortemps']], dravania: ['Eorzea', 'Dravania', 1, ['Clan Centurio']], gyr: ['Eorzea', 'Gyr Abania', 2, ["Résistance d'Ala Mhigo", 'Clan Centurio']],
   thavnair: ['Ilsabard', 'Thavnair', 2, ['Armée radieuse', 'Pêcheurs de Yedlihmad']], mersud: ['Ilsabard', 'Îles des Mers du Sud', 1, ['Armée radieuse']], garlemald: ['Ilsabard', 'Garlemald', 1, ["Contingent d'Ilsabard"]], werlyt: ['Ilsabard', 'Werlyt', 1, ['Habitants de Rocasternes']], corvos: ['Ilsabard', 'Corvos', 1, ['Résistance de Corvos']], bozja: ['Ilsabard', 'Bozja', 1, ['Résistance bozjienne']],
-  tural: ['Tural', "Yak'Tel", 1, ['Tuliyollal', 'Chasseurs du Yak\'Tel']], shaaloani: ['Tural', 'Shaaloani', 1, ['Tuliyollal', 'Éleveurs du Shaaloani']], kozama: ['Tural', "Kozama'uka", 1, ['Tuliyollal']], urqopacha: ['Tural', 'Urqopacha', 1, ['Tuliyollal']] };
+  tural: ['Tural', "Yak T'el", 1, ['Tuliyollal', 'Chasseurs du Yak T\'el']], shaaloani: ['Tural', 'Shaaloani', 1, ['Tuliyollal', 'Éleveurs du Shaaloani']], kozama: ['Tural', "Kozama'uka", 1, ['Tuliyollal']], urqopacha: ['Tural', 'Urqopacha', 1, ['Tuliyollal']] };
 // Bestiaire : vrais monstres de FFXIV, sous leur nom français officiel, placés dans leur zone du jeu. Doma, Shirogane, les environs de Kugane, les Mers du Sud, Nagxia,
 // Dalmasca, Corvos et Werlyt n'ont pas de bestiaire à elles dans le jeu : elles reprennent celui des régions voisines.
 // Nom, pluriel, dessin, palier (0 : D et C ; 1 : B ; 2 : A ; 3 : S à SSS), zones, nombre (de, à), signalement, preuve à rapporter. Paliers 1 à 3 : les « élites » du jeu, à leur rang.
