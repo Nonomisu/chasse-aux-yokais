@@ -952,20 +952,35 @@ button.fp-shot { cursor: pointer; }
 .gaz { --ink: #231d17; --ink2: #5d5143; position: relative; margin: .4rem 0 1.5rem; padding: .8rem 1.1rem 1rem; color: var(--ink); text-align: left; background:
   radial-gradient(ellipse at 12% 8%, rgba(120,84,40,.2), transparent 42%), radial-gradient(ellipse at 95% 100%, rgba(90,60,30,.28), transparent 50%), #ded3b8;
   clip-path: polygon(0 3px, 14% 0, 31% 4px, 52% 1px, 74% 4px, 100% 0, calc(100% - 3px) 34%, 100% 71%, calc(100% - 2px) 100%, 81% calc(100% - 4px), 60% 100%, 37% calc(100% - 3px), 17% 100%, 2px calc(100% - 3px), 3px 62%, 0 30%); }
-.gaz-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .6rem; padding-bottom: .35rem; border-bottom: 4px double var(--ink); font-size: .8rem; color: var(--ink2); }
-.gaz-top span { white-space: nowrap; } .gaz-top b { font: 700 clamp(1.25rem, 5vw, 1.9rem)/1.1 "Cinzel", Georgia, serif; color: var(--ink); letter-spacing: .04em; } .gaz-top span:last-child { justify-self: end; padding: .1rem .35rem; color: #f3e9d2; background: #a5362c; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; }
-.gaz .gaz-art h2 { display: block; margin: .8rem 0 .25rem; padding: 0; border: 0; font: 500 clamp(1.45rem, 6vw, 2.1rem)/1.12 "Spectral", Georgia, serif; letter-spacing: -.01em; color: var(--ink); text-align: left; text-transform: none; text-wrap: balance; overflow-wrap: anywhere; }
-.gaz .gaz-art h2::before, .gaz .gaz-art h2::after { content: none; }
-.gaz p { text-align: left; } .gaz .gaz-by { margin: 0 0 .6rem; font-size: .88rem; font-style: italic; color: var(--ink2); }
-.gaz-txt { line-height: 1.5; overflow-wrap: anywhere; } .gaz-txt p { margin: 0 0 .5rem; } .gaz-txt p:first-child::first-letter { float: left; margin: .06em .1em 0 0; font: 700 3em/.8 "Cinzel", Georgia, serif; }
-.gaz-txt.cut { max-height: 10.5rem; overflow: hidden; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
-@media (max-width: 480px) { .gaz-top b { font-size: 1.1rem; } .comp-tile small { font-size: .77rem; } }
-@media (min-width: 640px) { .gaz-txt.cols { columns: 2; column-gap: 1.6rem; column-rule: 1px solid rgba(35,29,23,.3); } .gaz-txt.cut { max-height: 9rem; } }
-.gaz-rest { list-style: none; margin: .7rem 0 0; padding: 0; border-top: 1px solid var(--ink); } .gaz-rest li { border-bottom: 1px solid rgba(35,29,23,.28); }
-.gaz-rest button { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; width: 100%; min-height: 44px; padding: .5rem 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; } .gaz-rest b { font-weight: 500; font-size: 1.05rem; overflow-wrap: anywhere; } .gaz-rest small { color: var(--ink2); }
-.gaz-all, .gaz-tools button { min-height: 44px; padding: .3rem 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .gaz-all { margin-top: .3rem; }
-.gaz button:focus-visible { outline-color: #a5362c; } @media (hover: hover) { .gaz button:hover { color: #a5362c; } }
-.gaz-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2rem; margin-top: .4rem; border-top: 1px solid rgba(35,29,23,.3); }
+.gaz-txt { line-height: 1.5; overflow-wrap: anywhere; } .gaz-txt p { margin: 0 0 .5rem; } .gaz-txt.first p:first-child::first-letter { float: left; margin: .06em .1em 0 0; font: 700 3em/.8 "Cinzel", Georgia, serif; }
+@media (max-width: 480px) { .comp-tile small { font-size: .77rem; } }
+@media (min-width: 640px) { .gaz-txt.cols { columns: 2; column-gap: 1.6rem; column-rule: 1px solid rgba(35,29,23,.3); } }
+.gaz p { text-align: left; } .gaz small { color: var(--ink2); }
+.gaz-head { display: block; width: 100%; padding: .2rem 0 .5rem; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; } .gaz-head[aria-expanded="true"] { margin-bottom: .7rem; border-bottom: 4px double var(--ink); }
+.gaz-t { display: block; font: 500 clamp(1.3rem, 5.4vw, 1.95rem)/1.14 "Spectral", Georgia, serif; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere; } .gaz-head[aria-expanded="false"] .gaz-t { font-size: 1.2rem; } .gaz-head small { display: block; margin-top: .25rem; font-size: .88rem; font-style: italic; }
+.gaz-first { margin: 0 0 .6rem; font-size: .9rem; color: var(--ink2); }
+.gaz button:focus-visible, .gaz textarea:focus-visible, .gaz input:focus-visible { outline-color: #a5362c; } @media (hover: hover) { .gaz-head:hover, .gaz-mini button:hover { color: #a5362c; } }
+.gaz-fil { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; } .gaz-fil p { margin: 0 0 .3rem; line-height: 1.5; overflow-wrap: anywhere; }
+.gaz-act { padding: .6rem .8rem .4rem; background: rgba(255,252,240,.5); border: 1px solid rgba(35,29,23,.25); } .gaz-act.prop { border-style: dashed; background: none; }
+.gaz-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; } .gaz-who b { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; } .gaz-who i { width: .6rem; height: .6rem; border-radius: 50%; } .gaz-who small { margin-left: auto; }
+.gaz-suite { padding: .8rem 0 .2rem; border-top: 1px solid var(--ink); } .gaz-stamp { display: flex; align-items: center; gap: .7rem; } .gaz-stamp b { padding: .1rem .55rem; color: #f6ecd8; background: #a5362c; font: 700 .9rem/1.4 "Cinzel", Georgia, serif; }
+.gaz-suite h3 { margin: .3rem 0 .35rem; font: 500 1.3rem/1.2 "Spectral", Georgia, serif; color: var(--ink); text-align: left; text-transform: none; letter-spacing: 0; }
+.gaz-mini { display: flex; flex-wrap: wrap; gap: 0 1rem; } .gaz-mini button, .gaz-tools button { min-height: 40px; padding: .2rem 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gaz-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .55rem; margin-top: .9rem; padding: .8rem; border: 1px solid var(--ink); } .gaz-form.mj { border: 2px solid #a5362c; } .gaz-form label { display: grid; gap: .25rem; font-size: .92rem; color: var(--ink2); }
+.gaz input[type=text], .gaz textarea, .gaz select { width: 100%; box-sizing: border-box; padding: .55rem .65rem; border: 1px solid rgba(35,29,23,.5); border-radius: 2px; background-color: #f1e9d3; color: var(--ink); font: inherit; font-size: 16px; } .gaz textarea::placeholder { color: #76695a; opacity: 1; }
+.gaz-tools button.main { padding: .4rem 1.1rem; color: #f1e9d3; background: var(--ink); text-decoration: none; font-size: 1rem; } .gaz-tools button.main.red, .gaz-form.mj button.main { background: #a5362c; } .gaz-form .gaz-tools { margin: 0; border: 0; padding: 0; }
+.gaz-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin-top: .9rem; } .gaz-tools.soft { margin-top: .7rem; padding-top: .2rem; border-top: 1px solid rgba(35,29,23,.3); gap: 0 1.2rem; }
+/* Bandeau de l'accueil : une bande de papier journal, titres seuls. */
+.actu-band { display: flex; min-width: 0; align-items: stretch; margin: .3rem 0 0; color: #231d17; background: linear-gradient(90deg, #d3c6a6, #e2d8be 30%, #d9cdb0); clip-path: polygon(0 2px, 22% 0, 48% 2px, 71% 0, 100% 2px, calc(100% - 2px) 55%, 100% 100%, 78% calc(100% - 2px), 45% 100%, 20% calc(100% - 2px), 0 100%, 2px 45%); }
+.actu-label { flex: none; padding: .6rem .8rem; border: 0; background: #a5362c; color: #f6ecd8; font: 700 .86rem/1.2 "Cinzel", Georgia, serif; cursor: pointer; }
+.actu-track { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center; } .actu-run { display: flex; width: max-content; animation: actu-run var(--d, 30s) linear infinite; } .actu-track:hover .actu-run, .actu-track:focus-within .actu-run { animation-play-state: paused; }
+.actu-line { display: flex; align-items: center; white-space: nowrap; } .actu-item { min-height: 44px; padding: 0 .3rem; border: 0; background: none; color: inherit; font: 500 1.02rem/1.2 "Spectral", Georgia, serif; white-space: nowrap; cursor: pointer; } .actu-item:focus-visible { outline-color: #a5362c; outline-offset: -3px; }
+.actu-sep { color: #a5362c; padding: 0 1rem; font-size: .6rem; } .actu-list { display: none; }
+@keyframes actu-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .actu-track { display: none; } .actu-list { display: grid; flex: 1; min-width: 0; padding: 0 .5rem; } .actu-list .actu-item { white-space: normal; text-align: left; } }
+/* Actualités sur la fiche du jour, liens d'un personnage */
+.actu-day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; } .actu-day li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .55rem .75rem; border: 1px solid var(--rule); border-radius: 3px; text-align: left; } .actu-day li div { min-width: 0; overflow-wrap: anywhere; } .actu-day b { font-weight: 500; } .actu-day small { display: block; color: var(--dim); font-style: italic; } .actu-day .btn { flex: none; }
+.liens .duo-names small { display: block; color: var(--dim); } .liens .duos { margin-top: 1rem; gap: .9rem; }
 .gaz-ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; } .gaz-ul .gaz { margin: 0; } .gaz.old { filter: sepia(.35) brightness(.78); }
 /* Esprits dans le fond du Compendium : le cadre de l'accueil devient translucide pour les laisser voir. */
 .sp-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
@@ -983,7 +998,6 @@ html:root.esprits { background: radial-gradient(ellipse 90% 26rem at 50% 0, rgba
 .comp-tile span { min-width: 0; } .comp-tile b { display: block; font: 500 .95rem/1.2 var(--display); letter-spacing: .02em; } .comp-tile small { color: var(--dim); font-size: .82rem; }
 @media (hover: hover) { .comp-tile:hover, .yk-card:hover { border-color: var(--gold); } }
 @media (max-width: 480px) { .comp-nav { grid-template-columns: 1fr 1fr; gap: .5rem; } .comp-tile { padding: .6rem .65rem; gap: .55rem; } .comp-tile b { font-size: .84rem; } .comp-tile .ico { width: 1.4rem; height: 1.4rem; } }
-.comp-tile:first-child { grid-column: 1 / -1; }
 .pro-list { display: grid; gap: 1rem; }
 @media (min-width: 900px) { .pro-list { grid-template-columns: 1fr 1fr; } }
 .pro { display: grid; grid-template-columns: minmax(7rem, 34%) 1fr; background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-rule); border-radius: 3px 16px 3px 16px; overflow: hidden; }
@@ -1336,76 +1350,138 @@ const moodFams = text => text ? MOOD_FAMILIES.filter(f => f.re.test(String(text)
 const moodTally = texts => tally(texts.flatMap(t => moodFams(t).map(f => f.label)));
 const moodFamOf = label => MOOD_FAMILIES.find(f => f.label === label) || null;
 // ==== Fin du code commun des humeurs ====
-// ---------- Actualités : coupure de journal en haut du Compendium ----------
+// ---------- Actualités : bandeau de titres sur le Compendium, articles de journal sur leur page ----------
 // shared/actualites = { items: { id: { title, desc, c (personnage qui l'annonce), anon (anonyme), p (joueur), at } } } (anciennes : text).
-// Chaque joueur publie une actualité : un titre et un texte facultatif, présentés comme un article de journal. Elle reste en ligne tant que
+// items[id].fil : { clé: { k: 'a' (action) ou 's' (suite écrite par un MJ), t (texte), avec: { perso: jour }, c (perso de l'auteur), n (nouveau titre), p, at, j (jour RP) } }.
+// Le bandeau de l'accueil ne montre que les titres ; la page « Actualités » montre les articles, façon journal. Les personnages y répondent par des
+// actions (seuls, à plusieurs, ou simples propositions), un MJ y écrit les suites. Chaque joueur publie une actualité : un titre et un texte facultatif. Elle reste en ligne tant que
 // personne ne l'archive (demande de Nono : pas de disparition au bout de 3 jours). L'auteur, un MJ ou l'admin peut l'archiver (arch : date),
 // la remettre à la une ou la supprimer. Elle peut être anonyme : personne ne voit qui l'a publiée. Aucune actualité : pas de journal.
 let ACTU = null;   // rempli par sync.js
 const ACTU_KEEP = 300;
-const actuView = { char: null, msg: '', del: null, open: null };
+const actuView = { char: null, msg: '', del: null, open: null, form: null, edit: null, qui: null, txt: undefined, titre: '', neuf: false };
 const actuTitle = x => x.title || x.text || '';
 const actuItems = () => Object.entries(ACTU?.items || {}).filter(([, x]) => actuTitle(x)).sort((a, b) => b[1].at - a[1].at);
 const actuLive = () => actuItems().filter(([, x]) => !x.arch).sort((a, b) => (b[1].une || b[1].at) - (a[1].une || a[1].at));
 const actuOld = () => actuItems().filter(([, x]) => x.arch).sort((a, b) => b[1].arch - a[1].arch);
 const actuWho = x => x.anon ? '' : x.c && isChar(x.c) ? nameOf(x.c) : PLAYER_NAME[x.p] || '';
-const actuSave = f => { ACTU ||= { items: {} }; Object.entries(f.items || {}).forEach(([k, v]) => { if (v === null) delete ACTU.items[k]; else ACTU.items[k] = v; });
-  window.RP_SYNC?.actuSet?.(f); };
-const actuMeta = x => [x.anon ? 'Anonyme' : actuWho(x), fmtAt(x.at)].filter(Boolean).map(esc).join(' · ');
-// L'actualité à la une, présentée comme une coupure de journal ; les autres titres dessous. Toucher un titre le met à la une.
+const actuSave = f => { ACTU ||= { items: {} }; deepMerge(ACTU, JSON.parse(JSON.stringify(f))); window.RP_SYNC?.actuSet?.(f); };
+const actuMine = () => C.filter(c => playerOf(c.id) === me);
+const actuFil = x => Object.entries(x.fil || {}).filter(([, a]) => a && a.t).sort((a, b) => a[1].at - b[1].at);
+const actuDid = a => Object.keys(a.avec || {}).filter(c => a.avec[c] && isChar(c));   // personnages qui font cette action
+const actuKey = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const actuClean = (v, n) => String(v || '').trim().replace(/\n{3,}/g, '\n\n').slice(0, n);
+const actuParas = t => String(t || '').split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
+const actuCan = x => x.p === me || isAdminMe() || isMjMe();
+// Une action se corrige ou se retire le jour même par son auteur, à tout moment par un MJ.
+const actuCanAct = a => isMjMe() || a.p === me && a.j === isoDay(rpDay);
+// Nouvelle (et notification) à d'autres joueurs, une seule fois par clé.
+const actuNews = (id, kind, to, text) => to.filter(p => p !== me).forEach(p => { const key = `actu:${id}:${kind}:${p}`, n = { to: p, text, charId: null };
+  if (window.RP_SYNC?.newsOnce) RP_SYNC.newsOnce(key, n); else if (!NEWS.some(x => x.key === key)) NEWS.unshift({ ...n, key, read: false, at: Date.now() }); });
+const actuGo = (id, form) => { actuView.open = id; actuView.form = form || null; if (current !== 'actualites') go('actualites'); else actuRefresh();
+  requestAnimationFrame(() => { const el = document.getElementById(form ? 'actu-act' : 'actu-' + id); el?.scrollIntoView({ block: form ? 'center' : 'start' }); }); };
+// Bandeau de l'accueil : une bande de papier où défilent les titres seuls (position calée sur l'heure, pour ne pas repartir du début à chaque
+// mise à jour de l'écran). Toucher un titre ouvre son article sur la page « Actualités ».
 function actuBandHtml() {
   const L = actuLive(); if (!L.length) return '';
-  const lead = L.find(([id]) => id === actuView.open) || L[0], x = lead[1], rest = L.filter(e => e !== lead).slice(0, 3);
-  return `<section class="gaz" aria-label="Actualités"><div class="gaz-top"><span>${fmtDay(rpDay)}</span><b>Actualités</b><span lang="ja" aria-hidden="true">瓦版</span></div>
-    ${actuArticle(lead, true)}
-    ${rest.length ? `<ul class="gaz-rest">${rest.map(([id, y]) => `<li><button type="button" data-actu-open="${id}"><b>${esc(actuTitle(y))}</b><small>${actuMeta(y)}</small></button></li>`).join('')}</ul>` : ''}
-    <button type="button" class="gaz-all" data-go="actualites">${actuLong(x) ? 'Lire la suite' : 'Ouvrir le journal'}${L.length > 1 ? ` (${L.length} articles)` : ''}</button></section>`;
+  const item = ([id, x], tab = true) => `<button type="button" class="actu-item" data-actu-go="${id}"${tab ? '' : ' tabindex="-1"'}>${esc(actuTitle(x))}</button>`;
+  const M = L.length > 1 ? L : [...L, ...L], line = tab => M.map((e, i) => item(e, tab && i < L.length)).join('<span class="actu-sep" aria-hidden="true">◆</span>') + '<span class="actu-sep" aria-hidden="true">◆</span>';
+  const d = Math.max(18, Math.round(M.reduce((a, [, x]) => a + actuTitle(x).length + 10, 0) * .26));
+  return `<section class="actu-band" aria-label="Actualités"><button type="button" class="actu-label" data-go="actualites">Actualités</button>
+    <div class="actu-track"><div class="actu-run" style="--d:${d}s;animation-delay:-${((Date.now() / 1000) % d).toFixed(2)}s">
+      <div class="actu-line">${line(true)}</div><div class="actu-line" aria-hidden="true">${line(false)}</div></div></div>
+    <div class="actu-list">${L.map(e => item(e)).join('')}</div></section>`;
 }
-const actuArticle = ([id, x], cut) => { const P = (x.desc || '').split(/\n+/).filter(Boolean), long = cut && actuLong(x);
-  return `<article class="gaz-art"><h2>${esc(actuTitle(x))}</h2><p class="gaz-by">${x.anon ? 'Source anonyme' : 'Rapporté par ' + esc(actuWho(x))} · ${fmtAt(x.at)}</p>
-    ${P.length ? `<div class="gaz-txt${long ? ' cut' : ''}${(x.desc || '').length > 160 ? ' cols' : ''}">${P.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}</article>`; };
-const actuLong = x => (x.desc || '').length > 260;
-const actuCan = x => x.p === me || isAdminMe() || isMjMe();
-const actuPaper = ([id, x]) => `<li class="gaz${x.arch ? ' old' : ''}">${actuArticle([id, x])}
-    ${actuCan(x) ? `<div class="gaz-tools">${actuView.del === id ? `<span>Supprimer cette actualité ?</span><button type="button" data-actu-del-ok="${id}">Supprimer</button><button type="button" data-actu-del-no>Annuler</button>`
-      : `<button type="button" data-actu-arch="${id}">${x.arch ? 'Remettre à la une' : 'Archiver'}</button><button type="button" data-actu-del="${id}">Supprimer</button>`}</div>` : ''}</li>`;
+// Fil d'un article, dans l'ordre : actions des personnages (fiche à liseré) et suites écrites par un MJ (sceau rouge).
+const actuActHtml = (id, k, a) => { const did = actuDid(a), can = actuMine().filter(c => !did.includes(c.id)), ed = actuView.edit === k;
+  if (ed) return `<li class="gaz-act"><textarea id="actu-edit" maxlength="600" rows="3" aria-label="Corriger l'action">${esc(actuView.txt ?? a.t)}</textarea>
+    <div class="gaz-tools"><button type="button" data-actu-edit-ok="${id}:${k}">Enregistrer</button><button type="button" data-actu-edit="">Annuler</button></div></li>`;
+  return `<li class="gaz-act${did.length ? '' : ' prop'}"><p class="gaz-who">${did.length ? did.map(c => `<b><i style="background:${pColor(c)}"></i>${esc(nameOf(c))}</b>`).join('') : '<b>Action proposée</b>'}<small>${fmtAt(a.at)}${did.length ? '' : ` par ${esc(PLAYER_NAME[a.p] || '')}`}</small></p>
+    ${actuParas(a.t)}
+    <div class="gaz-mini">${can.map(c => `<button type="button" data-actu-join="${id}:${k}:${c.id}">${did.length ? `Aussi avec ${esc(c.name)}` : `Le faire avec ${esc(c.name)}`}</button>`).join('')}${actuMine().filter(c => did.includes(c.id) && a.c !== c.id).map(c => `<button type="button" data-actu-join="${id}:${k}:${c.id}">Retirer ${esc(c.name)}</button>`).join('')}
+      ${actuCanAct(a) ? `<button type="button" data-actu-edit="${k}">Corriger</button><button type="button" data-actu-act-del="${id}:${k}">Retirer l'action</button>` : ''}</div></li>`; };
+const actuSuiteHtml = (id, k, a) => `<li class="gaz-suite"><p class="gaz-stamp"><b>Suite</b><small>${fmtAt(a.at)}</small></p>${a.n && a.n !== actuTitle(ACTU.items[id]) ? `<h3>${esc(a.n)}</h3>` : ''}<div class="gaz-txt">${actuParas(a.t)}</div>
+    ${isMjMe() ? `<div class="gaz-mini"><button type="button" data-actu-act-del="${id}:${k}">Retirer cette suite</button></div>` : ''}</li>`;
+const actuFormHtml = id => { const f = actuView.form, mine = actuMine(), v = esc(actuView.txt || '');
+  if (f === 'act') return `<div class="gaz-form"><label><span>Qui agit ?</span><select id="actu-qui">${mine.map(c => `<option value="${c.id}" ${actuView.qui === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}<option value="" ${actuView.qui === '' ? 'selected' : ''}>Personne : je propose l'action aux autres</option></select></label>
+      <textarea id="actu-act" maxlength="600" rows="3" placeholder="Ex. : va voir la maison brûlée et y adresse des prières" aria-label="Action">${v}</textarea>
+      <div class="gaz-tools"><button type="button" class="main" data-actu-send="${id}">Ajouter l'action</button><button type="button" data-actu-form="">Annuler</button></div></div>`;
+  if (f === 'suite' && isMjMe()) return `<div class="gaz-form mj"><label><span>Nouveau titre (facultatif, il remplace celui du bandeau)</span><input type="text" id="actu-titre2" maxlength="90" value="${esc(actuView.titre || '')}"></label>
+      <textarea id="actu-act" maxlength="1200" rows="4" placeholder="Ce qui s'est passé depuis, ce que les enquêteurs ont trouvé…" aria-label="Suite de l'actualité">${v}</textarea>
+      <div class="gaz-tools"><button type="button" class="main" data-actu-send="${id}">Publier la suite</button><button type="button" data-actu-form="">Annuler</button></div></div>`;
+  return `<div class="gaz-tools"><button type="button" class="main" data-actu-form="act">Agir</button>${isMjMe() ? '<button type="button" class="main red" data-actu-form="suite">Écrire la suite (MJ)</button>' : ''}</div>`; };
+const actuPaper = ([id, x]) => { const F = actuFil(x), open = actuView.open === id, nA = F.filter(([, a]) => a.k !== 's').length, nS = F.length - nA, n = [nA ? `${nA} action${nA > 1 ? 's' : ''}` : '', nS ? `${nS} suite${nS > 1 ? 's' : ''}` : ''].filter(Boolean).join(', ');
+  const by = `${x.anon ? 'Source anonyme' : 'Rapporté par ' + esc(actuWho(x))} · ${fmtAt(x.at)}`;
+  return `<li class="gaz${x.arch ? ' old' : ''}" id="actu-${id}"><button type="button" class="gaz-head" data-actu-open="${id}" aria-expanded="${open}"><span class="gaz-t">${esc(actuTitle(x))}</span><small>${by}${n ? ` · ${n}` : ''}</small></button>
+    ${!open ? '' : `${x.titre0 && x.titre0 !== actuTitle(x) ? `<p class="gaz-first">Premier titre : ${esc(x.titre0)}</p>` : ''}${x.desc ? `<div class="gaz-txt first${x.desc.length > 160 ? ' cols' : ''}">${actuParas(x.desc)}</div>` : ''}
+    ${F.length ? `<ol class="gaz-fil">${F.map(([k, a]) => a.k === 's' ? actuSuiteHtml(id, k, a) : actuActHtml(id, k, a)).join('')}</ol>` : ''}
+    ${x.arch ? '' : actuFormHtml(id)}
+    ${actuCan(x) ? `<div class="gaz-tools soft">${actuView.del === id ? `<span>Supprimer l'actualité, ses actions et ses suites ?</span><button type="button" data-actu-del-ok="${id}">Supprimer</button><button type="button" data-actu-del-no>Annuler</button>`
+      : `<button type="button" data-actu-arch="${id}">${x.arch ? 'Remettre à la une' : 'Archiver'}</button><button type="button" data-actu-del="${id}">Supprimer</button>`}</div>` : ''}`}</li>`; };
+// Sur la fiche du jour : les actualités en cours, ce que le personnage y a fait aujourd'hui, et « Agir ».
+const actuDayActs = cid => actuItems().flatMap(([id, x]) => actuFil(x).filter(([, a]) => a.k !== 's' && a.avec?.[cid] && (a.avec[cid] === true ? a.j : a.avec[cid]) === isoDay(rpDay)).map(([, a]) => ({ id, titre: actuTitle(x), t: a.t })));
+const actuDayHtml = cid => { const L = actuLive(), D = actuDayActs(cid); if (!L.length) return '';
+  return `<section class="actu-day"><h2>Actualités</h2><ul>${L.map(([id, x]) => { const d = D.filter(a => a.id === id); return `<li><div><b>${esc(actuTitle(x))}</b>${d.map(a => `<small>${esc(a.t)}</small>`).join('')}</div><button type="button" class="btn small" data-actu-agir="${id}:${cid}">Agir</button></li>`; }).join('')}</ul></section>`; };
+const actuDayRecap = cid => (D => D.length ? `<div class="recap-infos"><span>Actualités</span>${D.map(a => `<p>${esc(a.titre)} : ${esc(a.t)}</p>`).join('')}</div>` : '')(actuDayActs(cid));
 function renderActus() {
   root.className = 't-yokai';
-  const L = actuLive(), O = actuOld(), mine = C.filter(c => playerOf(c.id) === me), pick = actuView.char === '__anon' || mine.some(c => c.id === actuView.char) ? actuView.char : '';
+  const L = actuLive(), O = actuOld(), mine = actuMine(), pick = actuView.char === '__anon' || mine.some(c => c.id === actuView.char) ? actuView.char : '';
+  if (actuView.open === null && L.length) actuView.open = L[0][0];   // le dernier article est ouvert d'office
   document.getElementById('view').innerHTML = `
     <p class="ev-back"><button type="button" class="link" data-go="home">‹ Compendium</button></p>
     <header><p class="kicker">${APP_NAME}</p><h1>Actualités</h1></header>
     <section class="actu-page">
-      <p class="reserved">Un fait divers, une rumeur, une annonce : tout le monde peut publier. L'article paraît en haut du Compendium et y reste jusqu'à ce que son auteur ou un MJ l'archive.</p>
-      <div class="actu-form">
+      ${L.length ? `<ul class="gaz-ul">${L.map(actuPaper).join('')}</ul>` : '<p class="reserved">Aucune actualité en ce moment : le bandeau est caché sur le Compendium.</p>'}
+      ${actuView.msg ? `<p class="reserved" aria-live="polite">${esc(actuView.msg)}</p>` : ''}
+      <details class="ev-new"${actuView.neuf ? ' open' : ''} data-actu-neuf><summary>${icon('plus')}Publier une actualité</summary><div class="actu-form">
         <input type="text" id="actu-title" maxlength="90" placeholder="Titre : Incendie dans le quartier voisin…" aria-label="Titre de l'actualité">
-        <textarea id="actu-desc" maxlength="1200" rows="3" placeholder="Description et détails (facultatif)" aria-label="Description"></textarea>
+        <textarea id="actu-desc" maxlength="1200" rows="4" placeholder="Description et détails (facultatif)" aria-label="Description"></textarea>
         <div class="actu-form-row"><label><span>Annoncée par</span><select id="actu-char"><option value="">${esc(PLAYER_NAME[me] || 'moi')} (joueur)</option>${mine.map(c => `<option value="${c.id}" ${c.id === pick ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}<option value="__anon" ${pick === '__anon' ? 'selected' : ''}>Anonyme (personne ne saura qui la publie)</option></select></label>
           <button type="button" class="btn" id="actu-add">${icon('plus')}Publier</button></div>
-        ${actuView.msg ? `<p class="reserved" aria-live="polite">${esc(actuView.msg)}</p>` : ''}
-      </div>
-      <h2>${icon('flag')}À la une${L.length ? ` <span class="badge">${L.length}</span>` : ''}</h2>
-      ${L.length ? `<ul class="gaz-ul">${L.map(actuPaper).join('')}</ul>` : '<p class="reserved">Aucune actualité en ce moment : le journal est caché sur le Compendium.</p>'}
-      ${O.length ? `<details class="ev-new actu-arch"><summary>${icon('clock')}Archives (${O.length})</summary><ul class="gaz-ul">${O.map(actuPaper).join('')}</ul></details>` : ''}
+        <p class="reserved">Le titre défile en haut du Compendium jusqu'à ce que son auteur ou un MJ archive l'actualité.</p></div></details>
+      ${O.length ? `<details class="ev-new actu-arch"${O.some(([id]) => id === actuView.open) ? ' open' : ''}><summary>${icon('clock')}Archives (${O.length})</summary><ul class="gaz-ul">${O.map(actuPaper).join('')}</ul></details>` : ''}
     </section>`;
 }
 const actuRefresh = () => { const y = window.scrollY, h = fullH(); current === 'actualites' ? renderActus() : current === 'home' ? renderHome() : null; holdHeight(h); window.scrollTo({ top: y }); holdPlace(null, y); };
-document.addEventListener('change', e => { if (e.target.id === 'actu-char') actuView.char = e.target.value; });
+const actuReset = () => Object.assign(actuView, { form: null, edit: null, txt: undefined, titre: '', del: null });
+document.addEventListener('change', e => { if (e.target.id === 'actu-char') actuView.char = e.target.value; if (e.target.id === 'actu-qui') actuView.qui = e.target.value; });
+document.addEventListener('input', e => { if (['actu-act', 'actu-edit'].includes(e.target.id)) actuView.txt = e.target.value; if (e.target.id === 'actu-titre2') actuView.titre = e.target.value; });
+document.addEventListener('toggle', e => { if (e.target.matches?.('[data-actu-neuf]')) actuView.neuf = e.target.open; }, true);
 document.addEventListener('click', e => {
   const q = s => e.target.closest(s); let b;
-  if ((b = q('[data-actu-open]'))) { const id = b.dataset.actuOpen; actuView.open = id; return actuRefresh(); }
+  if ((b = q('[data-actu-go]'))) { actuReset(); return actuGo(b.dataset.actuGo); }
+  if ((b = q('[data-actu-agir]'))) { const [id, c] = b.dataset.actuAgir.split(':'); actuReset(); actuView.qui = c; return actuGo(id, 'act'); }
   if (current !== 'actualites') return;
-  if (q('#actu-add')) { const t = document.getElementById('actu-title'), title = t.value.trim().replace(/\s+/g, ' ').slice(0, 90);
-    const desc = document.getElementById('actu-desc').value.trim().replace(/\n{3,}/g, '\n\n').slice(0, 1200);
-    if (!title) { actuView.msg = 'Donne d\'abord un titre à l\'actualité.'; return t.focus(); }
-    const who = document.getElementById('actu-char').value, id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  if ((b = q('[data-actu-open]'))) { const id = b.dataset.actuOpen; actuReset(); actuView.open = actuView.open === id ? '' : id; return actuRefresh(); }
+  if ((b = q('[data-actu-form]'))) { actuReset(); actuView.form = b.dataset.actuForm || null; if (actuView.form === 'act' && !actuMine().some(c => c.id === actuView.qui)) actuView.qui = actuMine()[0]?.id || ''; actuRefresh(); document.getElementById('actu-act')?.focus({ preventScroll: true }); return; }
+  if ((b = q('[data-actu-send]'))) { const id = b.dataset.actuSend, x = ACTU?.items?.[id], el = document.getElementById('actu-act'), k = actuKey(), at = Date.now(), j = isoDay(rpDay); if (!x) return;
+    const t = actuClean(el.value, el.maxLength); if (!t) return el.focus();
+    if (actuView.form === 'suite') { if (!isMjMe()) return; const n = document.getElementById('actu-titre2').value.trim().replace(/\s+/g, ' ').slice(0, 90);
+      actuSave({ items: { [id]: { une: at, ...(n ? { title: n, titre0: x.titre0 || actuTitle(x) } : {}), fil: { [k]: { k: 's', t, ...(n ? { n } : {}), p: me, at, j } } } } });
+      actuNews(id, k, PLAYERS.map(p => p.id), `Du nouveau dans l'actualité « ${n || actuTitle(x)} ».`); }
+    else { const c = document.getElementById('actu-qui').value; if (c && playerOf(c) !== me) return;
+      actuSave({ items: { [id]: { fil: { [k]: { k: 'a', t, ...(c ? { c, avec: { [c]: j } } : { avec: {} }), p: me, at, j } } } } });
+      actuNews(id, k, [...new Set([x.p, ...PLAYERS.filter(p => p.mj).map(p => p.id)])], c ? `${nameOf(c)} agit dans l'actualité « ${actuTitle(x)} ».` : `${PLAYER_NAME[me]} propose une action dans l'actualité « ${actuTitle(x)} ».`); }
+    actuReset(); return actuRefresh(); }
+  if ((b = q('[data-actu-join]'))) { const [id, k, c] = b.dataset.actuJoin.split(':'), a = ACTU?.items?.[id]?.fil?.[k]; if (!a || playerOf(c) !== me) return;
+    actuSave({ items: { [id]: { fil: { [k]: { avec: { [c]: a.avec?.[c] ? null : isoDay(rpDay) } } } } } }); return actuRefresh(); }
+  if ((b = q('[data-actu-edit]'))) { const k = b.dataset.actuEdit; actuReset(); actuView.edit = k || null; return actuRefresh(); }
+  if ((b = q('[data-actu-edit-ok]'))) { const [id, k] = b.dataset.actuEditOk.split(':'), a = ACTU?.items?.[id]?.fil?.[k], t = actuClean(document.getElementById('actu-edit').value, 600);
+    if (a && t && actuCanAct(a)) actuSave({ items: { [id]: { fil: { [k]: { t } } } } }); actuReset(); return actuRefresh(); }
+  if ((b = q('[data-actu-act-del]'))) { const [id, k] = b.dataset.actuActDel.split(':'), x = ACTU?.items?.[id], a = x?.fil?.[k]; if (!a || !(a.k === 's' ? isMjMe() : actuCanAct(a))) return;
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Toucher encore pour retirer'; return; }
+    const left = actuFil(x).filter(([y, s]) => y !== k && s.k === 's' && s.n);
+    actuSave({ items: { [id]: { ...(a.n && x.titre0 ? { title: left.length ? left[left.length - 1][1].n : x.titre0 } : {}), fil: { [k]: null } } } }); return actuRefresh(); }
+  if (q('#actu-add')) { const t = document.getElementById('actu-title'), title = t.value.trim().replace(/\s+/g, ' ').slice(0, 90), desc = actuClean(document.getElementById('actu-desc').value, 1200);
+    if (!title) { t.placeholder = 'Donne d\'abord un titre à l\'actualité.'; return t.focus(); }
+    const who = document.getElementById('actu-char').value, id = actuKey();
     const old = actuOld().slice(ACTU_KEEP);   // on ne garde que les 300 dernières archives
-    actuView.open = null; actuSave({ items: { [id]: { title, desc, ...(who && who !== '__anon' ? { c: who } : {}), anon: who === '__anon', p: me, at: Date.now() }, ...Object.fromEntries(old.map(([k]) => [k, null])) } });
-    actuView.msg = `C'est en ligne${who === '__anon' ? ', sans nom' : ''} : l'article est à la une du Compendium.`; return actuRefresh(); }
-  if ((b = q('[data-actu-arch]'))) { const k = b.dataset.actuArch, x = ACTU?.items?.[k]; if (x && actuCan(x)) actuSave({ items: { [k]: { ...x, arch: x.arch ? null : Date.now(), une: x.arch ? Date.now() : x.une || null } } }); return actuRefresh(); }
-  if ((b = q('[data-actu-del]'))) { actuView.del = b.dataset.actuDel; return actuRefresh(); }
+    actuReset(); actuView.open = id; actuView.neuf = false; actuSave({ items: { [id]: { title, desc, ...(who && who !== '__anon' ? { c: who } : {}), anon: who === '__anon', p: me, at: Date.now() }, ...Object.fromEntries(old.map(([k]) => [k, null])) } });
+    actuView.msg = `C'est en ligne${who === '__anon' ? ', sans nom' : ''} : le titre défile sur le Compendium.`; actuRefresh(); window.scrollTo({ top: 0 }); return; }
+  if ((b = q('[data-actu-arch]'))) { const k = b.dataset.actuArch, x = ACTU?.items?.[k]; if (x && actuCan(x)) actuSave({ items: { [k]: x.arch ? { arch: null, une: Date.now() } : { arch: Date.now() } } }); actuReset(); return actuRefresh(); }
+  if ((b = q('[data-actu-del]'))) { actuReset(); actuView.del = b.dataset.actuDel; return actuRefresh(); }
   if (q('[data-actu-del-no]')) { actuView.del = null; return actuRefresh(); }
-  if ((b = q('[data-actu-del-ok]'))) { const x = ACTU?.items?.[b.dataset.actuDelOk]; if (x && actuCan(x)) actuSave({ items: { [b.dataset.actuDelOk]: null } }); actuView.del = null; return actuRefresh(); }
+  if ((b = q('[data-actu-del-ok]'))) { const x = ACTU?.items?.[b.dataset.actuDelOk]; if (x && actuCan(x)) actuSave({ items: { [b.dataset.actuDelOk]: null } }); actuReset(); actuView.open = null; return actuRefresh(); }
 });
 document.addEventListener('keydown', e => { if (e.target.id === 'actu-title' && e.key === 'Enter') { e.preventDefault(); document.getElementById('actu-desc')?.focus(); } });
 
@@ -1454,29 +1530,32 @@ const linksSvg = L => {
       return `<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${pColor(id)}"/><text x="${(x + (right ? 10 : -10)).toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}">${esc(nameOf(id))}</text></g>`; }).join('')}
   </svg>`;
 };
-function renderLinks() {
-  root.className = 't-yokai';
-  const p = LINK_PERIODS.find(x => x.id === linksView.period), start = periodStart(p), L = linksCount(start), max = L[0]?.n || 1;
-  const per = C.map(c => ({ c, with: L.filter(x => x.a === c.id || x.b === c.id).map(x => ({ o: x.a === c.id ? x.b : x.a, n: x.n })) })).filter(x => x.with.length);
+// Onglet « Liens » d'un personnage : avec qui il passe ses journées, d'après les activités communes notées ; puis le réseau de tout le groupe.
+const linkActs = (id, o, start) => { const n = {}; for (const [d, e] of daysOf(id)) if (d >= start && d <= rpDay) for (const [l, ids] of Object.entries(e.withActs || {})) if (ids.includes(o) && (e.checked?.has?.(l) || e.checked?.includes?.(l))) n[l] = (n[l] || 0) + 1;
+  return Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([l]) => l); };
+function renderLiens(id) {
+  const c = C.find(x => x.id === id), t = THEMES[c.theme]; root.className = t.cls;
+  const p = LINK_PERIODS.find(x => x.id === linksView.period), start = periodStart(p), L = linksCount(start);
+  const W = L.filter(x => x.a === id || x.b === id).map(x => ({ o: x.a === id ? x.b : x.a, n: x.n })), max = W[0]?.n || 1;
   document.getElementById('view').innerHTML = `
-    <p class="ev-back"><button type="button" class="link" data-go="home">‹ Compendium</button></p>
-    <header><p class="kicker">${APP_NAME}</p><h1>Les liens du groupe</h1><p class="date">Qui passe ses journées avec qui, d'après les activités communes notées.</p></header>
-    <div class="place-list" role="group" aria-label="Période">${LINK_PERIODS.map(x => `<button type="button" data-links-period="${x.id}" aria-pressed="${x.id === p.id}">${x.label}</button>`).join('')}</div>
-    ${linksView.loading ? '<p class="reserved">Chargement de l\'historique…</p>' : ''}
-    ${L.length ? `<section><h2>${icon('users')}Les duos</h2><ol class="duos">${L.slice(0, 12).map(x => `<li><span class="duo-names"><i class="yc-dot" style="background:${pColor(x.a)}"></i>${esc(nameOf(x.a))} <span class="dim">&amp;</span> <i class="yc-dot" style="background:${pColor(x.b)}"></i>${esc(nameOf(x.b))}</span>
-        <span class="duo-bar"><i style="width:${Math.round(100 * x.n / max)}%"></i></span><b>${x.n} jour${x.n > 1 ? 's' : ''}</b></li>`).join('')}</ol></section>
-      <section><h2>${icon('map')}Le réseau</h2>${linksSvg(L)}</section>
-      <section><h2>Le plus souvent avec…</h2><ul class="per-char">${per.map(x => `<li><button type="button" class="link" data-go="${x.c.id}"><i class="yc-dot" style="background:${pColor(x.c.id)}"></i>${esc(x.c.name)}</button> :
-        ${x.with.slice(0, 3).map(w => `${esc(nameOf(w.o))} <small>(${w.n})</small>`).join(', ')}</li>`).join('')}</ul></section>`
-    : linksView.loading ? '' : '<p class="reserved">Aucune activité commune notée sur cette période. Sous une activité cochée, « Avec d\'autres personnages ? » permet d\'en noter.</p>'}`;
+    ${tabsHtml(id)}
+    <header><p class="kicker">${t.glyph} ${c.groups.join(' · ')}</p><h1>${c.name}${c.surname ? `<small>${c.surname}</small>` : ''}</h1></header>
+    <section class="liens"><h2>Liens</h2><p class="reserved">Avec qui ${c.name} passe ses journées, d'après les activités communes notées.</p>
+      <div class="place-list" role="group" aria-label="Période">${LINK_PERIODS.map(x => `<button type="button" data-links-period="${x.id}" aria-pressed="${x.id === p.id}">${x.label}</button>`).join('')}</div>
+      ${linksView.loading ? '<p class="reserved">Chargement de l\'historique…</p>' : ''}
+      ${W.length ? `<ul class="duos">${W.map(x => `<li><span class="duo-names"><i class="yc-dot" style="background:${pColor(x.o)}"></i><button type="button" class="link" data-liens-de="${x.o}">${esc(nameOf(x.o))}</button><small>${(A => A.length ? esc(A.join(', ')) : '')([...new Set([...linkActs(id, x.o, start), ...linkActs(x.o, id, start)])].slice(0, 3))}</small></span>
+        <span class="duo-bar"><i style="width:${Math.round(100 * x.n / max)}%"></i></span><b>${x.n} jour${x.n > 1 ? 's' : ''}</b></li>`).join('')}</ul>`
+      : linksView.loading ? '' : '<p class="reserved">Aucune activité commune notée sur cette période. Sous une activité cochée, « Avec d\'autres personnages ? » permet d\'en noter.</p>'}</section>
+    ${L.length && C.length > 2 ? `<section><h2>Le réseau du groupe</h2>${linksSvg(L)}</section>` : ''}`;
+  bindTabs(id);
 }
 const openLinks = async period => {
-  linksView.period = period || linksView.period;
+  linksView.period = period || linksView.period; const here = () => state[current]?.view === 'liens';
   const p = LINK_PERIODS.find(x => x.id === linksView.period), start = periodStart(p);
   const n = (rpDay.getFullYear() - start.getFullYear()) * 12 + rpDay.getMonth() - start.getMonth() + 1;
   linksView.loading = !!window.RP_SYNC && Array.from({ length: n }, (_, i) => new Date(start.getFullYear(), start.getMonth() + i, 1)).some(d => !RP_SYNC.hasMonth(d.getFullYear(), d.getMonth()));
-  if (current === 'liens') renderLinks(); else go('liens');
-  if (linksView.loading) { await loadMonths(start, n).catch(console.error); linksView.loading = false; if (current === 'liens') renderLinks(); }
+  if (here()) renderChar(current);
+  if (linksView.loading) { await loadMonths(start, n).catch(console.error); linksView.loading = false; if (here()) renderChar(current); }
 };
 
 // ---------- Recherche dans l'historique ----------
@@ -1525,7 +1604,8 @@ document.addEventListener('input', e => { if (e.target.id === 'search-q') { sear
 document.addEventListener('change', e => { if (e.target.id === 'search-who') { searchView.who = e.target.value; const o = document.getElementById('search-out'); if (o) o.innerHTML = searchListHtml(); } });
 document.addEventListener('click', e => {
   const lp = e.target.closest('[data-links-period]'), so = e.target.closest('[data-search-open]'), nav = e.target.closest('[data-open-page]');
-  if (nav) return nav.dataset.openPage === 'liens' ? openLinks() : openSearch();
+  if (nav) return openSearch();
+  const ld = e.target.closest('[data-liens-de]'); if (ld) { state[ld.dataset.liensDe].view = 'liens'; return go(ld.dataset.liensDe); }
   if (lp) return openLinks(lp.dataset.linksPeriod);
   if (so) { const [id, k] = so.dataset.searchOpen.split(':'), d = histDate(k), s = state[id];
     if (sameDay(d, rpDay)) { s.view = 'day'; return go(id); }
@@ -1651,10 +1731,11 @@ const openEventsOn = iso => {
   Object.assign(evCal, { y, m: m - 1, sel: d }); evView.del = null; go('events');
 };
 // Type de nouvelle (couleur) : personnage mentionné dans une activité commune ou enquête → vert.
-const newsKind = n => /^(with|proj):/.test(n.key || '') ? 'k-with' : 'k-other';
+const newsKind = n => /^(with|proj|actu):/.test(n.key || '') ? 'k-with' : 'k-other';
 // Nouvelle cliquable : la fiche du personnage, ou le calendrier pour un évènement.
 const newsLink = (n, inner) => n.charId ? `<button type="button" class="link" data-go="${n.charId}">${inner}</button>`
   : n.key?.startsWith('event:') ? `<button type="button" class="link" data-ev-open="${esc(n.key.split(':')[1])}">${inner}</button>`
+  : n.key?.startsWith('actu:') ? `<button type="button" class="link" data-actu-go="${esc(n.key.split(':')[1])}">${inner}</button>`
   : n.key?.startsWith('proj:') ? `<button type="button" class="link" data-proj-open="${esc(n.key.split(':')[1])}">${inner}</button>` : `<span>${inner}</span>`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-ev-open]'); if (!b) return;
   const ev = GROUP_EVENTS[b.dataset.evOpen]; openEventsOn(ev ? evStart(ev) : null); });
@@ -2742,11 +2823,12 @@ const wrapExtrasHtml = (c, y) => {
 
 // ---------- Onglets de la fiche : Journée / Historique / Fiche ----------
 const tabsHtml = id => `<div class="tabs" role="tablist">
-  <button type="button" role="tab" data-view="day" aria-selected="${!['history', 'fiche'].includes(state[id].view)}">Journée</button>
+  <button type="button" role="tab" data-view="day" aria-selected="${!['history', 'fiche', 'liens'].includes(state[id].view)}">Journée</button>
   <button type="button" role="tab" data-view="history" aria-selected="${state[id].view === 'history'}">Historique</button>
-  <button type="button" role="tab" data-view="fiche" aria-selected="${state[id].view === 'fiche'}">Fiche</button></div>`;
+  <button type="button" role="tab" data-view="fiche" aria-selected="${state[id].view === 'fiche'}">Fiche</button>
+  <button type="button" role="tab" data-view="liens" aria-selected="${state[id].view === 'liens'}">Liens</button></div>`;
 const bindTabs = id => document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
-  state[id].view = b.dataset.view; renderChar(id); window.scrollTo({ top:0 });
+  state[id].view = b.dataset.view; renderChar(id); window.scrollTo({ top:0 }); if (b.dataset.view === 'liens') openLinks();
 }));
 
 // ---------- Fiche de personnage (onglet « Fiche ») : même modèle que les Fiches RP de Nono ----------
@@ -3826,8 +3908,7 @@ function renderHome() {
     ${actuBandHtml()}
     <nav class="comp-nav" aria-label="Rubriques du Compendium">
       ${[['data-go="journal"', 'book', 'Journal des entités', (n => n ? `${n} Yokai${n > 1 ? 's' : ''}` : 'Aucun Yokai')(entites().length)], ['data-go="profils"', 'users', 'Profils', `${C.length} chasseurs`],
-        ['data-go="events"', 'torii', 'Évènements RP', (n => n ? `${n} à venir` : 'Rien de prévu')(activeEvents().length)], ['data-go="actualites"', 'scroll', 'Actualités', (n => n ? `${n} en ce moment` : 'Rien de neuf')(actuLive().length)],
-        ['data-go="enquetes"', 'lantern', 'Enquêtes', 'Pistes communes'], ['data-open-page="liens"', 'route', 'Les liens', 'Qui voit qui'], ['data-open-page="search"', 'search', 'Rechercher', 'Dans les journées']]
+        ['data-go="events"', 'torii', 'Évènements RP', (n => n ? `${n} à venir` : 'Rien de prévu')(activeEvents().length)], ['data-go="enquetes"', 'lantern', 'Enquêtes', 'Pistes communes'], ['data-go="actualites"', 'scroll', 'Actualités', (n => n ? `${n} en ce moment` : 'Rien de neuf')(actuLive().length)], ['data-open-page="search"', 'search', 'Rechercher', 'Dans les journées']]
         .map(([at, ic, t, n]) => `<button type="button" class="comp-tile" ${at}>${icon(ic)}<span><b>${t}</b><small>${n}</small></span></button>`).join('')}
     </nav>
     ${countdownHtml()}
@@ -4004,7 +4085,7 @@ const resetSpacer = () => { spacer().style.height = '0px'; };
 let toggleH = null;
 document.addEventListener('click', e => { if (e.target.closest('#view summary')) toggleH = fullH(); }, true);
 document.addEventListener('toggle', e => { if (toggleH != null && e.target.closest?.('#view')) { holdHeight(toggleH); toggleH = null; } }, true);
-const pageKey = id => { const s = state[id]; return id + ':' + (s.view === 'history' ? 'history' : s.view === 'fiche' ? (fpEdit.has(id) ? 'fiche-saisie' : 'fiche') : s.done || !canEdit(id) ? 'recap' : 'form'); };
+const pageKey = id => { const s = state[id]; return id + ':' + (s.view === 'history' || s.view === 'liens' ? s.view : s.view === 'fiche' ? (fpEdit.has(id) ? 'fiche-saisie' : 'fiche') : s.done || !canEdit(id) ? 'recap' : 'form'); };
 function renderChar(id) {
   const view = document.getElementById('view');
   if (lastPage !== pageKey(id)) {   // autre fiche ou autre vue (récap, historique…) : affichage neuf
@@ -4044,6 +4125,7 @@ function renderCharNow(id) {
   const c = C.find(x => x.id === id), t = THEMES[c.theme], s = state[id];
   if (s.view === 'history') return renderHistory(id);
   if (s.view === 'fiche') return renderFiche(id);
+  if (s.view === 'liens') return renderLiens(id);
   root.className = t.cls;
   // Activités retirées de la liste (ex. : une habitude abandonnée) : masquées, l'historique est conservé.
   const removed = c.removedActs ||= new Set();
@@ -4146,6 +4228,7 @@ function renderCharNow(id) {
       ${groups.length ? `<ul class="recap-list">${groups.map(({ sl, items }) => `<li>
         <span class="recap-when">${sl.icon ? icon(sl.icon) : ''}${sl.label}</span>
         <span class="recap-what">${items.map(l => esc(dispLabel(l))).join(' · ')}</span></li>`).join('')}</ul>` : ''}
+      ${actuDayRecap(id)}
       ${s.faits?.trim() ? `<div class="recap-infos"><span>Faits notoires</span><p>${esc(s.faits.trim())}</p></div>` : ''}
       ${s.infos?.trim() ? `<div class="recap-infos"><span>Informations</span><p>${esc(s.infos.trim())}</p></div>` : ''}
       ${shotOf(id) ? `<img class="recap-shot" src="${shotOf(id)}" alt="Capture du jour">` : ''}
@@ -4232,6 +4315,7 @@ function renderCharNow(id) {
       <h3>Motif du voyage</h3>
       <input type="text" id="trip-reason-${id}" placeholder="Ex. : une affaire à Kugane, rendre visite à un ami…" value="${esc(s.trip.reason || '')}">` : ''}
     </section>
+    ${actuDayHtml(id)}
     <section class="faits"><h2>Faits notoires</h2>
       <textarea id="faits-${id}" placeholder="Ce qui a marqué la journée ${deName(c.name)}…">${esc(s.faits || '')}</textarea></section>
     <section class="events-sec"><h2>Évènements importants</h2>
@@ -4510,7 +4594,7 @@ function renderJournal() {
 document.addEventListener('click', e => { const b = e.target.closest('[data-yk]'); if (!b) return; ykView.id = b.dataset.yk || null; go('journal', true); });
 
 // Pages du groupe : { id: affichage }. Tout autre identifiant est celui d'un personnage.
-const PAGES = { home: renderHome, journal: renderJournal, profils: renderProfils, events: renderEvents, actualites: renderActus, enquetes: renderProjects, liens: renderLinks, search: renderSearch };
+const PAGES = { home: renderHome, journal: renderJournal, profils: renderProfils, events: renderEvents, actualites: renderActus, enquetes: renderProjects, search: renderSearch };
 function go(id, keep) { if (!keep) ykView.id = null; resetSpacer(); lastPage = null; current = id; renderNav(); if (id !== 'home') { fxOff(); spOff(); } PAGES[id] ? PAGES[id]() : renderChar(id); window.scrollTo({ top:0 }); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 document.addEventListener('click', async e => {

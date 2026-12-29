@@ -6,7 +6,7 @@
   border: 1px solid var(--gold); border-radius: 999px; background: var(--surface); color: var(--text); box-shadow: 0 6px 20px rgba(0,0,0,.5); cursor: pointer; text-align: left; }
 .mj-pill i { width: .6rem; height: .6rem; border-radius: 50%; background: #7fc98a; flex: none; }
 .mj-win { position: fixed; z-index: 45; inset: 0; display: flex; flex-direction: column; background: var(--bg); padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); text-align: left; }
-.mj-top { display: flex; align-items: center; gap: .5rem; padding: .6rem .9rem; border-bottom: 1px solid var(--rule); }
+.mj-top { display: flex; align-items: center; gap: .5rem; padding: .6rem .9rem; border-bottom: 1px solid var(--rule); background: linear-gradient(90deg, rgba(47,158,152,.38), rgba(47,158,152,.08)); }
 .mj-top h2 { margin: 0 auto 0 0; font: 700 1.15rem/1.2 "Cinzel", Georgia, serif; color: var(--gold); letter-spacing: .04em; text-align: left; text-transform: none; }
 /* Dé de 0 à 999 : le bouton est le dé lui-même, sans cadre ni texte. */
 .mj-b.mj-die { flex: none; width: 44px; height: 44px; padding: 0; border: 0; display: grid; place-items: center; touch-action: manipulation; } .mj-b.mj-die:hover:not(:disabled) { background: none; filter: brightness(1.12); } .mj-die:active { transform: scale(.9); }
