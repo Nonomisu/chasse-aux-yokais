@@ -296,54 +296,14 @@ label:has(> input:disabled) { cursor: not-allowed; }
 
 .battue.today { border-color: var(--gold); }
 
-.actu-band-wrap { margin: .2rem 0 .9rem; display: grid; gap: .4rem; }
-.actu-band { display: flex; align-items: stretch; border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--rule)); border-radius: 8px; overflow: hidden;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 14%, transparent), color-mix(in srgb, var(--gold) 6%, transparent)); }
-.actu-label { flex: none; display: flex; align-items: center; gap: .35rem; padding: .45rem .7rem; border: 0; border-right: 1px solid color-mix(in srgb, var(--gold) 45%, var(--rule));
-  background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); font: 600 .72rem/1.1 var(--ui); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
-.actu-label .ico { width: 1rem; height: 1rem; flex: none; }
-.actu-track { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center;
-  mask-image: linear-gradient(90deg, transparent, #000 1.2rem, #000 calc(100% - 1.2rem), transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.2rem, #000 calc(100% - 1.2rem), transparent); }
-.actu-run { display: flex; width: max-content; animation: actu-run var(--d, 30s) linear infinite; }
-.actu-run.paused, .actu-track:hover .actu-run, .actu-track:active .actu-run { animation-play-state: paused; }
-.actu-line { display: flex; align-items: center; white-space: nowrap; padding: .3rem 0; }
-.actu-item { border: 0; background: none; color: inherit; font: inherit; font-size: .95rem; padding: .15rem .35rem; border-radius: 5px; cursor: pointer; white-space: nowrap; }
-.actu-item:hover, .actu-item.on { background: color-mix(in srgb, var(--gold) 18%, transparent); }
-.actu-item small { color: var(--dim); font-style: italic; }
-.actu-more { color: var(--gold); font-size: .75em; }
-.actu-sep { color: var(--gold); padding: 0 .7rem; font-size: .8rem; }
-@media (max-width: 560px) { .actu-label span { display: none; } .actu-label { padding: .45rem .55rem; } }
-@keyframes actu-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.actu-list { display: none; }
-.actu-open, .actu-li, .actu-form { text-align: left; }
-.actu-open { display: grid; gap: .35rem; padding: .6rem .75rem; border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--rule)); border-radius: 8px; background: color-mix(in srgb, var(--gold) 7%, transparent); }
-.actu-open-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem; }
-.actu-open-top b { overflow-wrap: anywhere; }
-.actu-open small { color: var(--dim); }
-.actu-desc { margin: 0; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.5; }
-@media (prefers-reduced-motion: reduce) {
-  .actu-track { display: none; }
-  .actu-list { display: grid; gap: .1rem; padding: .35rem .5rem; flex: 1; min-width: 0; }
-  .actu-list .actu-item { white-space: normal; text-align: left; }
-}
-.actu-page { display: grid; gap: .7rem; }
-.actu-form { display: grid; gap: .45rem; }
+.actu-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.actu-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; }
 .actu-form input[type=text], .actu-form textarea { width: 100%; box-sizing: border-box; }
 .actu-form-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
 .actu-form-row label { display: inline-flex; align-items: center; gap: .4rem; flex-wrap: wrap; color: var(--dim); font-size: .88rem; min-width: 0; }
 .actu-form-row select { max-width: 100%; }
-.actu-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
-.actu-li { padding: .5rem .65rem; border: 1px solid var(--rule); border-radius: 8px; }
-.actu-li > summary { display: flex; gap: .6rem; align-items: flex-start; justify-content: space-between; cursor: pointer; list-style: none; }
-.actu-li > summary::-webkit-details-marker { display: none; }
-.actu-sum { display: grid; gap: .1rem; min-width: 0; }
-.actu-sum b { font-weight: 600; overflow-wrap: anywhere; }
-.actu-sum small { color: var(--dim); }
-.actu-li[open] .actu-more { transform: rotate(180deg); }
-.actu-li > .actu-desc { margin-top: .5rem; }
-.actu-del { display: inline-flex; align-items: center; gap: .3rem; margin-top: .4rem; }
-.actu-li .proj-confirm { margin: .4rem 0 0; }
-.actu-arch > .actu-ul { margin-top: .5rem; }
+.actu-arch > .gaz-ul { margin-top: .7rem; }
+.actu-form { text-align: left; }
 
 .yc-dot { display: inline-block; width: 9px; height: 9px; margin-right: .4rem; border-radius: 50%; vertical-align: 1px; }
 
@@ -988,6 +948,32 @@ button.fp-shot { cursor: pointer; }
 .fp-facts dt { margin-bottom: .1rem; font-size: .7rem; }
 @media (max-width: 30rem) { .fp-vitals { grid-template-columns: minmax(0, 1fr); } .fp-vitals li { grid-template-columns: 1fr auto; align-items: baseline; } }
 @media (prefers-reduced-motion: reduce) { .fp-gal { scroll-behavior: auto; } }
+/* Actualités : coupure de journal, papier et encre dans les deux cas (jamais les couleurs du thème). */
+.gaz { --ink: #231d17; --ink2: #5d5143; position: relative; margin: .4rem 0 1.5rem; padding: .8rem 1.1rem 1rem; color: var(--ink); text-align: left; background:
+  radial-gradient(ellipse at 12% 8%, rgba(120,84,40,.2), transparent 42%), radial-gradient(ellipse at 95% 100%, rgba(90,60,30,.28), transparent 50%), #ded3b8;
+  clip-path: polygon(0 3px, 14% 0, 31% 4px, 52% 1px, 74% 4px, 100% 0, calc(100% - 3px) 34%, 100% 71%, calc(100% - 2px) 100%, 81% calc(100% - 4px), 60% 100%, 37% calc(100% - 3px), 17% 100%, 2px calc(100% - 3px), 3px 62%, 0 30%); }
+.gaz-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .6rem; padding-bottom: .35rem; border-bottom: 4px double var(--ink); font-size: .8rem; color: var(--ink2); }
+.gaz-top span { white-space: nowrap; } .gaz-top b { font: 700 clamp(1.25rem, 5vw, 1.9rem)/1.1 "Cinzel", Georgia, serif; color: var(--ink); letter-spacing: .04em; } .gaz-top span:last-child { justify-self: end; padding: .1rem .35rem; color: #f3e9d2; background: #a5362c; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; }
+.gaz .gaz-art h2 { display: block; margin: .8rem 0 .25rem; padding: 0; border: 0; font: 500 clamp(1.45rem, 6vw, 2.1rem)/1.12 "Spectral", Georgia, serif; letter-spacing: -.01em; color: var(--ink); text-align: left; text-transform: none; text-wrap: balance; overflow-wrap: anywhere; }
+.gaz .gaz-art h2::before, .gaz .gaz-art h2::after { content: none; }
+.gaz p { text-align: left; } .gaz .gaz-by { margin: 0 0 .6rem; font-size: .88rem; font-style: italic; color: var(--ink2); }
+.gaz-txt { line-height: 1.5; overflow-wrap: anywhere; } .gaz-txt p { margin: 0 0 .5rem; } .gaz-txt p:first-child::first-letter { float: left; margin: .06em .1em 0 0; font: 700 3em/.8 "Cinzel", Georgia, serif; }
+.gaz-txt.cut { max-height: 10.5rem; overflow: hidden; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+@media (max-width: 480px) { .gaz-top b { font-size: 1.1rem; } .comp-tile small { font-size: .77rem; } }
+@media (min-width: 640px) { .gaz-txt.cols { columns: 2; column-gap: 1.6rem; column-rule: 1px solid rgba(35,29,23,.3); } .gaz-txt.cut { max-height: 9rem; } }
+.gaz-rest { list-style: none; margin: .7rem 0 0; padding: 0; border-top: 1px solid var(--ink); } .gaz-rest li { border-bottom: 1px solid rgba(35,29,23,.28); }
+.gaz-rest button { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; width: 100%; min-height: 44px; padding: .5rem 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; } .gaz-rest b { font-weight: 500; font-size: 1.05rem; overflow-wrap: anywhere; } .gaz-rest small { color: var(--ink2); }
+.gaz-all, .gaz-tools button { min-height: 44px; padding: .3rem 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .gaz-all { margin-top: .3rem; }
+.gaz button:focus-visible { outline-color: #a5362c; } @media (hover: hover) { .gaz button:hover { color: #a5362c; } }
+.gaz-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2rem; margin-top: .4rem; border-top: 1px solid rgba(35,29,23,.3); }
+.gaz-ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; } .gaz-ul .gaz { margin: 0; } .gaz.old { filter: sepia(.35) brightness(.78); }
+/* Esprits dans le fond du Compendium : le cadre de l'accueil devient translucide pour les laisser voir. */
+.sp-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+html:root.esprits { background: radial-gradient(ellipse 90% 26rem at 50% 0, rgba(47,158,152,.2), transparent 75%) no-repeat, var(--bg); }
+:root.esprits body { background: none; }
+:root.esprits #view { background: linear-gradient(rgba(12,27,30,.28), rgba(12,27,30,.42)); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
+:root.esprits .comp-tile, :root.esprits #view .card { background: rgba(14,34,38,.68); }
+:root.esprits .news, :root.esprits .ev-card { background: rgba(16,40,44,.72); }
 /* ---------- Compendium, Profils, Journal des entités ---------- */
 .comp-head .kicker .onibi { color: var(--accent); }
 .comp-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .6rem; margin: 1.2rem 0 1.6rem; }
@@ -1350,46 +1336,39 @@ const moodFams = text => text ? MOOD_FAMILIES.filter(f => f.re.test(String(text)
 const moodTally = texts => tally(texts.flatMap(t => moodFams(t).map(f => f.label)));
 const moodFamOf = label => MOOD_FAMILIES.find(f => f.label === label) || null;
 // ==== Fin du code commun des humeurs ====
-// ---------- Actualités : bandeau défilant en haut de l'accueil ----------
+// ---------- Actualités : coupure de journal en haut du Compendium ----------
 // shared/actualites = { items: { id: { title, desc, c (personnage qui l'annonce), anon (anonyme), p (joueur), at } } } (anciennes : text).
-// Chaque joueur ajoute une nouvelle : un titre qui défile dans le bandeau pendant 3 jours, et une description facultative qui se
-// déploie quand on touche le titre ; ensuite elle passe dans les archives (page « actualites »). Elle peut être anonyme : personne ne voit
-// qui l'a publiée. Pas de nouvelle en cours : pas de bandeau. L'auteur (ou l'admin) peut retirer sa nouvelle.
+// Chaque joueur publie une actualité : un titre et un texte facultatif, présentés comme un article de journal. Elle reste en ligne tant que
+// personne ne l'archive (demande de Nono : pas de disparition au bout de 3 jours). L'auteur, un MJ ou l'admin peut l'archiver (arch : date),
+// la remettre à la une ou la supprimer. Elle peut être anonyme : personne ne voit qui l'a publiée. Aucune actualité : pas de journal.
 let ACTU = null;   // rempli par sync.js
-const ACTU_TTL = 3 * 864e5, ACTU_KEEP = 300;
+const ACTU_KEEP = 300;
 const actuView = { char: null, msg: '', del: null, open: null };
 const actuTitle = x => x.title || x.text || '';
 const actuItems = () => Object.entries(ACTU?.items || {}).filter(([, x]) => actuTitle(x)).sort((a, b) => b[1].at - a[1].at);
-const actuLive = () => actuItems().filter(([, x]) => Date.now() - x.at < ACTU_TTL);
-const actuOld = () => actuItems().filter(([, x]) => Date.now() - x.at >= ACTU_TTL);
+const actuLive = () => actuItems().filter(([, x]) => !x.arch).sort((a, b) => (b[1].une || b[1].at) - (a[1].une || a[1].at));
+const actuOld = () => actuItems().filter(([, x]) => x.arch).sort((a, b) => b[1].arch - a[1].arch);
 const actuWho = x => x.anon ? '' : x.c && isChar(x.c) ? nameOf(x.c) : PLAYER_NAME[x.p] || '';
-const actuLeft = x => { const h = Math.max(0, Math.ceil((x.at + ACTU_TTL - Date.now()) / 36e5)); return h > 24 ? `encore ${Math.ceil(h / 24)} jours` : `encore ${h} h`; };
 const actuSave = f => { ACTU ||= { items: {} }; Object.entries(f.items || {}).forEach(([k, v]) => { if (v === null) delete ACTU.items[k]; else ACTU.items[k] = v; });
   window.RP_SYNC?.actuSet?.(f); };
-const actuMeta = (x, live) => [x.anon ? 'Anonyme' : actuWho(x), fmtAt(x.at), live ? actuLeft(x) : ''].filter(Boolean).map(esc).join(' · ');
-const actuDesc = x => x.desc ? `<p class="actu-desc">${esc(x.desc)}</p>` : '';
-// Bandeau : les titres défilent en boucle (position calée sur l'heure, pour ne pas repartir du début à chaque mise à jour de l'écran).
-// Toucher un titre déploie sa description sous le bandeau.
+const actuMeta = x => [x.anon ? 'Anonyme' : actuWho(x), fmtAt(x.at)].filter(Boolean).map(esc).join(' · ');
+// L'actualité à la une, présentée comme une coupure de journal ; les autres titres dessous. Toucher un titre le met à la une.
 function actuBandHtml() {
   const L = actuLive(); if (!L.length) return '';
-  const item = ([id, x], tab = true) => `<button type="button" class="actu-item${x.desc ? ' more' : ''}${actuView.open === id ? ' on' : ''}" data-actu-open="${id}"${tab ? '' : ' tabindex="-1"'}>${esc(actuTitle(x))}${actuWho(x) ? ` <small>— ${esc(actuWho(x))}</small>` : ''}${x.desc ? ' <span class="actu-more" aria-hidden="true">▾</span>' : ''}</button>`;
-  const line = tab => L.map(e => item(e, tab)).join('<span class="actu-sep" aria-hidden="true">✦</span>') + '<span class="actu-sep" aria-hidden="true">✦</span>';
-  const len = L.reduce((a, [, x]) => a + actuTitle(x).length + 14, 0), d = Math.max(18, Math.round(len * .28));
-  const open = L.find(([id]) => id === actuView.open);
-  return `<section class="actu-band-wrap"><div class="actu-band" aria-label="Actualités">
-    <button type="button" class="actu-label" data-go="actualites" aria-label="Actualités">${icon('flag')}<span>Actualités</span></button>
-    <div class="actu-track"><div class="actu-run${open ? ' paused' : ''}" style="--d:${d}s;animation-delay:-${((Date.now() / 1000) % d).toFixed(2)}s">
-      <div class="actu-line">${line(true)}</div><div class="actu-line" aria-hidden="true">${line(false)}</div></div></div>
-    <div class="actu-list">${L.map(e => item(e)).join('')}</div></div>
-    ${open ? `<div class="actu-open" aria-live="polite"><div class="actu-open-top"><b>${esc(actuTitle(open[1]))}</b>
-        <button type="button" class="link small ico-btn" data-actu-open="${open[0]}" title="Refermer" aria-label="Refermer">×</button></div>
-      ${actuDesc(open[1]) || '<p class="reserved">Pas de détail pour cette actualité.</p>'}<small>${actuMeta(open[1], true)}</small></div>` : ''}
-  </section>`;
+  const lead = L.find(([id]) => id === actuView.open) || L[0], x = lead[1], rest = L.filter(e => e !== lead).slice(0, 3);
+  return `<section class="gaz" aria-label="Actualités"><div class="gaz-top"><span>${fmtDay(rpDay)}</span><b>Actualités</b><span lang="ja" aria-hidden="true">瓦版</span></div>
+    ${actuArticle(lead, true)}
+    ${rest.length ? `<ul class="gaz-rest">${rest.map(([id, y]) => `<li><button type="button" data-actu-open="${id}"><b>${esc(actuTitle(y))}</b><small>${actuMeta(y)}</small></button></li>`).join('')}</ul>` : ''}
+    <button type="button" class="gaz-all" data-go="actualites">${actuLong(x) ? 'Lire la suite' : 'Ouvrir le journal'}${L.length > 1 ? ` (${L.length} articles)` : ''}</button></section>`;
 }
-const actuLineHtml = ([id, x], live) => `<li><details class="actu-li"${actuView.open === id ? ' open' : ''} data-actu-fold="${id}"><summary><span class="actu-sum"><b>${esc(actuTitle(x))}</b><small>${actuMeta(x, live)}</small></span>${x.desc ? '<span class="actu-more" aria-hidden="true">▾</span>' : ''}</summary>
-    ${actuDesc(x)}
-    ${(x.p === me || isAdminMe()) ? actuView.del === id ? `<p class="proj-confirm"><span>Retirer cette actualité ?</span><button type="button" class="link small danger" data-actu-del-ok="${id}">Retirer</button><button type="button" class="link small" data-actu-del-no>Annuler</button></p>`
-      : `<button type="button" class="link small actu-del" data-actu-del="${id}">${icon('trash')}Retirer</button>` : ''}</details></li>`;
+const actuArticle = ([id, x], cut) => { const P = (x.desc || '').split(/\n+/).filter(Boolean), long = cut && actuLong(x);
+  return `<article class="gaz-art"><h2>${esc(actuTitle(x))}</h2><p class="gaz-by">${x.anon ? 'Source anonyme' : 'Rapporté par ' + esc(actuWho(x))} · ${fmtAt(x.at)}</p>
+    ${P.length ? `<div class="gaz-txt${long ? ' cut' : ''}${(x.desc || '').length > 160 ? ' cols' : ''}">${P.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}</article>`; };
+const actuLong = x => (x.desc || '').length > 260;
+const actuCan = x => x.p === me || isAdminMe() || isMjMe();
+const actuPaper = ([id, x]) => `<li class="gaz${x.arch ? ' old' : ''}">${actuArticle([id, x])}
+    ${actuCan(x) ? `<div class="gaz-tools">${actuView.del === id ? `<span>Supprimer cette actualité ?</span><button type="button" data-actu-del-ok="${id}">Supprimer</button><button type="button" data-actu-del-no>Annuler</button>`
+      : `<button type="button" data-actu-arch="${id}">${x.arch ? 'Remettre à la une' : 'Archiver'}</button><button type="button" data-actu-del="${id}">Supprimer</button>`}</div>` : ''}</li>`;
 function renderActus() {
   root.className = 't-yokai';
   const L = actuLive(), O = actuOld(), mine = C.filter(c => playerOf(c.id) === me), pick = actuView.char === '__anon' || mine.some(c => c.id === actuView.char) ? actuView.char : '';
@@ -1397,7 +1376,7 @@ function renderActus() {
     <p class="ev-back"><button type="button" class="link" data-go="home">‹ Compendium</button></p>
     <header><p class="kicker">${APP_NAME}</p><h1>Actualités</h1></header>
     <section class="actu-page">
-      <p class="reserved">Un fait divers, une rumeur, une annonce : tout le monde peut publier. Le titre défile en haut du Compendium pendant 3 jours ; on le touche pour lire les détails. Ensuite, l'actualité rejoint les archives.</p>
+      <p class="reserved">Un fait divers, une rumeur, une annonce : tout le monde peut publier. L'article paraît en haut du Compendium et y reste jusqu'à ce que son auteur ou un MJ l'archive.</p>
       <div class="actu-form">
         <input type="text" id="actu-title" maxlength="90" placeholder="Titre : Incendie dans le quartier voisin…" aria-label="Titre de l'actualité">
         <textarea id="actu-desc" maxlength="1200" rows="3" placeholder="Description et détails (facultatif)" aria-label="Description"></textarea>
@@ -1405,32 +1384,30 @@ function renderActus() {
           <button type="button" class="btn" id="actu-add">${icon('plus')}Publier</button></div>
         ${actuView.msg ? `<p class="reserved" aria-live="polite">${esc(actuView.msg)}</p>` : ''}
       </div>
-      <h2>${icon('flag')}En ce moment${L.length ? ` <span class="badge">${L.length}</span>` : ''}</h2>
-      ${L.length ? `<ul class="actu-ul">${L.map(x => actuLineHtml(x, true)).join('')}</ul>` : '<p class="reserved">Aucune actualité en ce moment : le bandeau est caché sur l\'accueil.</p>'}
-      ${O.length ? `<details class="ev-new actu-arch"><summary>${icon('clock')}Archives (${O.length})</summary><ul class="actu-ul">${O.map(x => actuLineHtml(x, false)).join('')}</ul></details>` : ''}
+      <h2>${icon('flag')}À la une${L.length ? ` <span class="badge">${L.length}</span>` : ''}</h2>
+      ${L.length ? `<ul class="gaz-ul">${L.map(actuPaper).join('')}</ul>` : '<p class="reserved">Aucune actualité en ce moment : le journal est caché sur le Compendium.</p>'}
+      ${O.length ? `<details class="ev-new actu-arch"><summary>${icon('clock')}Archives (${O.length})</summary><ul class="gaz-ul">${O.map(actuPaper).join('')}</ul></details>` : ''}
     </section>`;
 }
 const actuRefresh = () => { const y = window.scrollY, h = fullH(); current === 'actualites' ? renderActus() : current === 'home' ? renderHome() : null; holdHeight(h); window.scrollTo({ top: y }); holdPlace(null, y); };
 document.addEventListener('change', e => { if (e.target.id === 'actu-char') actuView.char = e.target.value; });
-document.addEventListener('toggle', e => { const d = e.target; if (!d.dataset?.actuFold) return; if (d.open) actuView.open = d.dataset.actuFold; else if (actuView.open === d.dataset.actuFold) actuView.open = null; }, true);
 document.addEventListener('click', e => {
   const q = s => e.target.closest(s); let b;
-  if ((b = q('[data-actu-open]'))) { const id = b.dataset.actuOpen; actuView.open = actuView.open === id ? null : id; return actuRefresh(); }
+  if ((b = q('[data-actu-open]'))) { const id = b.dataset.actuOpen; actuView.open = id; return actuRefresh(); }
   if (current !== 'actualites') return;
   if (q('#actu-add')) { const t = document.getElementById('actu-title'), title = t.value.trim().replace(/\s+/g, ' ').slice(0, 90);
     const desc = document.getElementById('actu-desc').value.trim().replace(/\n{3,}/g, '\n\n').slice(0, 1200);
     if (!title) { actuView.msg = 'Donne d\'abord un titre à l\'actualité.'; return t.focus(); }
     const who = document.getElementById('actu-char').value, id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     const old = actuOld().slice(ACTU_KEEP);   // on ne garde que les 300 dernières archives
-    actuSave({ items: { [id]: { title, desc, ...(who && who !== '__anon' ? { c: who } : {}), anon: who === '__anon', p: me, at: Date.now() }, ...Object.fromEntries(old.map(([k]) => [k, null])) } });
-    actuView.msg = `C'est en ligne${who === '__anon' ? ', sans nom' : ''} : l'actualité défile en haut du Compendium pendant 3 jours.`; return actuRefresh(); }
+    actuView.open = null; actuSave({ items: { [id]: { title, desc, ...(who && who !== '__anon' ? { c: who } : {}), anon: who === '__anon', p: me, at: Date.now() }, ...Object.fromEntries(old.map(([k]) => [k, null])) } });
+    actuView.msg = `C'est en ligne${who === '__anon' ? ', sans nom' : ''} : l'article est à la une du Compendium.`; return actuRefresh(); }
+  if ((b = q('[data-actu-arch]'))) { const k = b.dataset.actuArch, x = ACTU?.items?.[k]; if (x && actuCan(x)) actuSave({ items: { [k]: { ...x, arch: x.arch ? null : Date.now(), une: x.arch ? Date.now() : x.une || null } } }); return actuRefresh(); }
   if ((b = q('[data-actu-del]'))) { actuView.del = b.dataset.actuDel; return actuRefresh(); }
   if (q('[data-actu-del-no]')) { actuView.del = null; return actuRefresh(); }
-  if ((b = q('[data-actu-del-ok]'))) { const x = ACTU?.items?.[b.dataset.actuDelOk]; if (x && (x.p === me || isAdminMe())) actuSave({ items: { [b.dataset.actuDelOk]: null } }); actuView.del = null; return actuRefresh(); }
+  if ((b = q('[data-actu-del-ok]'))) { const x = ACTU?.items?.[b.dataset.actuDelOk]; if (x && actuCan(x)) actuSave({ items: { [b.dataset.actuDelOk]: null } }); actuView.del = null; return actuRefresh(); }
 });
 document.addEventListener('keydown', e => { if (e.target.id === 'actu-title' && e.key === 'Enter') { e.preventDefault(); document.getElementById('actu-desc')?.focus(); } });
-// Une nouvelle qui arrive à ses 3 jours disparaît du bandeau sans attendre une mise à jour.
-setInterval(() => { if (current === 'home' && !!document.querySelector('.actu-band') !== !!actuLive().length) actuRefresh(); }, 60e3);
 
 const fmtAt = ms => fmtDay(new Date(ms));
 // ---------- Historique chargé à la demande (liens, recherche) ----------
@@ -3658,15 +3635,14 @@ const FX_CITY = PLACE_CLIMATE['Kugane'];
 const fxKind = () => {
   if (window.FX_FORCE !== undefined) return window.FX_FORCE;   // tests : forcer un temps
   const w = cityWeather(FX_CITY, tempAt(FX_CITY, rpDay)), k = Object.keys(W).find(x => W[x] === w);
-  const h = new Date().getHours(), night = h >= 21 || h < 6;
-  return { snow:'snow', blizzard:'blizzard', rain:'rain', thunder:'storm', wind:'wind', gales:'wind', fog:'fog' }[k] || (night && (k === 'clear' || k === 'fair') ? 'fireflies' : null);
+  return { snow:'snow', blizzard:'blizzard', rain:'rain', thunder:'storm', wind:'wind', gales:'wind', fog:'fog' }[k] || null;
 };
 const FX_PREF = 'rp-anim-meteo';
 const fxWanted = () => { try { return localStorage.getItem(FX_PREF) !== 'off'; } catch { return true; } };
 const fxReduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 const FX = { canvas: null, ctx: null, parts: [], kind: null, raf: 0, last: 0, flash: 0, nextBolt: 0 };
 const rnd = (a, b) => a + Math.random() * (b - a);
-const FX_COUNT = { snow: 32, blizzard: 40, rain: 38, storm: 40, wind: 14, fog: 6, fireflies: 14 };
+const FX_COUNT = { snow: 32, blizzard: 40, rain: 38, storm: 40, wind: 14, fog: 6 };
 const fxSpawn = (k, w, h, anywhere) => {
   const y0 = anywhere ? rnd(0, h) : -20;
   if (k === 'snow') return { x: rnd(0, w), y: y0, r: rnd(1.2, 2.8), vy: rnd(12, 26), drift: rnd(0, 6.3), sway: rnd(8, 20), a: rnd(.35, .7) };
@@ -3674,7 +3650,6 @@ const fxSpawn = (k, w, h, anywhere) => {
   if (k === 'rain' || k === 'storm') return { x: anywhere ? rnd(0, w) : rnd(-w * .2, w), y: y0, len: rnd(9, 16), vy: rnd(260, 380), vx: 55, a: rnd(.18, .35) };
   if (k === 'wind') return { x: anywhere ? rnd(0, w) : -30, y: rnd(0, h), len: rnd(6, 14), vx: rnd(90, 170), wob: rnd(0, 6.3), rot: rnd(-.5, .5), a: rnd(.25, .5), grass: Math.random() < .5 };
   if (k === 'fog') return { x: anywhere ? rnd(-w * .3, w) : -w * .6, y: rnd(h * .1, h * .9), rx: rnd(w * .35, w * .7), ry: rnd(50, 110), vx: rnd(6, 14), a: rnd(.1, .16) };
-  if (k === 'fireflies') return { x: rnd(0, w), y: rnd(h * .2, h), r: rnd(1.4, 2.4), t: rnd(0, 6.3), sp: rnd(.6, 1.4), vx: rnd(-8, 8), vy: rnd(-6, 6) };
 };
 const fxView = () => document.getElementById('view');
 const fxStop = () => { cancelAnimationFrame(FX.raf); FX.raf = 0; };
@@ -3690,7 +3665,7 @@ const fxFrame = now => {
   const dt = Math.min(.05, (now - (FX.last || now)) / 1000); FX.last = now;
   const c = FX.ctx, k = FX.kind; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
   while (FX.parts.length < FX_COUNT[k]) FX.parts.push(fxSpawn(k, w, h, true));
-  const gold = '201,174,143', cream = '236,227,214', ember = '185,120,90';
+  const gold = '143,230,222', cream = '226,244,242', ember = '95,179,173';
   for (let i = 0; i < FX.parts.length; i++) {
     const p = FX.parts[i]; let gone = false;
     if (k === 'snow') { p.y += p.vy * dt; p.drift += dt * .8; const x = p.x + Math.sin(p.drift) * p.sway;
@@ -3705,12 +3680,7 @@ const fxFrame = now => {
     else if (k === 'fog') { p.x += p.vx * dt;
       const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.rx); g.addColorStop(0, `rgba(${cream},${p.a})`); g.addColorStop(1, `rgba(${cream},0)`);
       c.fillStyle = g; c.save(); c.translate(p.x, p.y); c.scale(1, p.ry / p.rx); c.translate(-p.x, -p.y); c.beginPath(); c.arc(p.x, p.y, p.rx, 0, 6.3); c.fill(); c.restore(); gone = p.x - p.rx > w; }
-    else if (k === 'fireflies') { p.t += dt * p.sp; p.x += (p.vx + Math.sin(p.t * 1.3) * 6) * dt; p.y += (p.vy + Math.cos(p.t) * 5) * dt;
-      const a = .25 + .55 * Math.max(0, Math.sin(p.t * 2)); const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
-      g.addColorStop(0, `rgba(232,200,122,${a})`); g.addColorStop(1, 'rgba(232,200,122,0)'); c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, p.r * 5, 0, 6.3); c.fill();
-      c.fillStyle = `rgba(250,226,160,${Math.min(1, a + .25)})`; c.beginPath(); c.arc(p.x, p.y, p.r * .7, 0, 6.3); c.fill();
-      gone = p.x < -20 || p.x > w + 20 || p.y < -20 || p.y > h + 20; }
-    if (gone) FX.parts[i] = fxSpawn(k, w, h, k === 'fireflies');
+    if (gone) FX.parts[i] = fxSpawn(k, w, h, false);
   }
   // Orage : un éclair discret de temps en temps (léger voile clair, jamais de flash vif).
   if (k === 'storm') {
@@ -3728,11 +3698,83 @@ const fxStart = () => {
   view.classList.add('fx-on'); view.prepend(FX.canvas);
   if (!FX.raf && !document.hidden) { FX.last = 0; FX.raf = requestAnimationFrame(fxFrame); }
 };
-document.addEventListener('visibilitychange', () => { if (document.hidden) fxStop(); else if (current === 'home') fxStart(); });
-try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => current === 'home' ? fxStart() : fxOff()); } catch {}
+document.addEventListener('visibilitychange', () => { if (document.hidden) fxStop(); else if (current === 'home') { fxStart(); spStart(); } });
+try { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => { if (current === 'home') { fxStart(); spStart(); } }); } catch {}
 document.addEventListener('change', e => { if (e.target.id !== 'fx-toggle') return;
-  try { localStorage.setItem(FX_PREF, e.target.checked ? 'on' : 'off'); } catch {} fxStart(); });
-const fxToggleHtml = () => `<label class="check-inline fx-toggle"><input type="checkbox" id="fx-toggle" ${fxWanted() ? 'checked' : ''} ${fxReduced() ? 'disabled' : ''}> Animation de la météo${fxReduced() ? ' <small>(coupée : l\'appareil demande moins d\'animations)</small>' : ''}</label>`;
+  try { localStorage.setItem(FX_PREF, e.target.checked ? 'on' : 'off'); } catch {} fxStart(); spStart(); });
+const fxToggleHtml = () => `<label class="check-inline fx-toggle"><input type="checkbox" id="fx-toggle" ${fxWanted() ? 'checked' : ''} ${fxReduced() ? 'disabled' : ''}> Animations (esprits et météo)${fxReduced() ? ' <small>(coupée : l\'appareil demande moins d\'animations)</small>' : ''}</label>`;
+
+// ---------- Esprits du Compendium : lueurs, lucioles et silhouettes fantomatiques qui passent dans le fond ----------
+// Un canvas fixe, derrière toute la page (z-index négatif) : aucun clic capté, aucune place prise. Même réglage que l'animation de la météo.
+// 30 images par seconde au plus ; arrêt quand l'appli n'est pas à l'écran, hors de l'accueil, ou si l'appareil demande moins d'animations.
+// Silhouettes tournées vers la droite, dans un cadre de 300 × 150 ; e : œil.
+const SP_FORMS = {
+  renard: { w: 300, h: 150, e: [[243, 56, 2.6]], d: [
+    'M262 66C256 61 252 55 246 50L245 30C239 34 235 38 232 43C228 40 222 34 217 29C215 38 216 45 218 51C208 58 200 60 188 60C166 58 146 52 126 54C110 56 100 64 96 74C92 88 82 98 66 106C58 110 50 116 42 124C40 127 43 129 47 127C58 122 70 119 82 113C90 109 97 106 104 104C98 112 90 118 80 126C77 129 80 132 84 130C98 124 112 114 122 100C140 100 158 98 172 93C182 96 194 100 206 101C218 103 230 106 240 112C243 114 247 111 245 108C238 100 226 95 214 92C222 94 236 95 250 94C254 94 255 90 251 89C238 85 222 84 210 80C218 78 226 76 232 74C242 75 254 72 262 66Z',
+    'M112 60C92 50 74 54 58 46C42 38 28 24 6 26C18 32 22 44 36 54C52 66 76 72 100 74Z',
+    'M108 66C86 66 68 74 50 72C34 70 20 64 2 72C16 74 26 82 42 85C64 88 88 84 104 76Z',
+    'M118 56C102 40 88 38 76 26C66 16 56 4 38 2C48 12 48 26 58 36C72 50 92 58 108 64Z'] },
+  lapin: { w: 220, h: 150, e: [[176, 62, 2.6]], d: [
+    'M196 70C194 60 186 52 176 50C172 36 160 18 142 8C138 6 136 9 138 13C142 28 150 42 160 52C152 34 138 20 122 16C118 15 117 18 119 21C126 36 140 50 154 58C146 64 138 64 128 62C108 56 84 58 68 72C58 82 54 92 46 98C36 104 24 108 14 116C11 119 14 122 18 121C32 118 48 116 60 110C70 116 84 112 94 106C110 108 124 106 136 102C146 108 160 114 176 116C180 116 181 112 178 110C168 106 160 100 154 94C164 98 176 100 188 98C192 97 191 93 188 92C178 90 170 88 166 84C180 86 194 82 196 70Z',
+    'M66 76C58 66 46 68 44 78C43 88 54 94 62 88Z',
+    'M50 92C36 88 26 94 6 90C18 100 32 104 46 102Z'] },
+  carpe: { w: 300, h: 130, e: [[258, 58, 2.6]], d: [
+    'M286 66C276 50 254 42 230 42C200 40 170 44 144 52C122 58 104 62 88 62C96 68 96 72 88 76C108 82 130 86 154 88C186 92 222 92 250 86C268 82 280 76 286 66Z',
+    'M96 66C76 54 60 34 30 22C18 18 10 20 2 16C14 34 30 48 44 60C36 68 18 84 8 110C24 104 38 102 50 94C68 84 82 76 96 70Z',
+    'M196 44C184 26 162 16 136 16C146 28 150 40 156 50Z','M222 86C214 104 196 116 172 120C182 108 186 98 188 86Z','M156 86C148 98 134 106 118 108C126 98 130 92 132 82Z',
+    'M282 70C290 76 292 84 290 94C286 86 280 80 274 76Z'] },
+  grue: { w: 300, h: 180, e: [[270, 72, 1.8]], d: [
+    'M298 78C288 76 280 72 274 68C266 64 258 68 254 74C244 86 228 90 210 86C190 82 168 84 150 92C134 98 118 102 104 102C122 110 146 114 168 110C190 108 206 102 220 98C238 96 252 90 262 78C272 78 286 80 298 78Z',
+    'M196 92C186 66 164 36 126 16C114 10 100 6 84 6C92 12 98 18 100 24C92 22 84 22 76 24C86 30 94 36 98 42C90 42 84 42 78 46C92 50 102 56 108 62C102 62 98 64 94 68C116 72 138 84 154 98Z',
+    'M180 104C172 122 156 142 130 158C122 162 114 166 104 166C110 160 112 156 112 150C106 152 100 152 94 150C102 144 106 138 108 132C102 132 98 132 92 128C112 124 130 114 144 102Z',
+    'M112 100C82 98 50 104 8 98C6 98 6 101 8 102C48 110 84 110 114 106Z'] },
+};
+const SP = { cv: null, c: null, raf: 0, last: 0, t: 0, flies: [], glows: [], ghosts: [], next: 0, bag: [], img: {} };
+// Silhouette dessinée une fois : contour lumineux, corps translucide qui se dissout vers l'arrière.
+const spSprite = k => SP.img[k] ||= (() => { const f = SP_FORMS[k], s = 1.6, m = 26, cv = document.createElement('canvas'); cv.width = (f.w + m * 2) * s; cv.height = (f.h + m * 2) * s;
+  const c = cv.getContext('2d'); c.scale(s, s); c.translate(m, m); const P = f.d.map(d => new Path2D(d)), body = c.createLinearGradient(0, 0, 0, f.h);
+  body.addColorStop(0, 'rgba(201,255,250,.62)'); body.addColorStop(1, 'rgba(47,158,152,.3)');
+  c.shadowColor = 'rgba(143,230,222,.9)'; c.shadowBlur = 20 * s; c.fillStyle = body;
+  P.forEach((p, i) => { c.globalAlpha = i ? .55 : 1; c.fill(p); }); c.shadowBlur = 5 * s; c.lineWidth = 1.1; c.strokeStyle = 'rgba(226,255,251,.75)'; P.forEach((p, i) => { c.globalAlpha = i ? .5 : 1; c.stroke(p); });
+  c.globalAlpha = 1; c.shadowBlur = 10 * s; c.fillStyle = '#fff'; f.e.forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill(); });
+  c.globalCompositeOperation = 'destination-in'; c.shadowBlur = 0; const g = c.createLinearGradient(-m, 0, f.w * .75, 0); g.addColorStop(0, 'rgba(0,0,0,.12)'); g.addColorStop(1, '#000'); c.fillStyle = g; c.fillRect(-m, -m, f.w + 2 * m, f.h + 2 * m);
+  return cv; })();
+const spGhost = (w, h, k) => { if (!k) { if (!SP.bag.length) SP.bag = Object.keys(SP_FORMS).sort(() => Math.random() - .5); k = SP.bag.pop(); }
+  const f = SP_FORMS[k], size = Math.min(340, Math.max(190, w * .24)) * (k === 'lapin' ? .72 : 1) * rnd(.8, 1.1), dir = Math.random() < .5 ? 1 : -1;
+  return { k, w: size, h: size * f.h / f.w, dir, x: dir > 0 ? -size : w + size, y: rnd(h * .1, h * .78), v: rnd(38, 60) * (k === 'renard' || k === 'lapin' ? 1.35 : 1), t: rnd(0, 6), a: rnd(.8, 1) }; };
+const spLight = (c, x, y, r, a, rgb) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
+const spFrame = now => { const cv = SP.cv;
+  if (!cv?.isConnected || current !== 'home' || document.hidden) { SP.raf = 0; return; }
+  SP.raf = requestAnimationFrame(spFrame); if (now - SP.last < 31) return;
+  const dt = Math.min(.08, (now - (SP.last || now)) / 1000), w = innerWidth, h = innerHeight, dpr = Math.min(1.5, devicePixelRatio || 1), c = SP.c; SP.last = now; SP.t += dt;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); c.globalCompositeOperation = 'lighter';
+  // lueurs : trois nappes très lentes
+  while (SP.glows.length < 3) SP.glows.push({ x: rnd(0, 1), y: rnd(.1, .9), r: rnd(.3, .5), t: rnd(0, 6.3), s: rnd(.05, .11) });
+  for (const g of SP.glows) { const a = SP.t * g.s + g.t; spLight(c, w * (g.x + .16 * Math.sin(a)), h * (g.y + .14 * Math.cos(a * 1.3)), Math.max(w, h) * g.r, .1 + .04 * Math.sin(a * 3), '47,158,152'); }
+  // esprits : la silhouette ondule par tranches, davantage vers la queue
+  if (SP.ghosts.length < (w > 900 ? 3 : 2) && SP.t > SP.next) { SP.ghosts.push(spGhost(w, h)); SP.next = SP.t + rnd(3.5, 8); }
+  SP.ghosts = SP.ghosts.filter(p => { p.x += p.dir * p.v * dt; p.t += dt; const img = spSprite(p.k), jump = p.k === 'renard' || p.k === 'lapin', ph = p.t * (jump ? 2.6 : 1.1);
+    const y = p.y + Math.sin(ph) * (jump ? 16 : 10), edge = Math.min(1, Math.min(p.x + p.w, w - p.x + p.w) / (p.w * 1.2));
+    // tranches de 3 pixels entiers, dessinées à part : aucune couture visible
+    const T = SP.tmp ||= document.createElement('canvas'), W = Math.round(p.w * dpr), H = Math.round(p.h * dpr), m = Math.round(H * .12); T.width = W; T.height = H + 2 * m; const tc = T.getContext('2d');
+    for (let x = 0; x < W; x += 3) { const tail = 1 - x / W; tc.drawImage(img, x / W * img.width, 0, 3 / W * img.width, img.height, x, m + Math.sin(p.t * 3.2 - tail * 4.5) * H * .1 * tail * tail, 3, H); }
+    c.globalAlpha = Math.max(0, edge) * p.a * (.82 + .18 * Math.sin(p.t * 1.7));
+    c.save(); c.translate(p.x + p.w / 2, y); c.scale(p.dir, 1); if (jump) c.rotate(Math.cos(ph) * .09); c.drawImage(T, -p.w / 2, -p.h / 2 - m / dpr, p.w, p.h + 2 * m / dpr); c.restore();
+    if (Math.random() < dt * 3) SP.flies.push({ x: p.x + rnd(p.dir > 0 ? 0 : p.w * .5, p.dir > 0 ? p.w * .5 : p.w), y: y + rnd(-p.h / 3, p.h / 3), r: rnd(.8, 1.6), t: 0, sp: 1.2, vx: -p.dir * rnd(2, 9), vy: rnd(-12, -3), life: rnd(1.5, 3), c: '143,230,222' });
+    return p.dir > 0 ? p.x < w + p.w : p.x > -p.w * 2; });
+  // lucioles, et poussière laissée par les esprits
+  while (SP.flies.filter(p => !p.life).length < (w > 900 ? 26 : 14)) SP.flies.push({ x: rnd(0, w), y: rnd(0, h), r: rnd(1.1, 2.1), t: rnd(0, 6.3), sp: rnd(.4, 1.1), vx: rnd(-9, 9), vy: rnd(-7, 5), c: Math.random() < .6 ? '244,226,150' : '143,230,222' });
+  c.globalAlpha = 1;
+  SP.flies = SP.flies.filter(p => { p.t += dt * p.sp; p.x += (p.vx + Math.sin(p.t * 1.3) * 9) * dt; p.y += (p.vy + Math.cos(p.t) * 7) * dt;
+    const a = p.life ? Math.max(0, 1 - p.t / p.life) * .7 : .1 + .75 * Math.max(0, Math.sin(p.t * 1.6)); spLight(c, p.x, p.y, p.r * 7, a * .55, p.c); c.fillStyle = `rgba(255,252,226,${a})`; c.beginPath(); c.arc(p.x, p.y, p.r * .75, 0, 6.3); c.fill();
+    return (p.life ? p.t < p.life : true) && p.x > -30 && p.x < w + 30 && p.y > -30 && p.y < h + 30; });
+};
+const spOff = () => { cancelAnimationFrame(SP.raf); SP.raf = 0; SP.cv?.remove(); root.classList.remove('esprits'); };
+const spStart = () => { if (current !== 'home' || !fxWanted() || fxReduced()) return spOff();
+  if (!SP.cv) { SP.cv = Object.assign(document.createElement('canvas'), { className: 'sp-fx' }); SP.cv.setAttribute('aria-hidden', 'true'); SP.c = SP.cv.getContext('2d'); }
+  if (!SP.cv.isConnected) document.body.prepend(SP.cv); root.classList.add('esprits');
+  if (!SP.raf && !document.hidden) { SP.last = 0; SP.raf = requestAnimationFrame(spFrame); } };
 
 // ---------- Compte à rebours (accueil) : un nombre de jours qui baisse de 1 à chaque journée RP ----------
 // shared/countdown = { text, end (AAAA-MM-JJ, le jour où il arrive à 0), at, by } ou { off: true } une fois retiré par l'admin.
@@ -3807,7 +3849,7 @@ function renderHome() {
           <span class="state ${s.done || rpPlayed[c.id] ? 'done' : ''}">${s.done ? '✓ Terminé' : rpPlayed[c.id] ? '✓ Jouée en RP' : (s.mood || s.checked.size || s.trip ? 'En cours' : 'À remplir')}</span></button>`; }).join('')}
     </div>
     ${fxToggleHtml()}`;
-  fxStart();
+  fxStart(); spStart();
 }
 
 // Réaffichage sans saut de page : la hauteur est gardée pendant le remplacement, et l'élément touché
@@ -4469,7 +4511,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-yk]'
 
 // Pages du groupe : { id: affichage }. Tout autre identifiant est celui d'un personnage.
 const PAGES = { home: renderHome, journal: renderJournal, profils: renderProfils, events: renderEvents, actualites: renderActus, enquetes: renderProjects, liens: renderLinks, search: renderSearch };
-function go(id, keep) { if (!keep) ykView.id = null; resetSpacer(); lastPage = null; current = id; renderNav(); if (id !== 'home') fxOff(); PAGES[id] ? PAGES[id]() : renderChar(id); window.scrollTo({ top:0 }); }
+function go(id, keep) { if (!keep) ykView.id = null; resetSpacer(); lastPage = null; current = id; renderNav(); if (id !== 'home') { fxOff(); spOff(); } PAGES[id] ? PAGES[id]() : renderChar(id); window.scrollTo({ top:0 }); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-wrap-open]'); if (!b) return;
