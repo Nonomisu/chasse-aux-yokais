@@ -1,0 +1,579 @@
+// Iloh Khurdan — connexion Google et synchronisation avec Firestore.
+// app.js (chargé avant) expose window.RP_APP ; ce module charge les données, lance l'appli,
+// enregistre les changements et applique ceux des autres joueurs en direct.
+import { firebaseConfig, FIREBASE_SDK } from './firebase-config.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut }
+  from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js';
+import { initializeFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, onSnapshot,
+  FieldPath, deleteField, serverTimestamp, runTransaction } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js';
+
+void FIREBASE_SDK;
+const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const A = window.RP_APP;
+const $ = id => document.getElementById(id);
+const fb = initializeApp(firebaseConfig);
+const auth = getAuth(fb);
+const db = initializeFirestore(fb, { ignoreUndefinedProperties: true });
+
+const J = v => JSON.stringify(v ?? null);
+// Texte stable d'une valeur (clés triées) : même résultat d'un lancement à l'autre.
+const stableJ = v => JSON.stringify(v ?? null, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(y => [y, x[y]])) : x);
+const clone = v => v === undefined ? undefined : JSON.parse(J(v));
+const isMap = v => v && typeof v === 'object' && !Array.isArray(v) && !Array.isArray(v.$set) && typeof v.$date !== 'string';
+const ymOf = (y, m) => `${y}-${String(m + 1).padStart(2, '0')}`;
+const prevYm = ym => { const [y, m] = ym.split('-').map(Number); return m === 1 ? ymOf(y - 1, 11) : ymOf(y, m - 2); };
+const rpIso = () => { const d = new Date(Date.now() - 5 * 3600e3); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+const gRef = doc(db, 'shared', 'global');
+const dRef = doc(db, 'shared', 'day-' + A.iso);
+const monthRef = (id, ym) => doc(db, 'days', id, 'months', ym);
+// Compléments Iloh des fiches recopiées de Journée RP (personnages présents, activités communes) : à part, jamais écrasés.
+const extrasRef = (id, ym) => doc(db, 'extras', id, 'months', ym);
+const EXTRA = {}, RAWM = {};   // mois en cours : compléments et mois bruts (tels que recopiés) des fiches recopiées
+const mergedMonth = (id, raw, ex) => { const out = { ...(raw || {}) }; Object.entries(ex || {}).forEach(([d, x]) => { out[d] = A.mergeExtra(id, raw?.[d], x); }); return out; };
+const ficheRef = (id, k) => doc(db, 'days', id, 'months', k ? 'fiche~' + k : 'fiche');
+const fichesOn = new Set();
+const charRef = id => doc(db, 'characters', id);
+const todayRef = id => doc(db, 'today', id);
+// Espace privé d'un couple : couples/{couple}, puis months/{AAAA-MM} (un champ par jour) et state/main.
+const coupleRef = cid => doc(db, 'couples', cid);
+const coupleMonthRef = (cid, ym) => doc(db, 'couples', cid, 'months', ym);
+const coupleStateRef = cid => doc(db, 'couples', cid, 'state', 'main');
+// Notifications push : clé publique VAPID du service du VPS (la clé privée reste sur le VPS).
+// Clé propre à Iloh Khurdan (~/secrets/iloh-vapid.json sur le VPS, service iloh-notifs).
+const VAPID_PUBLIC = 'BISJ56MxcuAx2cLBCjqkmm6AUjosL0aLNe-2wCAeb1739mO_BZr4aiZny6tpm6XKCWdlGGa5FmoDiLTQOl_jDp8';
+const pushSupported = () => !!VAPID_PUBLIC && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const swReg = pushSupported() ? navigator.serviceWorker.register('sw.js').catch(e => { console.error(e); return null; }) : Promise.resolve(null);
+const b64u = s => { const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+const subRef = async endpoint => doc(db, 'pushSubs', me, 'subs', (await sha256(endpoint)).slice(0, 40));
+const wrapsRef = y => doc(db, 'shared', 'wraps-' + y);
+// Réservation par appareil (et non par joueur) : le PC et l'iPhone (ou deux onglets) d'un même joueur ne peuvent plus envoyer la même fiche en double.
+const DEVICE = (() => { try { let d = sessionStorage.getItem('rp-device'); if (!d) sessionStorage.setItem('rp-device', d = Math.random().toString(36).slice(2, 10)); return d; } catch { return Math.random().toString(36).slice(2, 10); } })();
+const claimer = () => me + ':' + DEVICE;
+const recapsRef = () => doc(db, 'shared', 'recaps-' + A.iso);
+const evRef = doc(db, 'shared', 'events');
+// Projets de l'Iloh : un seul document, une entrée par projet.
+const prRef = doc(db, 'shared', 'projects');
+const potRef = doc(db, 'shared', 'potions'), invRef = doc(db, 'shared', 'inventaires');
+const chRef = doc(db, 'shared', 'chasse');
+const stRef = doc(db, 'shared', 'steppe');
+// Naadam (course de chevaux) : shared/selle-AAAA-MM = { jour: { personnage: heure de la première saisie } }.
+// Le premier enregistrement gagne : une saisie plus tardive (autre appareil, retouche) ne change jamais l'heure.
+const selleDone = new Set();
+const selleMark = id => runTransaction(db, async tx => {
+  const ref = doc(db, 'shared', 'selle-' + A.ym), s = await tx.get(ref);
+  if (s.data()?.[A.day]?.[id]) return;
+  tx.set(ref, { [A.day]: { [id]: Date.now() } }, { merge: true });
+}).catch(() => {});
+// Registres de chasse : un document par mois depuis le nouveau système (novembre 2026).
+const ledgerMonths = ym => { const out = []; let [y, m] = [2026, 11]; const [Y, M] = ym.split('-').map(Number); while (y < Y || (y === Y && m <= M)) { out.push(`${y}-${String(m).padStart(2, '0')}`); if (++m > 12) { m = 1; y++; } } return out; };
+// null → champ supprimé (fusion profonde).
+const potDel = v => v === null ? deleteField() : v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, potDel(x)])) : v;
+// Tableau de l'iloh (public) ; la boîte aux lettres (privée) est la collection « mailbox ».
+const boardRef = doc(db, 'shared', 'board');
+const cornesRef = doc(db, 'shared', 'cornes');   // messages de la corne archivés, par joueur
+const ilohRef = doc(db, 'shared', 'iloh');   // carte de l'Iloh : invités des yourtes (guests)   // événements du groupe : un champ par événement
+const newsRef = key => doc(db, 'news', String(key).replace(/\//g, '_'));
+
+let me = null, started = false, timer = null, base = null, viewAs = null;
+// Copie de test (test/index.html) : même base, mais rien n'y est jamais enregistré ni envoyé.
+const TEST_COPY = !!window.RP_TEST_COPY, noWrites = TEST_COPY;
+const loaded = new Set();               // mois déjà chargés (AAAA-MM)
+const seenToday = {};                   // dernière version distante de la journée du jour, par personnage
+const seenCouple = {};                  // idem pour la journée de chaque couple
+
+// ---------------------------------------------------------------- écran de connexion
+const login = (msg, { button = true, logout = false, err = false } = {}) => {
+  $('login').hidden = false;
+  $('login-msg').textContent = msg; $('login-msg').className = err ? 'err' : '';
+  $('login-btn').hidden = !button; $('logout-btn').hidden = !logout;
+};
+$('login-btn').addEventListener('click', async () => {
+  const p = new GoogleAuthProvider();
+  try { await signInWithPopup(auth, p); }
+  catch (e) {
+    if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/cancelled-popup-request'].includes(e.code)) return signInWithRedirect(auth, p);
+    if (e.code !== 'auth/popup-closed-by-user') login('Connexion impossible : ' + (e.message || e.code), { err: true });
+  }
+});
+$('logout-btn').addEventListener('click', () => signOut(auth));
+getRedirectResult(auth).catch(e => login('Connexion impossible : ' + (e.message || e.code), { err: true }));
+
+// ---------------------------------------------------------------- indicateur d'enregistrement
+let stateTimer = null;
+const showState = (txt, err = false) => {
+  const el = $('sync-state'); el.textContent = txt; el.className = 'sync-state on' + (err ? ' err' : '');
+  clearTimeout(stateTimer); if (!err) stateTimer = setTimeout(() => el.className = 'sync-state', 1600);
+};
+const report = e => { console.error(e); showState(e?.code === 'permission-denied' ? 'Non autorisé' : 'Non enregistré — vérifie la connexion', true); };
+
+// ---------------------------------------------------------------- API utilisée par app.js
+window.RP_SYNC = {
+  signOut: async () => { await flush(); await signOut(auth); location.reload(); },
+  dropNews: keys => { if (!started || noWrites) return; keys.forEach(k => { base?.news.delete(k); deleteDoc(newsRef(k)).catch(report); }); },
+  hasMonth: (y, m) => loaded.has(ymOf(y, m)),
+  loadMonth: (y, m) => loadMonth(ymOf(y, m)),
+  save: () => schedule(),
+  saveNow: () => flush(),
+  // Nuit précédente : complète la journée d'hier (même nuit) sur la fiche du personnage.
+  patchPast: (id, d, patch) => {
+    if (noWrites) return;
+    if (!A.owned().includes(id)) return;
+    const ym = ymOf(d.getFullYear(), d.getMonth());
+    setDoc(monthRef(id, ym), { [String(d.getDate())]: JSON.parse(J(patch)) }, { merge: true }).catch(report);
+  },
+  // Nuit précédente, partie « nuit chaude » : dans l'espace du couple.
+  patchPastNight: (id, d, night) => {
+    if (noWrites) return;
+    const k = A.myCouples().find(x => x.chars.includes(id)); if (!k) return;
+    const ym = ymOf(d.getFullYear(), d.getMonth());
+    setDoc(coupleMonthRef(k.id, ym), { [String(d.getDate())]: { nights: { [id]: JSON.parse(J(night)) } } }, { merge: true }).catch(report);
+  },
+  // Administration (admin seulement, garanti par les règles) : accès des joueurs.
+  listAccess: async () => (await getDocs(collection(db, 'access'))).docs.map(x => ({ email: x.id, ...x.data() })),
+  invite: async (email, p) => {
+    await setDoc(doc(db, 'access', email), { player: p.id, role: 'joueur', invitedAt: serverTimestamp() });
+    await setDoc(doc(db, 'players', p.id), { name: p.name, color: p.color, role: p.admin ? 'admin' : 'joueur' }, { merge: true });
+  },
+  // Droit de MJ d'un joueur (players/{id}, écrit par l'admin seulement).
+  setMj: (p, on) => noWrites ? Promise.resolve() : setDoc(doc(db, 'players', p), { mj: on }, { merge: true }),
+  revoke: email => deleteDoc(doc(db, 'access', email)),
+  // Webhook Discord (salon commun) : rangé dans Firestore, lisible par les joueurs, modifiable par l'admin ; jamais dans le code.
+  saveRequest: (id, r) => noWrites ? Promise.resolve() : setDoc(doc(db, 'requests', id), r).catch(report),
+  updateRequest: (id, patch) => noWrites ? Promise.resolve() : updateDoc(doc(db, 'requests', id), patch).catch(report),
+  deleteRequest: id => noWrites ? Promise.resolve() : deleteDoc(doc(db, 'requests', id)).catch(report),
+  // Inscription d'un personnage à un événement (champ par champ : deux inscriptions simultanées ne s'écrasent pas).
+  setGoing: (evId, cid, player) => noWrites ? Promise.resolve() : updateDoc(evRef, new FieldPath(evId, 'going', cid), player || deleteField()).catch(report),
+  // Nouvelle créée une seule fois (même clé depuis plusieurs appareils) : si elle existe déjà, l'écriture est refusée, sans erreur affichée.
+  newsOnce: (key, n) => noWrites ? Promise.resolve() : setDoc(newsRef(key), { ...n, key, read: false, from: me, createdAt: serverTimestamp() }).catch(() => {}),
+  saveIloh: d => noWrites ? Promise.resolve() : setDoc(ilohRef, d, { merge: true }).catch(report),
+  // Projets : création ou suppression d'un projet entier ; modification et participations champ par champ (rien ne s'écrase).
+  // « J'y participe aussi » (collection « joins » : demandes du jour pour se joindre à l'activité d'une autre fiche).
+  saveJoin: (id, j) => noWrites ? Promise.resolve() : setDoc(doc(db, 'joins', id), j).catch(report),
+  updateJoin: (id, patch) => noWrites ? Promise.resolve() : updateDoc(doc(db, 'joins', id), patch).catch(report),
+  deleteJoin: id => noWrites ? Promise.resolve() : deleteDoc(doc(db, 'joins', id)).catch(report),
+  // Shagaï d'Henbilee (collection privée « shagai » : le joueur d'Henbilee et celui qui demande).
+  saveShagai: (id, d) => noWrites ? Promise.resolve() : setDoc(doc(db, 'shagai', id), d).catch(report),
+  updateShagai: (id, patch) => noWrites ? Promise.resolve() : updateDoc(doc(db, 'shagai', id), patch).catch(report),
+  deleteShagai: id => noWrites ? Promise.resolve() : deleteDoc(doc(db, 'shagai', id)).catch(report),
+  saveMail: (id, m) => noWrites ? Promise.resolve() : setDoc(doc(db, 'mailbox', id), m).catch(report),
+  updateMail: (id, patch) => noWrites ? Promise.resolve() : updateDoc(doc(db, 'mailbox', id), patch).catch(report),
+  deleteMail: id => noWrites ? Promise.resolve() : deleteDoc(doc(db, 'mailbox', id)).catch(report),
+  saveBoardNote: (id, n) => noWrites ? Promise.resolve() : setDoc(boardRef, { notes: { [id]: n === null ? deleteField() : n } }, { merge: true }).catch(report),
+  // Archiver une annonce (date) ou la remettre au tableau (null) : seul ce champ change.
+  setNoteArchived: (id, at) => noWrites ? Promise.resolve() : setDoc(boardRef, { notes: { [id]: { archivedAt: at || deleteField() } } }, { merge: true }).catch(report),
+  // Message de la corne archivé (date) ou remis (null) : seulement sa clé, jamais son texte.
+  setHornArchived: (key, at) => noWrites ? Promise.resolve() : setDoc(cornesRef, { [me]: { [key]: at || deleteField() } }, { merge: true }).catch(report),
+  // Capture du jour, à côté de la fiche (document à part : la fiche du mois reste légère).
+  saveShot: (id, img) => noWrites ? Promise.resolve() : (img ? setDoc(doc(db, 'days', id, 'months', A.iso + '~shot'), { img, at: Date.now() })
+    : deleteDoc(doc(db, 'days', id, 'months', A.iso + '~shot'))).catch(report),
+  // Fiche de personnage (onglet « Fiche ») : days/{perso}/months/fiche, et une image par document fiche~{clé}.
+  // Suivie en direct à partir de sa première ouverture ; seules les rubriques modifiées sont écrites.
+  watchFiche: id => { if (!started || fichesOn.has(id)) return; fichesOn.add(id);
+    onSnapshot(ficheRef(id), s => { if (s.metadata.hasPendingWrites) return; A.applyFiche(id, s.exists() ? s.data() : null); },
+      e => { fichesOn.delete(id); report(e); }); },
+  saveFiche: (id, f) => { if (noWrites) return Promise.resolve(); showState('Enregistrement…');
+    return setDoc(ficheRef(id), { ...JSON.parse(J(f)), updatedAt: Date.now() }, { merge: true }).then(() => showState('Enregistré'), report); },
+  loadFicheImg: async (id, k) => (await getDoc(ficheRef(id, k))).data()?.img || null,
+  saveFicheImg: (id, k, img) => noWrites ? Promise.resolve() : (img ? setDoc(ficheRef(id, k), { img, at: Date.now() }) : deleteDoc(ficheRef(id, k)))
+    .then(() => true, e => { report(e); return false; }),
+  setCountdown: c => noWrites ? Promise.resolve() : setDoc(doc(db, 'shared', 'countdown'), c).catch(report),
+  setBoardMsg: id => noWrites ? Promise.resolve() : setDoc(boardRef, { discordMsg: id }, { merge: true }).catch(report),
+  saveProject: (id, p) => noWrites ? Promise.resolve() : setDoc(prRef, { [id]: p === null ? deleteField() : p }, { merge: true }).catch(report),
+  saveProjectFields: (id, f) => noWrites ? Promise.resolve() : updateDoc(prRef, ...Object.entries(f).flatMap(([k, v]) => [new FieldPath(id, k), v])).catch(report),
+  // Potions de Cheyenne : écriture fusionnée ; une prise vérifie le stock au moment d'écrire (deux joueurs ne prennent pas la dernière).
+  // Maître de chasse et registre des chasses (même résumé calculé sur tous les appareils : réécrire ne crée pas de doublon).
+  // Nouvelles de la steppe (bandeau de l'accueil) : null retire une nouvelle.
+  steppeSet: f => noWrites ? Promise.resolve() : setDoc(stRef, potDel(f), { merge: true }).catch(report),
+  huntSet: f => noWrites ? Promise.resolve() : setDoc(chRef, potDel(f), { merge: true }).catch(report),
+  huntLedger: (ym, id, d, sum) => noWrites ? Promise.resolve() : setDoc(doc(db, 'shared', 'chasse-' + ym), { [id]: { [d]: sum === null ? deleteField() : sum } }, { merge: true }).catch(report),
+  potSet: f => noWrites ? Promise.resolve() : setDoc(potRef, potDel(f), { merge: true }).catch(report),
+  potTake: (pot, lid, entry, init, back) => noWrites ? Promise.resolve(true) : runTransaction(db, async tx => {
+    const s = await tx.get(potRef), d = s.exists() ? s.data() : init, n = +(d?.stock?.[pot]) || 0, num = entry.n || 1; if (n < num) return false;
+    // Rangée dans l'inventaire du personnage, dans la même écriture ; jamais touché : on part de l'ancienne liste de sa fiche.
+    const k = 'p_' + pot, had = (await tx.get(invRef)).data()?.[entry.c]?.items?.[k], base = had ? (had.x ? {} : had) : A.invSeed((await tx.get(ficheRef(entry.c))).data())[k] || {};
+    tx.set(invRef, { [entry.c]: { items: { [k]: { n: A.potName(pot), at: entry.at, ...base, pot, q: Math.min(999, (+base.q || 0) + num), u: Math.max(0, (+base.u || 0) - (back ? num : 0)), x: deleteField() } } } }, { merge: true });
+    tx.set(potRef, s.exists() ? { stock: { [pot]: n - num }, log: { [lid]: entry } } : { ...init, stock: { ...init.stock, [pot]: n - num }, log: { [lid]: entry } }, { merge: true });
+    return true; }).catch(e => { report(e); return false; }),
+  // Inventaires (shared/inventaires) : champ par champ, null supprime ; l'usage noté par le MJ relit la quantité au moment d'écrire.
+  invSet: f => noWrites ? Promise.resolve() : setDoc(invRef, potDel(f), { merge: true }).catch(report),
+  invUse: (id, k, delta, item, last) => noWrites ? Promise.resolve(true) : runTransaction(db, async tx => {
+    const had = (await tx.get(invRef)).data()?.[id]?.items?.[k], q = (had ? (had.x ? 0 : +had.q || 0) : item.q) + delta, u = +(had || item).u || 0; if (had?.x || q < 0 || delta > 0 && !u) return false;
+    tx.set(invRef, { [id]: { items: { [k]: { ...item, ...had, q: Math.min(999, q), u: Math.max(0, u - delta) } }, last: last || deleteField() } }, { merge: true });
+    return true; }).catch(e => { report(e); return false; }),
+  setContrib: (id, k, c) => noWrites ? Promise.resolve() : updateDoc(prRef, new FieldPath(id, 'contrib', k), c || deleteField()).catch(report),
+  // Événement du jour : une action (ou son retrait), un participant — champ par champ.
+  saveEvDayAct: (evId, aid, a) => noWrites ? Promise.resolve() : updateDoc(evRef, new FieldPath(evId, 'acts', aid), a || deleteField()).catch(report),
+  setEvDayWho: (evId, aid, cid, player) => noWrites ? Promise.resolve() : updateDoc(evRef, new FieldPath(evId, 'acts', aid, 'who', cid), player || deleteField()).catch(report),
+  saveEvent: (id, e) => noWrites ? Promise.resolve() : setDoc(evRef, { [id]: e === null ? deleteField() : e }, { merge: true }).catch(report),
+  setWebhook: url => setDoc(doc(db, 'shared', 'discord'), { webhook: url }, { merge: true }),
+  // Toute l'année (pour le wrap) : douze mois, tous personnages.
+  // Wrap de l'Iloh : almanach de l'année (écrit par Nono) et heures de la première saisie de décembre (course du Naadam).
+  battue: (hid, cid, v) => noWrites ? Promise.resolve() : setDoc(doc(db, 'shared', 'battues'), { [hid]: { [cid]: v === null ? deleteField() : v } }, { merge: true }).catch(report),
+  // Fiches de jeu temporaires du MJ (shared/partie) : champ par champ, null supprime.
+  partieSet: f => noWrites ? Promise.resolve() : setDoc(doc(db, 'shared', 'partie'), potDel(f), { merge: true }).catch(report),
+  iwLoad: async y => { const [a, b] = await Promise.all([getDoc(doc(db, 'shared', 'almanach-' + y)), getDoc(doc(db, 'shared', 'selle-' + y + '-12'))]);
+    return { alm: a.data() || {}, selle: b.data() || {} }; },
+  iwAlm: (y, m, v) => noWrites ? Promise.resolve() : setDoc(doc(db, 'shared', 'almanach-' + y), { [m]: v === null ? deleteField() : v }, { merge: true }).catch(report),
+  iwJrp: (y, v) => noWrites ? Promise.resolve() : setDoc(doc(db, 'shared', 'wrapjrp-' + y), v).catch(report),
+  loadYear: y => Promise.all(Array.from({ length: 12 }, (_, m) => ymOf(y, m)).filter(ym => ym <= A.ym).map(loadMonth)),
+  // Wraps du 26 décembre : verrou partagé (shared/wraps-AAAA) pour qu'un seul appareil les envoie.
+  // Renvoie null si c'est déjà fait ou en cours ailleurs ; sinon, les personnages déjà envoyés (reprise).
+  wrapClaim: y => runTransaction(db, async tx => {
+    const ref = wrapsRef(y), s = await tx.get(ref), d = s.data() || {};
+    if (d.done) return null;
+    if (d.claimedAt && Date.now() - d.claimedAt < 10 * 60e3) return null;   // envoi en cours sur un autre appareil
+    tx.set(ref, { claimedBy: me, claimedAt: Date.now() }, { merge: true });
+    return d.sent || {};
+  }),
+  // Signature de la journée telle que recopiée dans la base (et non telle qu'affichée, que l'affichage peut retoucher).
+  entrySig: id => stableJ(seenToday[id]) + (A.shotSig?.(id) || ''),   // la capture du jour compte aussi (republiée quand elle arrive)
+  rawToday: id => RAWM[id]?.[A.day],
+  saveExtra: (id, x) => {
+    EXTRA[id] = { ...(EXTRA[id] || {}), [A.day]: x };
+    const e = mergedMonth(id, RAWM[id], EXTRA[id])[A.day]; seenToday[id] = clone(e); A.applyMonth(id, A.ym, { [A.day]: e }, false);
+    window.RP_DISCORD?.sendMirrors?.();
+    if (noWrites) return Promise.resolve();
+    const ref = extrasRef(id, A.ym);
+    return setDoc(ref, {}, { merge: true }).then(() => updateDoc(ref, new FieldPath(A.day), JSON.parse(J(x)))).catch(report);
+  },
+  // Fiches recopiées de Journée RP : un message Discord par fiche et par journée, envoyé une fois puis mis à jour
+  // seulement quand la fiche change ; verrou partagé par fiche (shared/recaps-AAAA-MM-JJ → { [id]: { msg, sig, claimedBy, claimedAt } }).
+  // Renvoie 'done' si la fiche est déjà envoyée telle quelle, null si un autre appareil l'envoie, sinon { msg, batch }.
+  recapClaim: (id, sig) => runTransaction(db, async tx => {
+    const ref = recapsRef(), d = (await tx.get(ref)).data() || {}, r = d[id] || {};
+    if (r.msg && r.sig === sig) return 'done';
+    if (r.claimedAt && Date.now() - r.claimedAt < 120e3 && r.claimedBy !== claimer()) return null;
+    tx.set(ref, { [id]: { ...r, claimedBy: claimer(), claimedAt: Date.now() } }, { merge: true });
+    return { msg: r.msg || null, batch: d._batch?.msg || null };   // batch : ancien message groupé du jour, à supprimer
+  }),
+  // Juste avant l'envoi : la fiche est-elle toujours réservée par CET appareil ? (un iPhone mis en veille pendant l'envoi
+  // perd sa réservation au bout de 2 min ; un autre appareil a pu l'envoyer entre-temps → on reprend son message.)
+  recapRecheck: id => runTransaction(db, async tx => {
+    const ref = recapsRef(), r = ((await tx.get(ref)).data() || {})[id] || {};
+    if (r.claimedBy !== claimer() && r.claimedAt && Date.now() - r.claimedAt < 120e3) return { lost: true };
+    tx.set(ref, { [id]: { claimedBy: claimer(), claimedAt: Date.now() } }, { merge: true });
+    return { msg: r.msg || null };
+  }),
+  recapSent: (id, sig, msg) => setDoc(recapsRef(), { [id]: { msg, sig, claimedBy: null, claimedAt: 0, sentBy: me, sentAt: Date.now() } }, { merge: true }),
+  recapFailed: id => setDoc(recapsRef(), { [id]: { claimedAt: 0 } }, { merge: true }),
+  recapBatchGone: () => setDoc(recapsRef(), { _batch: { msg: null } }, { merge: true }),
+  wrapSent: (y, id, msg) => setDoc(wrapsRef(y), { sent: { [id]: msg } }, { merge: true }),
+  // Notifications push sur cet appareil : 'unsupported' | 'denied' | 'off' | 'on'
+  pushState: async () => {
+    if (!pushSupported()) return 'unsupported';
+    if (Notification.permission === 'denied') return 'denied';
+    const reg = await swReg; if (!reg) return 'unsupported';
+    return Notification.permission === 'granted' && await reg.pushManager.getSubscription() ? 'on' : 'off';
+  },
+  // À chaque ouverture : l'abonnement de cet appareil est réenregistré (si le service l'avait supprimé), et s'il a disparu
+  // du téléphone alors que l'autorisation est toujours donnée (iOS le fait parfois tout seul), on tente de le recréer sans rien demander.
+  // welcomedAt : pas de nouvelle notification de bienvenue pour une simple réparation.
+  pushHeal: async () => {
+    if (!pushSupported() || Notification.permission !== 'granted') return false;
+    const reg = await swReg; if (!reg) return false;
+    let sub = await reg.pushManager.getSubscription(), healed = false;
+    if (!sub) { try { await navigator.serviceWorker.ready; sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUBLIC) }); healed = true; } catch { return false; } }
+    const j = sub.toJSON();
+    await setDoc(await subRef(j.endpoint), { endpoint: j.endpoint, keys: j.keys, device: navigator.userAgent.slice(0, 200), seenAt: serverTimestamp(), ...(healed ? { welcomedAt: serverTimestamp() } : {}) }, { merge: true }).catch(() => {});
+    return healed;
+  },
+  enablePush: async () => {
+    const perm = await Notification.requestPermission();      // doit partir pendant le geste (iOS)
+    if (perm !== 'granted') throw new Error('autorisation refusée');
+    const reg = await swReg; if (!reg) throw new Error('service worker indisponible');
+    await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUBLIC) });
+    const j = sub.toJSON();
+    await setDoc(await subRef(j.endpoint), { endpoint: j.endpoint, keys: j.keys, device: navigator.userAgent.slice(0, 200), createdAt: serverTimestamp() });
+  },
+  disablePush: async () => {
+    const reg = await swReg, sub = await reg?.pushManager.getSubscription(); if (!sub) return;
+    await deleteDoc(await subRef(sub.endpoint)).catch(report);
+    await sub.unsubscribe();
+  },
+  wrapDone: y => setDoc(wrapsRef(y), { done: true, doneAt: Date.now() }, { merge: true }),
+};
+
+// ---------------------------------------------------------------- chargement
+async function loadMonth(ym) {
+  if (loaded.has(ym)) return;
+  loaded.add(ym);
+  await Promise.all(A.ids.map(async id => {
+    const s = await getDoc(monthRef(id, ym));
+    let data = s.data() || {};
+    if (A.mirrors().includes(id)) {
+      const ex = (await getDoc(extrasRef(id, ym))).data() || {};
+      if (ym === A.ym) { RAWM[id] = data; EXTRA[id] = ex; }
+      data = mergedMonth(id, data, ex);
+    }
+    A.applyMonth(id, ym, data, ym === A.ym && !started);
+    if (ym === A.ym) seenToday[id] = clone(data[A.day]);
+  }));
+  // Nuits chaudes : seulement les couples dont on joue l'un des personnages.
+  await Promise.all(A.myCouples().map(async k => {
+    const data = (await getDoc(coupleMonthRef(k.id, ym))).data() || {};
+    A.applyCoupleMonth(k.id, ym, data, ym === A.ym && !started);
+    if (ym === A.ym) seenCouple[k.id] = clone(data[A.day]);
+  }));
+}
+
+async function boot() {
+  A.setMe(me);
+  const [g, d, cs, ns, dc, ev, il, pr] = await Promise.all([
+    getDoc(gRef), getDoc(dRef), getDocs(collection(db, 'characters')),
+    viewAs ? { docs: [] } : getDocs(query(collection(db, 'news'), where('to', '==', me))),   // aperçu : nouvelles d'un autre joueur illisibles pour l'admin
+    getDoc(doc(db, 'shared', 'discord')), getDoc(evRef), getDoc(ilohRef), getDoc(prRef),
+  ]);
+  if (window.RP_DISCORD) window.RP_DISCORD.webhook = dc.data()?.webhook || null;
+  if (!g.exists() && !noWrites) await setDoc(gRef, {});
+  if (!d.exists() && !noWrites) await setDoc(dRef, {});
+  const chars = {};
+  cs.forEach(x => { chars[x.id] = x.data(); });
+  const mine = A.owned();
+  // Fiches manquantes dans la base : l'admin les crée d'après la configuration (les règles réservent la création à l'admin).
+  if (window.RP_ADMIN) await Promise.all(A.ids.filter(id => !chars[id]).map(id => {
+    chars[id] = { player: A.playerOf(id), addedActs: [], removedActs: [], addedRegions: [], customPlaces: [] };
+    return setDoc(charRef(id), chars[id]);
+  }));
+  mine.forEach(id => { chars[id] ||= { player: me }; });
+  // Espaces des couples : créés par l'admin d'après la configuration (personnages et joueurs).
+  if (window.RP_ADMIN) await Promise.all(A.couples().map(async k => {
+    if (!(await getDoc(coupleRef(k.id))).exists()) await setDoc(coupleRef(k.id), { chars: k.chars, players: k.players });
+  }));
+  const coupleStates = Object.fromEntries(await Promise.all(A.myCouples().map(async k => [k.id, (await getDoc(coupleStateRef(k.id))).data() || {}])));
+  Object.entries(coupleStates).forEach(([cid, d]) => A.applyCoupleState(cid, d));
+  A.hydrate({ global: g.data() || {}, day: d.data() || {}, chars, news: ns.docs.map(x => x.data()) });
+  A.applyEvents(ev.data() || {});
+  A.applyProjects(pr.data() || {});
+  A.applyIloh(il.data() || {});
+  await loadMonth(prevYm(A.ym));
+  await loadMonth(A.ym);
+  if (!noWrites) await Promise.all(mine.map(id => setDoc(monthRef(id, A.ym), {}, { merge: true })));
+  if (!noWrites) await Promise.all(A.myCouples().filter(k => !k.mirror).flatMap(k => [setDoc(coupleMonthRef(k.id, A.ym), {}, { merge: true }), setDoc(coupleStateRef(k.id), {}, { merge: true })]));
+  base = {
+    global: clone(g.data() || {}), day: clone(d.data() || {}),
+    entries: Object.fromEntries(mine.map(id => [id, clone(seenToday[id])])),
+    chars: Object.fromEntries(mine.map(id => { const { player, ...rest } = chars[id]; void player; return [id, clone(rest)]; })),
+    today: {},
+    couples: Object.fromEntries(A.myCouples().map(k => [k.id, { day: clone(seenCouple[k.id]) || {}, state: clone(coupleStates[k.id]) }])),
+    news: new Map(ns.docs.map(x => [x.data().key, !!x.data().read])),
+  };
+  started = true;
+  $('login').hidden = true;
+  A.start();
+  window.RP_PUSH?.refresh(true);   // et répare l'abonnement de cet appareil si besoin
+  if (window.RP_ADMIN) window.RP_ADMIN_UI?.refresh();
+  // « Mise à jour des fiches » : fiches recopiées de Journée RP validées, envoyées sur le salon commun avant de rendre la main.
+  await window.RP_DISCORD?.updateMirrors?.();
+  setTimeout(() => window.RP_DISCORD?.autoWraps?.(), 2000);   // à partir du 26 décembre : envoi des wraps (une seule fois)
+  listen();
+  ['click', 'change', 'input'].forEach(t => document.addEventListener(t, schedule, true));
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flush();
+    else if (rpIso() !== A.iso) location.reload();       // nouvelle journée RP (5 h) : on recharge
+  });
+  window.addEventListener('pagehide', () => flush());
+}
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { if (started) location.reload(); else login('Connecte-toi avec ton compte Google pour rejoindre la tribu.'); return; }
+  if (started) return;
+  login('Chargement du journal…', { button: false });
+  const noAccess = () => login(`Le compte ${user.email} n'a pas accès à Iloh Khurdan. Demande à l'admin de t'inviter.`, { button: false, logout: true, err: true });
+  try {
+    // Qui est qui : access/{adresse Google en minuscules} = { player, role }, rempli par l'admin.
+    const acc = await getDoc(doc(db, 'access', (user.email || '').trim().toLowerCase()));
+    if (!acc.exists() || !A.isPlayer(acc.data().player)) return noAccess();
+    me = acc.data().player; window.RP_ADMIN = acc.data().role === 'admin';
+    // Copie de test : l'admin peut voir l'appli comme un autre joueur (?voir=eden) ; pas d'administration ni de réglages.
+    if (TEST_COPY) {
+      window.RP_TEST_ADMIN = window.RP_ADMIN; window.RP_ADMIN = false;
+      const want = new URLSearchParams(location.search).get('voir');
+      if (want && window.RP_TEST_ADMIN && A.isPlayer(want) && want !== me) { viewAs = want; me = want; window.RP_VIEW_AS = want; }
+    }
+    await boot();
+  }
+  catch (e) {
+    console.error(e);
+    if (e.code === 'permission-denied') noAccess();
+    else login('Erreur de chargement : ' + (e.message || e), { button: false, logout: true, err: true });
+  }
+});
+
+// ---------------------------------------------------------------- changements des autres joueurs (en direct)
+const changedKeys = (remote, prev) => Object.fromEntries(Object.entries(remote).filter(([k, v]) => J(v) !== J(prev?.[k])));
+function listen() {
+  onSnapshot(gRef, s => {
+    if (s.metadata.hasPendingWrites) return;
+    const d = s.data() || {}, ch = changedKeys(d, base.global);
+    if (!Object.keys(ch).length) return;
+    A.applyGlobal(ch); base.global = { ...base.global, ...clone(ch) }; A.rerender();
+  });
+  onSnapshot(dRef, s => {
+    if (s.metadata.hasPendingWrites) return;
+    const d = s.data() || {}, ch = changedKeys(d, base.day);
+    if (!Object.keys(ch).length) return;
+    A.applyDay(ch); base.day = { ...base.day, ...clone(ch) }; A.rerender();
+    // Une nuit (ou une journée RP) cochée par un autre joueur sur l'un de nos personnages : on met à jour sa fiche enregistrée.
+    if ('rp' in ch || 'calm' in ch) schedule();
+  });
+  // Demandes de matériel : toutes pour le joueur de Khokkutsai (logistique), les siennes pour les autres.
+  if (!viewAs) onSnapshot(A.playerOf('khokkutsai') === me ? collection(db, 'requests') : query(collection(db, 'requests'), where('from', '==', me)),
+    s => { A.applyRequests(s.docs.map(x => ({ id: x.id, ...x.data() }))); A.rerender(); }, e => console.warn('Demandes de matériel illisibles :', e.message));
+  onSnapshot(ilohRef, s => { if (s.metadata.hasPendingWrites) return; A.applyIloh(s.data() || {}); A.rerender(); });
+  A.ids.forEach(id => onSnapshot(doc(db, 'days', id, 'months', A.iso + '~shot'), s => { if (s.metadata.hasPendingWrites) return;
+    A.applyShot(id, s.data()?.img || null); A.rerender(); window.RP_DISCORD?.sendMirrors?.(); }, () => {}));
+  onSnapshot(doc(db, 'shared', 'countdown'), s => { if (s.metadata.hasPendingWrites) return; A.applyCountdown(s.data() || null); A.rerender(); }, () => {});
+  onSnapshot(boardRef, s => { if (s.metadata.hasPendingWrites) return; A.applyBoard(s.data() || {}); A.rerender(); });
+  onSnapshot(cornesRef, s => { if (s.metadata.hasPendingWrites) return; A.applyCornes(s.data() || {}); A.rerender(); }, () => {});
+  // Boîte aux lettres : toute la boîte pour le joueur de Javkhaanhun, ses propres messages pour les autres.
+  onSnapshot(query(collection(db, 'joins'), where('day', '==', A.iso)), s => { A.applyJoins(s.docs.map(x => ({ id: x.id, ...x.data() }))); A.rerender(); },
+    e => console.warn('Participations illisibles :', e.message));
+  if (!viewAs) onSnapshot(A.playerOf('henbilee') === me ? collection(db, 'shagai') : query(collection(db, 'shagai'), where('p', '==', me)),
+    s => { A.applyShagai(s.docs.map(x => ({ id: x.id, ...x.data() }))); A.rerender(); }, e => console.warn('Shagaï illisible :', e.message));
+  if (!viewAs) onSnapshot(A.playerOf('javkhaanhun') === me ? collection(db, 'mailbox') : query(collection(db, 'mailbox'), where('from', '==', me)),
+    s => { A.applyMail(s.docs.map(x => ({ id: x.id, ...x.data() }))); A.rerender(); }, e => console.warn('Boîte aux lettres illisible :', e.message));
+  // Chasses de groupe : inscriptions de la semaine (l'action est ajoutée sur la fiche du jour de la chasse).
+  onSnapshot(doc(db, 'shared', 'battues'), s => { if (s.metadata.hasPendingWrites) return; A.applyBattues(s.data() || {}); A.rerender(); }, () => {});
+  // Fiches de jeu du MJ : l'écho de nos propres écritures est appliqué aussi (le module ignore ce qui n'a pas changé).
+  onSnapshot(collection(db, 'players'), s => A.applyMj(Object.fromEntries(s.docs.map(x => [x.id, x.data().mj]).filter(([, v]) => typeof v === 'boolean'))), e => console.warn('Droits de MJ illisibles :', e.message));
+  onSnapshot(doc(db, 'shared', 'partie'), s => A.applyPartie(s.data() || {}), () => {});
+  onSnapshot(stRef, s => { if (s.metadata.hasPendingWrites) return; A.applySteppe(s.exists() ? s.data() : null); A.rerender(); }, () => {});
+  onSnapshot(chRef, s => { if (s.metadata.hasPendingWrites) return; A.applyChasse(s.exists() ? s.data() : null); A.rerender(); }, () => {});
+  ledgerMonths(A.ym).forEach(ym => onSnapshot(doc(db, 'shared', 'chasse-' + ym), s => { if (s.metadata.hasPendingWrites) return; A.applyLedger(ym, s.data() || {}); A.rerender(); }, () => {}));
+  onSnapshot(potRef, s => { if (s.metadata.hasPendingWrites) return; A.applyPotions(s.exists() ? s.data() : null); A.rerender(); }, () => {});
+  onSnapshot(invRef, s => { if (s.metadata.hasPendingWrites) return; A.applyInv(s.data() || {}); }, e => console.warn('Inventaires illisibles :', e.message));
+  onSnapshot(prRef, s => { if (s.metadata.hasPendingWrites) return; A.applyProjects(s.data() || {}); A.rerender(); });
+  onSnapshot(evRef, s => { if (s.metadata.hasPendingWrites) return; A.applyEvents(s.data() || {}); A.rerender(); });
+  if (!viewAs) onSnapshot(query(collection(db, 'news'), where('to', '==', me)), s => {
+    if (s.metadata.hasPendingWrites) return;
+    const list = s.docs.map(x => x.data()).filter(n => !base.news.has(n.key) || base.news.get(n.key) !== !!n.read);
+    if (!list.length) return;
+    list.forEach(n => base.news.set(n.key, !!n.read));
+    A.applyNews(list); A.rerender();
+  });
+  A.myCouples().forEach(k => {
+    onSnapshot(coupleMonthRef(k.id, A.ym), s => {
+      if (s.metadata.hasPendingWrites) return;
+      const data = s.data() || {}, e = data[A.day] || {};
+      A.applyCoupleMonth(k.id, A.ym, data, false);
+      if (J(e) === J(seenCouple[k.id])) return;
+      seenCouple[k.id] = clone(e);
+      A.applyCoupleMonth(k.id, A.ym, { [A.day]: e }, true);
+      base.couples[k.id].day = clone(e); A.rerender();
+    });
+    onSnapshot(coupleStateRef(k.id), s => {
+      if (s.metadata.hasPendingWrites) return;
+      const d = s.data() || {}, ch = changedKeys(d, base.couples[k.id].state);
+      if (!Object.keys(ch).length) return;
+      A.applyCoupleState(k.id, ch); base.couples[k.id].state = { ...base.couples[k.id].state, ...clone(ch) }; A.rerender();
+    });
+  });
+  const onMonth = (id, data) => {
+    const e = data[A.day];
+    A.applyMonth(id, A.ym, data, false);
+    if (J(e) === J(seenToday[id])) return;
+    seenToday[id] = clone(e);
+    if (base.entries[id] !== undefined && J(e) === J(base.entries[id])) return;   // notre propre écriture
+    A.applyMonth(id, A.ym, { [A.day]: e }, true);
+    if (id in base.entries) base.entries[id] = clone(e);
+    A.rerender();
+    window.RP_DISCORD?.sendMirrors?.();
+  };
+  A.ids.forEach(id => onSnapshot(monthRef(id, A.ym), s => {
+    if (s.metadata.hasPendingWrites) return;
+    let data = s.data() || {};
+    if (A.mirrors().includes(id)) { RAWM[id] = data; data = mergedMonth(id, data, EXTRA[id]); }
+    onMonth(id, data);
+  }));
+  A.mirrors().forEach(id => onSnapshot(extrasRef(id, A.ym), s => {
+    if (s.metadata.hasPendingWrites) return;
+    EXTRA[id] = s.data() || {};
+    onMonth(id, mergedMonth(id, RAWM[id], EXTRA[id]));
+  }));
+}
+
+// ---------------------------------------------------------------- enregistrement
+function schedule() { if (!started || noWrites) return; clearTimeout(timer); timer = setTimeout(flush, 700); }
+
+// Différences sur deux niveaux, pour ne réécrire que ce qui a changé (et ne pas écraser les modifications des autres).
+// Fiche du jour : une écriture par case modifiée (champ « jour.case »), une suppression par case retirée.
+function entryUps(day, prev, next) {
+  const ups = [];
+  for (const k of new Set([...Object.keys(prev), ...Object.keys(next)])) {
+    if (!(k in next) || next[k] === undefined) { if (k in prev) ups.push(new FieldPath(day, k), deleteField()); }
+    else if (J(prev[k]) !== J(next[k])) ups.push(new FieldPath(day, k), next[k]);
+  }
+  return ups;
+}
+function diff2(prev = {}, next = {}, at = []) {
+  const ups = [];
+  for (const k of Object.keys(next)) {
+    const a = prev[k], b = next[k];
+    if (J(a) === J(b)) continue;
+    if (isMap(a) && isMap(b)) {
+      for (const sk of new Set([...Object.keys(a), ...Object.keys(b)])) {
+        if (!(sk in b)) ups.push(new FieldPath(...at, k, sk), deleteField());
+        else if (J(a[sk]) !== J(b[sk])) ups.push(new FieldPath(...at, k, sk), b[sk]);
+      }
+    } else ups.push(new FieldPath(...at, k), b ?? null);
+  }
+  return ups;
+}
+
+let flushing = Promise.resolve();
+function flush() {
+  if (noWrites) return Promise.resolve();   // copie de test : rien n'est enregistré
+  if (!started) return Promise.resolve();
+  clearTimeout(timer); timer = null;
+  flushing = flushing.then(doFlush).catch(report);
+  return flushing;
+}
+async function doFlush() {
+  const snap = A.snapshot(), ops = [];
+  for (const [key, ref] of [['global', gRef], ['day', dRef]]) {
+    const ups = diff2(base[key], snap[key]);
+    if (ups.length) { base[key] = { ...base[key], ...clone(snap[key]) }; ops.push(updateDoc(ref, ...ups)); }
+  }
+  // Espaces des couples : seulement ce qui a changé (l'autre joueur du couple écrit dans les mêmes documents).
+  for (const [cid, c] of Object.entries(snap.couples)) {
+    const b = base.couples[cid];
+    const dayUps = diff2(b.day, c.day, [A.day]);
+    if (dayUps.length) { b.day = clone(c.day); seenCouple[cid] = clone(c.day); ops.push(updateDoc(coupleMonthRef(cid, A.ym), ...dayUps)); }
+    const stUps = diff2(b.state, c.state);
+    if (stUps.length) { b.state = clone(c.state); ops.push(updateDoc(coupleStateRef(cid), ...stUps)); }
+  }
+  for (const id of A.owned()) {
+    const e = snap.entries[id];
+    const prev = base.entries[id];
+    if (J(e) !== J(prev) && (prev || A.meaningful(e))) {
+      base.entries[id] = clone(e); seenToday[id] = clone(e);
+      // Seulement les cases changées sur CET appareil : un appareil resté en veille avec une version ancienne
+      // ne peut plus écraser ce qu'un autre a enregistré entre-temps (validation, activités…).
+      const ups = isMap(prev) && isMap(e) ? entryUps(A.day, prev, e) : [new FieldPath(A.day), e];
+      if (ups.length) ops.push(updateDoc(monthRef(id, A.ym), ...ups));
+      // Naadam, « le plus rapide en selle » : heure à laquelle la journée est remplie pour la première fois.
+      if (!selleDone.has(id) && A.meaningful(e) && !A.meaningful(prev)) { selleDone.add(id); ops.push(selleMark(id)); }
+    }
+    if (J(snap.chars[id]) !== J(base.chars[id])) {
+      base.chars[id] = clone(snap.chars[id]);
+      ops.push(setDoc(charRef(id), { ...snap.chars[id], player: me }, { merge: true }));
+    }
+    const t = snap.today[id];
+    if (t && J(t) !== J(base.today[id])) {
+      base.today[id] = clone(t);
+      ops.push(setDoc(todayRef(id), { ...t, updatedAt: serverTimestamp() }));
+    }
+  }
+  for (const n of snap.news) {
+    if (!base.news.has(n.key)) { base.news.set(n.key, n.read); if (n.to !== me) ops.push(setDoc(newsRef(n.key), { ...n, from: me, createdAt: serverTimestamp() })); }
+    else if (n.to === me && base.news.get(n.key) !== n.read) { base.news.set(n.key, n.read); ops.push(updateDoc(newsRef(n.key), { read: n.read })); }
+  }
+  if (!ops.length) return;
+  showState('Enregistrement…');
+  const res = await Promise.allSettled(ops);
+  const bad = res.find(r => r.status === 'rejected');
+  if (bad) report(bad.reason); else showState('Enregistré');
+}
