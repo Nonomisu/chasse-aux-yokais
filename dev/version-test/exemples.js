@@ -1,0 +1,16 @@
+// Données d'exemple de la version test : jamais utilisées par l'appli en ligne.
+{ const jour = n => { const d = new Date(rpDay); d.setDate(d.getDate() + n); return isoDay(d); }, H = 3600e3;
+  ENTITES = { goryo: { nom: 'Goryō', kanji: '御霊', nature: 'Esprit vengeur', exemple: true, img: GORYO_IMG, alt: 'Un courtisan au visage blafard, en robe de cour noire, flotte devant la lune entre deux éclairs et des feux follets.',
+    accroche: 'On l\'a condamné pour un crime qu\'il n\'avait pas commis. Il est revenu demander qui a menti.',
+    temoin: 'unegen', date: jour(-2), mot: 'nuit',
+    signes: [['vue', 'Les lanternes de la rue virent au bleu-vert, l\'une après l\'autre, dans le sens inverse du vent.'], ['ouie', 'Un roulement de tonnerre sans nuage, puis le froissement lent d\'une traîne de soie sur le bois.'],
+      ['odorat', 'Une odeur de prunier en fleur, hors saison, et derrière elle celle du papier brûlé.'], ['toucher', 'Le froid monte des pieds. Les amulettes de papier deviennent humides et se déchirent seules.']],
+    histoire: 'De son vivant, c\'était un haut lettré de la cour, connu pour refuser les présents. Un rival fit glisser une fausse lettre dans ses dossiers. On le jugea en une matinée, on l\'exila le soir même, et son nom fut gratté de tous les registres. Il mourut l\'hiver suivant, seul, sa tablette de cour entre les mains.\nL\'année d\'après, la foudre tomba trois fois sur la résidence de son accusateur. Puis vint une fièvre qui ne touchait que les familles des juges. Depuis, là où un innocent est condamné, on dit que la traîne d\'un courtisan se fait entendre la nuit.',
+    comportement: ['Il apparaît la nuit, près des demeures de ceux qui ont profité d\'une injustice.', 'Il ne frappe jamais le premier : il pose une question, toujours la même, et attend la réponse.', 'Un mensonge en sa présence attire la foudre sur celui qui l\'a dit.', 'Il ignore les enfants et les serviteurs.'],
+    faiblesses: ['Prononcer son vrai nom et le réinscrire dans un registre l\'apaise.', 'Des offrandes et une cérémonie publique en son honneur le tiennent à distance pendant un an.', 'Sa tablette de cour le retient dans ce monde : brisée, il perd sa forme, mais pas sa colère.', 'Les talismans ordinaires ne tiennent que quelques instants.'] } };
+  ENTITES_MJ = { goryo: { mots: ['nuit', 'ville'], rarete: 'Rare', moment: 'Pendant la nuit', persos: null, actu: false } };
+  ACTU = { items: { ex1: { title: 'Exemple : incendie dans le quartier voisin', desc: 'Trois maisons ont brûlé cette nuit. Les voisins jurent que les flammes étaient bleues et qu\'elles ne dégageaient aucune chaleur.', at: Date.now() - 5 * H, p: 'nono' } } };
+  GROUP_EVENTS.ex1 = { text: 'Exemple : veillée au temple, à 21 h', type: 'rp', date: jour(3), at: Date.now() - 20 * H, by: 'jynette', going: { unegen: true } };
+  PROJECTS.ex1 = { v: 2, mode: 'suite', contrib: {}, title: 'Exemple : les disparus du vieux puits', desc: 'Quatre personnes ont été vues près du puits, aucune n\'en est revenue.', acts: [], steps: [{ name: 'Interroger les voisins', goal: 3, acts: ['Interroger un voisin'], who: [] }, { name: 'Descendre dans le puits', goal: 1, acts: ['Descendre dans le puits'], who: [] }], goal: 4, done: null, by: 'nono', at: Date.now() - 30 * H };
+  Object.assign(FICHES, EX_FICHES); Object.assign(FP_IMG, EX_IMG);
+}
