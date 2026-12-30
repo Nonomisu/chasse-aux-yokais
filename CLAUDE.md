@@ -8,6 +8,7 @@
 - Joueurs : les cinq d'Iloh Khurdan. Personnages : Unegen (Nono) et Hokkyoku (Jynette), d'autres viendront. MJ de départ : Nono et Jynette.
 - Retirés d'Iloh : carte, chasse, chasses de groupe, potions, logistique, shagaï, phases de lune, nuits chaudes et tout ce qui est intime.
 - Projet Firebase pas encore créé : `firebase-config.js` et `VAPID_PUBLIC` (`sync.js`) sont vides. **Ne jamais y mettre ceux d'une autre appli.**
+- Liste des noms fixe (demande de Nono) : `renderNav` ne la fait jamais défiler, seul le joueur la déplace. Test : `node dev/tests/menu-fixe.js`.
 - Accueil : le bandeau ne montre que les titres des actualités ; l'aspect journal est réservé à la page « Actualités ». Une actualité reste en ligne jusqu'à son archivage. Seules animations du fond : lueurs et lucioles.
 
 ## Contrats de chasse d'Unegen (`ct…` et `CT_…` dans `dev/apercu.html`)
