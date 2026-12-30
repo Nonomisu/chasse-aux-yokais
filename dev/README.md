@@ -22,6 +22,7 @@ python3 -m http.server 8765          # dans un autre terminal, à la racine
 node dev/tests/contrats.js 420       # puis 1280 : appli complète avec une base simulée
 node dev/tests/icones.js 420         # puis 1280 : les icônes au choix, sans doublon ni débordement
 node dev/tests/demo.js 420           # puis 1280 : version test, toutes les pages
+node dev/tests/menu-fixe.js 420      # puis 1280 : la liste des noms ne bouge pas quand on change de page
 ```
 
 ## Données Firestore

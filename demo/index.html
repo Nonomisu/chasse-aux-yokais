@@ -3996,7 +3996,6 @@ const bindDaySections = id => {
   }));
 };
 
-let navCentered = null;   // page pour laquelle la liste a déjà été centrée
 function renderNav() {
   const list = document.getElementById('navList');
   const visible = C.filter(shown);
@@ -4012,17 +4011,7 @@ function renderNav() {
     });
   });
   list.innerHTML = html;
-  // Centre le personnage actif dans la barre de puces, en ne faisant défiler QUE la barre (jamais la page).
-  // Seulement quand on change de page : un simple réaffichage (données reçues, envoi Discord…) ne touche pas
-  // à la position de la liste, que l'on peut faire défiler librement.
-  if (navCentered === current) return;
-  navCentered = current;
-  const cur = list.querySelector('[aria-current="true"]');
-  for (let el = cur?.parentElement; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
-    const st = getComputedStyle(el), r = el.getBoundingClientRect(), cr = cur.getBoundingClientRect();
-    if (/(auto|scroll)/.test(st.overflowX) && el.scrollWidth > el.clientWidth) el.scrollLeft += (cr.left + cr.width / 2) - (r.left + r.width / 2);
-    if (/(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight) el.scrollTop += (cr.top + cr.height / 2) - (r.top + r.height / 2);
-  }
+  // La liste ne bouge jamais d'elle-même, même en changeant de page : seul le joueur la fait défiler (demande de Nono).
 }
 
 
@@ -4107,7 +4096,7 @@ function renderHome() {
   root.className = 't-yokai';
   const visible = C.filter(shown);
   document.getElementById('view').innerHTML = `
-    <details class="vt"><summary>Version test 17 : rien n'est enregistré</summary><p>Tout ce que tu saisis disparaît quand tu fermes la page. Les contenus marqués « Exemple », la fiche de jeu et les contrats d'Unegen, l'historique et la météo des jours passés sont inventés. Choisis un joueur ci-dessous pour voir l'appli à sa place.</p>
+    <details class="vt"><summary>Version test 15 : rien n'est enregistré</summary><p>Tout ce que tu saisis disparaît quand tu fermes la page. Les contenus marqués « Exemple », la fiche de jeu et les contrats d'Unegen, l'historique et la météo des jours passés sont inventés. Choisis un joueur ci-dessous pour voir l'appli à sa place.</p>
       <p>Pas encore là : la Manifestation en cours, les signes et le tirage de la semaine, le Yokai caché derrière une actualité, le vote des dates, les lettres, la recopie depuis Journée RP et les envois sur Discord.</p></details>
     <div class="whoami" role="group" aria-label="Aperçu : je suis">Aperçu, connecté en tant que
       ${Object.entries(PLAYER_NAME).map(([k, n]) => `<button type="button" data-me="${k}" aria-pressed="${me === k}">${n}</button>`).join('')}</div>
