@@ -4629,15 +4629,16 @@ const CT_JALONS = [['Chasseur de passage', 'C', 0, 0], ['Pisteur', 'B', 60, 2], 
 const CT_CHANCES = [26, 30, 22, 12, 6, 3, 2];
 // Zones : région, lieu, chances, autorités émettrices possibles (tirées au sort avec la zone).
 const CT_ZONES = {
-  rubis: ['Othard', 'Mer de Rubis', 6, ['Confédération de la mer de Rubis', 'Kojins de la Turquoise', "Village d'Isari"]], yanxia: ['Othard', 'Yanxia', 7, ['Enclave domienne', 'Village de Namai', 'Temple des Héritiers des Dosojins']], doma: ['Othard', 'Doma', 5, ['Enclave domienne', 'Maison Rijin', 'Shinobis de Doma']],
-  kugane: ['Hingashi', 'Environs de Kugane', 6, ['Sekiseigumi de Kugane', 'Marchands de Kugane', "Compagnie de l'Est d'Aldenard"]], shirogane: ['Hingashi', 'Shirogane', 3, ['Sekiseigumi de Kugane', 'Habitants de Shirogane']], steppe: ['Othard', "Steppe d'Azim", 4, ['Marchands de Reunion', 'Tribu Mol', 'Tribu Oronir']],
-  nagxia: ['Othard', 'Nagxia', 3, ['Résistance de Nagxia', 'Enclave domienne']], dalmasca: ['Othard', 'Dalmasca', 2, ['Résistance dalmasque', 'Clan Centurio']],
-  noscea: ['Eorzea', 'Noscea', 2, ['Le Maelstrom', 'Guilde des pêcheurs de Limsa Lominsa']], sombre: ['Eorzea', 'Sombrelinceul', 2, ["L'Ordre des Deux Vipères", 'Guilde des tanneurs de Gridania']], thanalan: ['Eorzea', 'Thanalan', 2, ['Les Immortels', "Guilde des mineurs d'Ul'dah"]], mordhona: ['Eorzea', 'Mor Dhona', 1, ['Aventuriers du Glas des revenants']],
-  coerthas: ['Eorzea', 'Coerthas', 2, ["Chevaliers du Temple d'Ishgard", 'Clan Centurio', 'Maison Fortemps']], dravania: ['Eorzea', 'Dravania', 1, ['Clan Centurio']], gyr: ['Eorzea', 'Gyr Abania', 2, ["Résistance d'Ala Mhigo", 'Clan Centurio']],
-  thavnair: ['Ilsabard', 'Thavnair', 2, ['Armée radieuse', 'Pêcheurs de Yedlihmad']], mersud: ['Ilsabard', 'Îles des Mers du Sud', 1, ['Armée radieuse']], garlemald: ['Ilsabard', 'Garlemald', 1, ["Contingent d'Ilsabard"]], werlyt: ['Ilsabard', 'Werlyt', 1, ['Habitants de Rocasternes']], corvos: ['Ilsabard', 'Corvos', 1, ['Résistance de Corvos']], bozja: ['Ilsabard', 'Bozja', 1, ['Résistance bozjienne']],
-  tural: ['Tural', "Yak T'el", 1, ['Tuliyollal', 'Chasseurs du Yak T\'el']], shaaloani: ['Tural', 'Shaaloani', 1, ['Tuliyollal', 'Éleveurs du Shaaloani']], kozama: ['Tural', "Kozama'uka", 1, ['Tuliyollal']], urqopacha: ['Tural', 'Urqopacha', 1, ['Tuliyollal']] };
+  rubis: ['Othard', 'Mer de Rubis', 6, ["Confédération de la mer de Rubis", "Kojins", "Village d'Isari"]], yanxia: ['Othard', 'Yanxia', 7, ["Enclave domienne", "Village de Namai", "Temple des Héritiers des Dosojins", "Liujia"]], doma: ['Othard', 'Doma', 5, ["Enclave domienne", "Maison Rijin", "Shinobis de Doma"]],
+  kugane: ['Hingashi', 'Environs de Kugane', 6, ["Sekiseigumi", "Marchands de Kugane", "Compagnie de l'Est d'Aldenard"]], shirogane: ['Hingashi', 'Shirogane', 3, ["Sekiseigumi", "Habitants de Shirogane"]], steppe: ['Othard', "Steppe d'Azim", 4, ["Marchands du Ralliement", "Tribu Mol", "Tribu Oronir", "Tribu Adarkim", "Tribu Kha", "Tribu Dotharl", "Tribu Qestir", "Tribu Buduga", "Tribu Himaa"]],
+  nagxia: ['Othard', 'Nagxia', 3, ["Résistance de Nagxia"]], dalmasca: ['Othard', 'Dalmasca', 2, ["Résistance dalmasque", "Clan Centurio"]],
+  noscea: ['Eorzea', 'Noscea', 2, ["Le Maelstrom", "Guilde des pêcheurs de Limsa Lominsa", "Casaques Jaunes", "Pirates"]], sombre: ['Eorzea', 'Sombrelinceul', 2, ["L'Ordre des Deux Vipères", "Guilde des tanneurs de Gridania", "Guilde des botanistes", "Flèches Divines"]], thanalan: ['Eorzea', 'Thanalan', 2, ["Les Immortels", "Guilde des mineurs d'Ul'dah", "Lames de cuivre"]], mordhona: ['Eorzea', 'Mor Dhona', 1, ["Aventuriers du Glas des revenants", "Héritiers de la Septième Aube"]],
+  coerthas: ['Eorzea', 'Coerthas', 2, ["Templiers d'Ishgard", "Clan Centurio", "Maison Fortemps", "Maison Dzemael"]], dravania: ['Eorzea', 'Dravania', 1, ["Aventuriers d'Idyllée", "Gobelins de la Main indigo"]], gyr: ['Eorzea', 'Gyr Abania', 2, ["République d'Ala Mhigo"]],
+  thavnair: ['Ilsabard', 'Thavnair', 2, ["Ost Rayonnant", "Pêcheurs de Yedlihmad"]], mersud: ['Ilsabard', 'Îles des Mers du Sud', 1, ["Ost Rayonnant"]], garlemald: ['Ilsabard', 'Garlemald', 1, ["Contingent d'Ilsabard"]], werlyt: ['Ilsabard', 'Werlyt', 1, ["Habitants de Rocasternes", "République de Werlyt"]], bozja: ['Ilsabard', 'Bozja', 1, ["Résistance bozjienne"]],
+  tural: ['Tural', "Yak T'el", 1, ["Légion de l'Aurore", "Chasseurs de Yak T'el", "Habitants de Mamook"]], shaaloani: ['Tural', 'Shaaloani', 1, ["Compagnie d'exploitation minière de Shaaloani"]], kozama: ['Tural', "Kozama'uka", 1, ["Légion de l'Aurore", "Hanu Hanu", "Mobelins", "Embarcadère de Poga"]], urqopacha: ['Tural', 'Urqopacha', 1, ["Légion de l'Aurore", "Pelupelu", "Yok Huy"]] };
+const CT_PARTOUT = ['Clan Centurio', .1];   // peut émettre un contrat dans n'importe quelle zone : une fois sur dix, en plus des zones où il est déjà nommé
 // Bestiaire : vrais monstres de FFXIV, sous leur nom français officiel, placés dans leur zone du jeu. Doma, Shirogane, les environs de Kugane, les Mers du Sud, Nagxia,
-// Dalmasca, Corvos et Werlyt n'ont pas de bestiaire à elles dans le jeu : elles reprennent celui des régions voisines.
+// Dalmasca et Werlyt n'ont pas de bestiaire à elles dans le jeu : elles reprennent celui des régions voisines.
 // Nom, pluriel, dessin, palier (0 : D et C ; 1 : B ; 2 : A ; 3 : S à SSS), zones, nombre (de, à), signalement, preuve à rapporter. Paliers 1 à 3 : les « élites » du jeu, à leur rang.
 const CT_CIBLES = [
   ['Requin volant', 'Requins volants', 'requin', 0, 'rubis shirogane mersud', 2, 4, 'Ils rôdent autour des jonques à l\'heure où l\'on vide le poisson.', 'les ailerons'],
@@ -4652,12 +4653,12 @@ const CT_CIBLES = [
   ['Baras', 'Baras', 'tigre', 0, 'steppe', 1, 3, 'Il a pris un cheval au milieu du campement, sans réveiller les chiens.', 'les crocs'],
   ['Vombrellule', 'Vombrellules', 'guepe', 0, 'steppe', 5, 10, 'Leur bourdonnement affole les bêtes. Un troupeau entier s\'est dispersé.', 'les ailes'],
   ['Khun chuluu', 'Khun chuluu', 'golem', 0, 'steppe', 2, 3, 'Les vieilles pierres se sont remises en marche sur la piste des marchands.', 'un éclat de chacune'],
-  ['Fileuse', 'Fileuses', 'araignee', 0, 'gyr corvos dalmasca', 4, 8, 'Elles ont tendu leurs toiles en travers du seul sentier praticable.', 'les crochets à venin'],
+  ['Fileuse', 'Fileuses', 'araignee', 0, 'gyr dalmasca', 4, 8, 'Elles ont tendu leurs toiles en travers du seul sentier praticable.', 'les crochets à venin'],
   ['Pantera', 'Panteras', 'tigre', 0, 'gyr dalmasca', 1, 3, 'Elle suit les convois de loin et choisit toujours le dernier homme.', 'la peau'],
-  ['Frelon gazelle', 'Frelons gazelles', 'guepe', 0, 'gyr werlyt corvos', 4, 8, 'Un nid gros comme une charrette, à deux pas du village.', 'les dards'],
-  ['Vrai griffon', 'Vrais griffons', 'rapace', 0, 'gyr corvos', 1, 2, 'Il emporte les messagers montés, puis laisse tomber les selles.', 'les serres'],
+  ['Frelon gazelle', 'Frelons gazelles', 'guepe', 0, 'gyr werlyt', 4, 8, 'Un nid gros comme une charrette, à deux pas du village.', 'les dards'],
+  ['Vrai griffon', 'Vrais griffons', 'rapace', 0, 'gyr', 1, 2, 'Il emporte les messagers montés, puis laisse tomber les selles.', 'les serres'],
   ['Grizzli de montagne', 'Grizzlis de montagne', 'ours', 0, 'gyr werlyt dravania', 1, 3, 'Il a pris goût aux provisions des carriers et défonce les portes.', 'la patte droite'],
-  ['Bhut glacial', 'Bhuts glaciaux', 'esprit', 0, 'gyr nagxia corvos', 3, 5, 'Le froid tombe d\'un coup dans la vieille ruine, même en plein été.', 'leurs cendres, dans une urne scellée'],
+  ['Bhut glacial', 'Bhuts glaciaux', 'esprit', 0, 'gyr nagxia', 3, 5, 'Le froid tombe d\'un coup dans la vieille ruine, même en plein été.', 'leurs cendres, dans une urne scellée'],
   ['Loup cendré', 'Loups cendrés', 'loup', 0, 'coerthas', 3, 6, 'On les entend chaque nuit un peu plus près des remparts.', 'les queues'],
   ['Ours polaire', 'Ours polaires', 'ours', 0, 'coerthas', 1, 3, 'La faim l\'a fait descendre des glaciers jusqu\'aux premières fermes.', 'la peau'],
   ['Hippogriffe', 'Hippogriffes', 'rapace', 0, 'coerthas mordhona', 2, 4, 'Ils plongent sur tout ce qui porte une crinière.', 'les rémiges'],
@@ -4676,7 +4677,7 @@ const CT_CIBLES = [
   ['Crabe d\'Akyaali', 'Crabes d\'Akyaali', 'crabe', 0, 'thavnair', 3, 6, 'Ils ont pris la plage, les paniers et la cabane du pêcheur.', 'une pince par bête'],
   ['Bhujanga', 'Bhujanga', 'serpent', 0, 'thavnair', 2, 4, 'Il attend dans les racines, à hauteur de cheville.', 'les crochets'],
   ['Kacchapa', 'Kacchapa', 'tortue', 0, 'thavnair', 1, 3, 'Il a piétiné deux étals d\'épices et semble y avoir pris goût.', 'un éclat de carapace'],
-  ['Canis lupinus', 'Canes lupini', 'loup', 0, 'garlemald werlyt corvos', 3, 6, 'Ils chassent dans les rues vides, entre les maisons abandonnées.', 'les queues'],
+  ['Canis lupinus', 'Canes lupini', 'loup', 0, 'garlemald werlyt', 3, 6, 'Ils chassent dans les rues vides, entre les maisons abandonnées.', 'les queues'],
   ['Ours d\'Éblana', 'Ours d\'Éblana', 'ours', 0, 'garlemald', 1, 2, 'La neige garde ses traces : elles font le tour de chaque abri.', 'la peau'],
   ['Vengeur autonome', 'Vengeurs autonomes', 'golem', 0, 'garlemald werlyt', 1, 3, 'Plus personne ne le commande, et il continue sa ronde.', 'le noyau magitek'],
   ['Taïpan de Bozja', 'Taïpans de Bozja', 'serpent', 0, 'bozja', 3, 6, 'Les sapeurs en trouvent dans chaque tranchée rouverte.', 'les crochets'],
@@ -4697,9 +4698,9 @@ const CT_CIBLES = [
   ['Gyorai le Vif', 'Gyorai le Vif', 'bandit', 1, 'yanxia doma nagxia', 1, 1, 'Ancien marchand namazu, devenu brigand. Rapide, et mauvais perdant.', 'sa bourse'],
   ['Kurma', 'Kurma', 'tortue', 1, 'steppe', 1, 1, 'Une vénérable carapace qui a déjà coûté la vie à bien des chasseurs. Les tribus la saluent.', 'un éclat de carapace'],
   ['Aswang', 'Aswang', 'dragon', 1, 'steppe nagxia', 1, 1, 'Un lézard ailé que l\'on croyait inventé par un marchand trop bavard.', 'une membrane d\'aile'],
-  ['Ouzelum', 'Ouzelum', 'rapace', 1, 'gyr dalmasca corvos', 1, 1, 'Un gagana géant au bec en faucille. Des enfants ont disparu.', 'le bec'],
+  ['Ouzelum', 'Ouzelum', 'rapace', 1, 'gyr dalmasca', 1, 1, 'Un gagana géant au bec en faucille. Des enfants ont disparu.', 'le bec'],
   ['Gwas-y-neidr', 'Gwas-y-neidr', 'guepe', 1, 'gyr werlyt', 1, 1, 'La plus forte de son espèce : elle a dévoré tous ses prétendants.', 'une aile'],
-  ['Manes', 'Manes', 'esprit', 1, 'gyr bozja corvos', 1, 1, 'Un noble oublié dans un cachot secret d\'Ala Mhigo. Il réclame encore qu\'on lui ouvre.', 'la clé de sa cellule'],
+  ['Manes', 'Manes', 'esprit', 1, 'gyr bozja', 1, 1, 'Un noble oublié dans un cachot secret d\'Ala Mhigo. Il réclame encore qu\'on lui ouvre.', 'la clé de sa cellule'],
   ['Naul', 'Naul', 'dragon', 1, 'coerthas', 1, 1, 'Cette wyverne a pris part à la ruine de la Veille d\'Acier. Le Saint-Siège paie pour sa tête.', 'une corne'],
   ['Texta', 'Texta', 'loup', 1, 'dravania', 1, 1, 'Pourquoi chasser, quand les caravanes livrent les repas ?', 'les crocs'],
   ['Roi des sangsues', 'Roi des sangsues', 'plante', 1, 'mordhona', 1, 1, 'Il a grossi dans les eaux troubles du lac, et il a encore soif.', 'sa ventouse'],
@@ -4718,7 +4719,7 @@ const CT_CIBLES = [
   ['Gajasura', 'Gajasura', 'mammouth', 2, 'yanxia doma nagxia dalmasca', 1, 1, 'Chef des Matangas chassés de leurs terres, qui vivent désormais de pillage.', 'son arme'],
   ['Girimekhala', 'Girimekhala', 'mammouth', 2, 'steppe', 1, 1, 'Les anciens l\'appellent la montagne qui marche. Une balle de mousquet y a rebondi.', 'une défense'],
   ['Sum', 'Sum', 'grenouille', 2, 'steppe', 1, 1, 'Sa peau rouge sang ne se cache pas. C\'est un avertissement.', 'un lambeau de peau rouge'],
-  ['Vochstein', 'Vochstein', 'rapace', 2, 'gyr corvos', 1, 1, 'L\'étalon griffon d\'un célèbre élevage, relâché pour qu\'aucun soldat ne le monte.', 'une rémige dorée'],
+  ['Vochstein', 'Vochstein', 'rapace', 2, 'gyr', 1, 1, 'L\'étalon griffon d\'un célèbre élevage, relâché pour qu\'aucun soldat ne le monte.', 'une rémige dorée'],
   ['Aqrabuamelu', 'Aqrabuamelu', 'araignee', 2, 'gyr dalmasca werlyt bozja', 1, 1, 'Un scorpion de lave qui boit le céruleum. Chaque réservoir le rend plus brûlant.', 'son aiguillon'],
   ['Mirka', 'Mirka', 'singe', 2, 'coerthas', 1, 1, 'Une yétie cornue, chose rare. Si elle grandit, toutes les autres la suivront.', 'une corne'],
   ['Seigneur des wyvernes', 'Seigneur des wyvernes', 'dragon', 2, 'dravania', 1, 1, 'La plus vieille des wyvernes. Aucun canon n\'a encore su l\'atteindre.', 'une griffe'],
@@ -4735,11 +4736,11 @@ const CT_CIBLES = [
   ['Reine des guêpes', 'Reine des guêpes', 'guepe', 2, 'urqopacha', 1, 1, 'Le bourdonnement s\'entend d\'une vallée à l\'autre.', 'son dard'],
   ['Okina', 'Okina', 'raie', 3, 'rubis shirogane mersud', 1, 1, 'Aux grandes marées, une ombre passe sous les jonques. Sa gueule est plus large que leur coque.', 'un fragment de nageoire'],
   ['Ôtake Maru', 'Ôtake Maru', 'oni', 3, 'kugane rubis shirogane', 1, 1, 'Un seigneur oni sorti du chaudron des enfers. Les moines refusent d\'en parler.', 'sa corne'],
-  ['Gamma', 'Gamma', 'golem', 3, 'yanxia doma werlyt corvos', 1, 1, 'Une arme impériale sans pilote, oubliée dans le noir. Elle, n\'a rien oublié.', 'son œil de verre'],
+  ['Gamma', 'Gamma', 'golem', 3, 'yanxia doma werlyt', 1, 1, 'Une arme impériale sans pilote, oubliée dans le noir. Elle, n\'a rien oublié.', 'son œil de verre'],
   ['Daidarabotchi', 'Daidarabotchi', 'golem', 3, 'yanxia doma', 1, 1, 'Une colline s\'est levée cette nuit. Les traces de pas sont devenues des étangs.', 'une poignée de sa terre'],
   ['Ô-tengu', 'Ô-tengu', 'rapace', 3, 'yanxia kugane doma', 1, 1, 'Il corrige les orgueilleux. Tu n\'es pas le premier chasseur qu\'on lui envoie.', 'son éventail'],
   ['Orghana', 'Orghana', 'golem', 3, 'steppe', 1, 1, 'La stèle d\'un héros xaela rejoue sa vengeance à travers la steppe, année après année.', 'un éclat de la stèle'],
-  ['Mangeur d\'os', 'Mangeur d\'os', 'dragon', 3, 'gyr dalmasca corvos', 1, 1, 'On le croyait éteint. La caravane est arrivée sans un seul chocobo.', 'un croc'],
+  ['Mangeur d\'os', 'Mangeur d\'os', 'dragon', 3, 'gyr dalmasca', 1, 1, 'On le croyait éteint. La caravane est arrivée sans un seul chocobo.', 'un croc'],
   ['Udumbara', 'Udumbara', 'plante', 3, 'gyr nagxia', 1, 1, 'Patiente, silencieuse, sous tes pieds. Elle entend crier les plantes que l\'on piétine.', 'une graine'],
   ['Safat', 'Safat', 'dragon', 3, 'coerthas mordhona', 1, 1, 'Il vit au-dessus des nuages. Ses œufs éclosent en tombant.', 'une coquille d\'œuf'],
   ['Sênmurw', 'Sênmurw', 'rapace', 3, 'dravania coerthas', 1, 1, 'Le roi des griffons. Il emporte les bêtes par troupeaux.', 'une rémige'],
@@ -4806,7 +4807,7 @@ const ctTire = (k, at, top = ctRep(at).top) => { const rang = ctPoids(k, 'rang',
   const zone = ctPoids(k, 'zone', Object.entries(CT_ZONES).filter(([z]) => CT_CIBLES.some(c => c[3] === CT_PALIER[rang] && c[4].split(' ').includes(z))).map(([z, x]) => [z, x[2]])), L = CT_CIBLES.filter(c => c[3] === CT_PALIER[rang] && c[4].split(' ').includes(zone));
   const [un, des, sil, , , a, b, txt, preuve] = L[ctRand(k, 'cible', 0, L.length - 1)], nb = ctRand(k, 'nb', a, b), cible = nb > 1 ? des : un, duree = ctRand(k, 'duree', niv === 2 ? 3 : 1, 7), sit = CT_GROUPE.includes(rang) ? 'groupe' : ctPoids(k, 'sit', niv === 2 ? [['groupe', 6], ['choix', 3], ['solo', 1]] : niv ? [['groupe', 3], ['choix', 4], ['solo', 3]] : [['groupe', 1], ['choix', 4], ['solo', 5]]);
   const gils = ctRond((lo + seeded('gils|contrat|' + k) * (hi - lo) + jour * (duree - 1)) * (sit === 'groupe' ? 1.3 : 1)), P = CT_PRIMES.filter(p => duree >= p[2]), pr = seeded('bonus|contrat|' + k) < .55 ? P[ctRand(k, 'prime', 0, P.length - 1)] : null;
-  return { num: String(ctRand(k, 'num', 1, 9999)).padStart(4, '0'), rang, niv, cible, sil, nb, txt, preuve, zone: CT_ZONES[zone][1], reg: CT_ZONES[zone][0], par: CT_ZONES[zone][3][ctRand(k, 'par', 0, CT_ZONES[zone][3].length - 1)], sit, duree, gils, ...(pr ? { cond: pr[0], plus: ctRond(gils * pr[1] / 100) } : {}), at, lim: ctJour(at, ctRand(k, 'lim', 3, 6)) }; };
+  return { num: String(ctRand(k, 'num', 1, 9999)).padStart(4, '0'), rang, niv, cible, sil, nb, txt, preuve, zone: CT_ZONES[zone][1], reg: CT_ZONES[zone][0], par: seeded('partout|contrat|' + k) < CT_PARTOUT[1] ? CT_PARTOUT[0] : CT_ZONES[zone][3][ctRand(k, 'par', 0, CT_ZONES[zone][3].length - 1)], sit, duree, gils, ...(pr ? { cond: pr[0], plus: ctRond(gils * pr[1] / 100) } : {}), at, lim: ctJour(at, ctRand(k, 'lim', 3, 6)) }; };
 const ctLundi = iso => ctJour(iso, -((new Date(iso + 'T12:00').getDay() + 6) % 7));
 const ctSemaine = lundi => Array.from({ length: ctPoids(lundi, 'nombre', [[0, 15], [1, 35], [2, 32], [3, 18]]) }, (_, i) => { const k = `${lundi}-${i + 1}`; return [k, ctTire(k, ctJour(lundi, ctRand(k, 'jour', 0, 6)))]; });
 const ctItems = () => Object.entries(CONTRATS?.items || {}).filter(([, x]) => x?.st);
