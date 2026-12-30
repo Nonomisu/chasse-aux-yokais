@@ -3,7 +3,7 @@
 // L'adresse du webhook n'est pas dans le code public : elle est rangée dans Firestore (shared/discord),
 // lisible par les joueurs et réglée par l'admin. Un seul salon commun pour tout le groupe.
 // Un message par personnage et par jour ; revalider le même jour met à jour le message existant.
-const APP_URL = 'https://nonomisu.github.io/khurdan/';
+const APP_URL = 'https://nonomisu.github.io/chasse-aux-yokais/';
 const TEXT_GLYPH = {};   // glyphes dessinés (SVG) : équivalent texte pour Discord
 const glyphText = t => TEXT_GLYPH[Object.keys(THEMES).find(k => THEMES[k] === t)] || (String(t.glyph).startsWith('<') ? '◆' : t.glyph);
 const discordState = {};   // id → 'sending' | 'sent' | 'error'
@@ -27,7 +27,6 @@ const dispLabelOf = (id, l) => {
   const s = state[id];
   if (l === CONTRACT_ACT && activeContract(id)) return l + contractText(activeContract(id));
   if (s.details?.[l] && (DETAIL_ACTS[l] || RANDOM_ACTS[l])) return `${l} : ${s.details[l]}`;
-  const h = huntFor(id, l); if (h) return `${l} (${huntText(h)})`;
   return l;
 };
 
@@ -46,7 +45,7 @@ const anyHook = () => !!window.RP_DISCORD.webhook;
 // Envoi (ou mise à jour, si le message existe déjà) du récap d'un personnage sur le salon commun.
 const postRecap = async (c, blob, prev) => {
   const hook = hookFor();
-  const payload = { username: `${c.name} · Iloh Khurdan`, avatar_url: APP_URL + 'icon-512.png', embeds: [embedFor(c.id)],
+  const payload = { username: `${c.name} · Chasse aux Yokais`, avatar_url: APP_URL + 'icon-512.png', embeds: [embedFor(c.id)],
     attachments: [{ id: 0, filename: 'recap.png' }] };
   const form = () => { const f = new FormData(); f.append('payload_json', JSON.stringify(payload)); f.append('files[0]', blob, 'recap.png'); return f; };
   let res = prev ? await fetch(`${hook}/messages/${prev}`, { method: 'PATCH', body: form() }) : null;
@@ -110,14 +109,9 @@ const openFromLink = () => {
     const q = new URLSearchParams(location.search), id = q.get('fiche'), jour = q.get('jour');
     // Notification d'un événement : ?evenements=AAAA-MM-JJ ouvre le calendrier des événements sur ce jour.
     // Notification d'un projet : ?projets ouvre la page des projets.
-    if (q.has('tableau')) { go('tableau'); history.replaceState(null, '', location.pathname + location.hash); return true; }
-    if (q.has('projets')) { go('projets'); history.replaceState(null, '', location.pathname + location.hash); return true; }
-    if (q.has('steppe')) { go('steppe'); history.replaceState(null, '', location.pathname + location.hash); return true; }
-    if (q.has('chasse')) { go('chasse'); history.replaceState(null, '', location.pathname + location.hash); return true; }
-    if (q.has('potions')) { go('potions'); history.replaceState(null, '', location.pathname + location.hash); return true; }
-    if (q.has('logistique')) { go('logistique'); history.replaceState(null, '', location.pathname + location.hash); return true; }
-    if (q.has('shagai')) { shView.focus = q.get('shagai') || null; go('shagai'); history.replaceState(null, '', location.pathname + location.hash); return true; }
-    if (q.has('evenement')) { openEvDay(q.get('evenement')); history.replaceState(null, '', location.pathname + location.hash); return true; }
+    if (q.has('projets')) { go('enquetes'); history.replaceState(null, '', location.pathname + location.hash); return true; }
+    if (q.has('actualites')) { go('actualites'); history.replaceState(null, '', location.pathname + location.hash); return true; }
+    if (q.has('contrats')) { state.unegen.view = 'contrats'; go('unegen'); history.replaceState(null, '', location.pathname + location.hash); return true; }
     if (q.has('evenements')) { openEventsOn(q.get('evenements')); history.replaceState(null, '', location.pathname + location.hash); return true; }
     if (!id || !C.some(c => c.id === id)) return false;
     if (jour && jour !== isoDay(rpDay)) {
@@ -129,98 +123,9 @@ const openFromLink = () => {
   } catch { return false; }
 };
 
-// ---------- Wraps de l'année : envoyés une seule fois, à la première ouverture de l'appli à partir du 28 décembre ----------
-// Chaque wrap est affiché comme dans l'onglet Historique, converti en image et posté sur le webhook du salon.
-// Un verrou dans Firestore (shared/wraps-AAAA) empêche plusieurs appareils de les envoyer en double ;
-// s'il est interrompu (appli fermée), le prochain lancement reprend où il s'était arrêté, 10 minutes plus tard.
-// Test : avec l'aperçu secret (#apercu-wrap), l'admin peut les envoyer sur un autre salon, sans toucher au verrou.
-const wrapDayReal = () => wrapOpenNow();
-const pause = ms => new Promise(r => setTimeout(r, ms));
-const secretPreview = () => { try { return location.hash === '#apercu-wrap'; } catch { return false; } };
-const HOOK_RE = /^https:\/\/(canary\.|ptb\.)?discord(app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/;
-
-// Écran affiché pendant l'envoi (les fiches défilent derrière pour être photographiées).
-const wrapOverlay = txt => {
-  let o = document.getElementById('wrap-sending');
-  if (txt == null) { o?.remove(); return; }
-  if (!o) {
-    o = document.createElement('div'); o.id = 'wrap-sending';
-    o.style.cssText = 'position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:2rem;text-align:center;background:#14161c;color:#d4af6a;font:500 1.05rem/1.5 Georgia,serif';
-    document.body.appendChild(o);
-  }
-  o.textContent = txt;
-};
-const wrapBlob = async ratio => {
-  const card = document.querySelector('#view article.wrap'); if (!card) throw new Error('wrap introuvable');
-  const h2i = await loadH2I(); await document.fonts.ready;
-  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#111';
-  return h2i.toBlob(card, { pixelRatio: ratio, backgroundColor: bg, cacheBust: true });
-};
-// Envoi d'un message avec image ; respecte la limite de débit de Discord (code 429).
-const postHook = async (hook, payload, blob, name) => {
-  for (let i = 0; i < 5; i++) {
-    const f = new FormData(); f.append('payload_json', JSON.stringify(payload)); f.append('files[0]', blob, name);
-    const res = await fetch(`${hook}?wait=true`, { method: 'POST', body: f });
-    if (res.status === 429) { const j = await res.json().catch(() => ({})); await pause((j.retry_after || 2) * 1000 + 300); continue; }
-    if (!res.ok) throw new Error('Discord ' + res.status);
-    return (await res.json().catch(() => null))?.id || 'ok';
-  }
-  throw new Error('Discord : trop de requêtes');
-};
-
-// Wraps de l'Iloh : d'abord l'année de la tribu, puis le wrap de chaque Khurdan (images figées, sans quiz ni rien d'intime).
-const sendWraps = async ({ hook, sent = {}, test = false }) => {
-  const y = wrapYear(), sim = simulateWrapDay;
-  const label = test ? 'Test des wraps' : `Les wraps ${y} partent sur Discord`;
-  wrapOverlay(label + '…');
-  try {
-    if (window.RP_SYNC) await RP_SYNC.loadYear(y);
-    simulateWrapDay = true;                                     // le test peut avoir lieu avant le 28 décembre
-    const list = ['tribe', ...IW.tribe().filter(c => IW.has(c.id)).map(c => c.id)];
-    let n = 0;
-    for (const k of list) {
-      n++;
-      if (sent[k]) continue;
-      wrapOverlay(`${label}… ${n} / ${list.length}`);
-      let blob = await IW.shot(k, 2);
-      if (blob.size > 9.5e6) blob = await IW.shot(k, 1.2);        // limite de Discord : 10 Mo par fichier
-      if (blob.size > 9.5e6) blob = await IW.shot(k, .8);
-      const c = k !== 'tribe' && C.find(x => x.id === k);
-      const payload = { username: c ? `${c.name} · Iloh Khurdan` : 'Iloh Khurdan', avatar_url: APP_URL + 'icon-512.png',
-        embeds: [{ title: `${test ? '[Test] ' : ''}${c ? `${glyphText(THEMES[c.theme])} ${c.name}${c.surname ? ' ' + c.surname : ''} — L'année ${y}` : `▼ L'année ${y} de l'Iloh`}`,
-          url: c ? `${APP_URL}?fiche=${c.id}` : APP_URL, color: c ? PLAYER_COLOR[c.player] : 0xb9785a, image: { url: 'attachment://wrap.png' } }],
-        attachments: [{ id: 0, filename: 'wrap.png' }] };
-      const msg = await postHook(test ? hook : hookFor(), payload, blob, 'wrap.png');
-      if (!test) await RP_SYNC.wrapSent(y, k, msg);
-      await pause(1200);
-    }
-    return list.length;
-  } finally {
-    simulateWrapDay = sim; wrapOverlay(null);
-  }
-};
-
-let wrapsRunning = false;
-// Décembre 2026 : plus d'envoi des wraps sur Discord (décision de Nono) ; le wrap se découvre seulement dans l'appli.
-const WRAPS_TO_DISCORD = false;
-const autoWraps = async () => {
-  if (!WRAPS_TO_DISCORD || window.RP_TEST_COPY) return;
-  if (wrapsRunning || !anyHook() || !wrapDayReal() || !window.RP_SYNC?.wrapClaim) return;
-  wrapsRunning = true;
-  try {
-    const y = wrapYear(), sent = await RP_SYNC.wrapClaim(y);
-    if (!sent) { wrapsChecked = true; return; }   // déjà envoyés, ou envoi en cours sur l'autre appareil
-    await sendWraps({ sent });
-    await RP_SYNC.wrapDone(y); wrapsChecked = true;
-  } catch (e) { console.error('Wraps :', e); }
-  finally { wrapsRunning = false; }
-};
-window.RP_DISCORD.autoWraps = autoWraps;
-// Ouverture à l'heure dite : une page déjà ouverte affiche le wrap et lance l'envoi Discord sans être rechargée
-// (vérifié toutes les 30 secondes ; une fois l'envoi fait ou pris par un autre appareil, plus rien).
-let wrapsChecked = false, wrapWasOpen = wrapOpenNow();
-setInterval(() => { const r = wrapOpenNow(); if (r !== wrapWasOpen) { wrapWasOpen = r; rerender(); }
-  if (r && WRAPS_TO_DISCORD && !wrapsChecked && !window.RP_TEST_COPY) autoWraps(); }, 30000);
+// Ouverture du wrap à l'heure dite, sans recharger la page (vérifié toutes les 30 secondes).
+let wrapWasOpen = wrapOpenNow();
+setInterval(() => { const r = wrapOpenNow(); if (r !== wrapWasOpen) { wrapWasOpen = r; if (current === 'home') rerender(); } }, 30000);
 
 // ---------- Fiches recopiées de Journée RP ----------
 // Validées dans Journée RP, elles n'ont pas de bouton « J'ai terminé » ici. Au lancement d'Iloh (et quand la recopie
@@ -289,30 +194,5 @@ const updateMirrors = async () => {
 };
 let mirrorTimer = null;
 window.RP_DISCORD.updateMirrors = updateMirrors;
-// Tableau de l'iloh : un seul message sur le salon commun, mis à jour (PATCH) à chaque changement ; une note par champ.
-window.RP_DISCORD.postBoard = async notes => {
-  const hook = hookFor(); if (!hook) return;
-  const cut = (t, n) => t.length > n ? t.slice(0, n - 1) + '…' : t;
-  // Discord refuse un cadre de plus de 6 000 caractères (et de plus de 25 annonces) : les plus récentes d'abord, raccourcies
-  // s'il le faut ; les autres sont signalées en bas (« + 3 autres annonces… »).
-  const title = '🪧 Tableau de l\'iloh — tenu par Javkhaanhun', fields = []; let used = title.length + 120, hidden = 0;
-  for (const [, n] of notes) {
-    const name = cut(`📌 ${n.sign || 'Anonyme'} · ${new Date(n.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`, 250), room = 5800 - used - name.length;
-    if (fields.length >= 25 || room < 120) { hidden++; continue; }
-    const value = cut(String(n.text || '…'), Math.min(1000, room)); fields.push({ name, value }); used += name.length + value.length;
-  }
-  const embed = { title, color: 0xc9a35a, fields };
-  if (!notes.length) embed.description = 'Aucune annonce pour le moment.';
-  if (hidden) embed.footer = { text: `+ ${hidden} autre${hidden > 1 ? 's' : ''} annonce${hidden > 1 ? 's' : ''} à lire sur le tableau, dans l'appli Iloh Khurdan` };
-  const body = JSON.stringify({ embeds: [embed] });
-  const prev = BOARD.discordMsg, opt = { method: prev ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' }, body };
-  try {
-    let res = await fetch(prev ? `${hook}/messages/${prev}` : `${hook}?wait=true`, opt);
-    if (prev && res.status === 404) res = await fetch(`${hook}?wait=true`, { ...opt, method: 'POST' });
-    if (!res.ok) { console.warn('Tableau Discord : refusé (' + res.status + ')', await res.text().catch(() => '')); return; }
-    const j = await res.json().catch(() => null);
-    if (j?.id && j.id !== prev) { BOARD.discordMsg = j.id; window.RP_SYNC?.setBoardMsg?.(j.id); }
-  } catch (e) { console.warn('Tableau Discord :', e.message || e); }
-};
 window.RP_DISCORD.sendMirrors = () => { clearTimeout(mirrorTimer); mirrorTimer = setTimeout(updateMirrors, 1500); };
 setInterval(() => window.RP_DISCORD.sendMirrors(), 120e3);   // reprise si un envoi a été remis (saisie en cours, échec)

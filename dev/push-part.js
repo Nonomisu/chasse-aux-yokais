@@ -25,10 +25,10 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.RP_PUSH = {
   refresh: refreshPush,
   html: () => {
-    const st = pushView.st; if (!st) return '';
+    const st = pushView.st; if (!st || st === 'none') return '';
     const body = {
-      unsupported: `<p class="reserved">Notifications : sur iPhone ou iPad, ouvre Iloh Khurdan depuis son icône sur l'écran d'accueil (iOS 16.4 ou plus) pour pouvoir les activer.</p>`,
-      denied: `<p class="reserved">Notifications refusées sur cet appareil. Pour les réactiver : Réglages › Notifications › Iloh Khurdan.</p>`,
+      unsupported: `<p class="reserved">Notifications : sur iPhone ou iPad, ouvre Chasse aux Yokais depuis son icône sur l'écran d'accueil (iOS 16.4 ou plus) pour pouvoir les activer.</p>`,
+      denied: `<p class="reserved">Notifications refusées sur cet appareil. Pour les réactiver : Réglages › Notifications › Chasse aux Yokais.</p>`,
       off: `<button type="button" class="btn" id="push-on" ${pushView.busy ? 'disabled' : ''}>${icon('bell')}${pushView.busy ? 'Activation…' : 'Activer les notifications sur cet appareil'}</button>`,
       on: `<p class="reserved">${icon('bell')} Notifications activées sur cet appareil ✓ <button type="button" class="link ico-btn" id="push-off" title="Désactiver" aria-label="Désactiver les notifications">${icon('minus')}</button></p>`,
     }[st];

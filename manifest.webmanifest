@@ -1,13 +1,13 @@
 {
-  "name": "Iloh Khurdan",
-  "short_name": "Iloh Khurdan",
-  "description": "Journal partagé de la vie quotidienne des personnages khurdans du groupe.",
+  "name": "Chasse aux Yokais",
+  "short_name": "Yokais",
+  "description": "Compendium et journal partagé d'un groupe de chasseurs d'esprits (RP Final Fantasy XIV).",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#111a2a",
-  "theme_color": "#111a2a",
+  "background_color": "#0b1517",
+  "theme_color": "#0b1517",
   "icons": [
     {
       "src": "icon-192.png",
