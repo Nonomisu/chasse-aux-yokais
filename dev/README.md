@@ -20,6 +20,7 @@ python3 dev/build.py test            # test/ : même base, rien n'y est enregist
 python3 dev/version-test/fabriquer.py demo/index.html dev/version-test/fiche.json 15
 python3 -m http.server 8765          # dans un autre terminal, à la racine
 node dev/tests/contrats.js 420       # puis 1280 : appli complète avec une base simulée
+- `node dev/tests/icones.js 420` et `1280` : les 308 icônes au choix s'affichent, sans doublon ni débordement.
 node dev/tests/demo.js 420           # puis 1280 : version test, toutes les pages
 ```
 
